@@ -16,7 +16,9 @@
   var rail = [].slice.call(root.querySelectorAll('.jr-rail span'));
   var loadEl = root.querySelector('.jr-load');
 
-  var TOTAL = +root.dataset.frames, SEG = +root.dataset.seg;      // nº de fotogramas y dónde acaba el 1er vídeo
+  var TOTAL = +root.dataset.frames;
+  var SEGS = (root.dataset.segs || '61,121').split(',').map(Number);  // dónde acaban el dibujo y el despiece
+  var SEG0 = SEGS[0], SEG = SEGS[1];
   var EXT = root.dataset.ext || 'webp';
   var mobile = window.matchMedia('(max-width: 820px)').matches;
   var PATH = mobile ? root.dataset.pathM : root.dataset.path;
@@ -30,7 +32,7 @@
   /* ---------- carga de fotogramas: primero el 1º, luego uno de cada 6, luego el resto ---------- */
   var frames = new Array(TOTAL), loaded = 0, order = [], seen = {};
   function push(i) { if (i >= 0 && i < TOTAL && !seen[i]) { seen[i] = 1; order.push(i); } }
-  push(0); push(SEG - 1); push(TOTAL - 1);
+  push(0); push(SEG0 - 1); push(SEG - 1); push(TOTAL - 1);
   for (var s = 6; s >= 1; s = s === 6 ? 3 : s === 3 ? 1 : 0) { for (var k = 0; k < TOTAL; k += s) push(k); if (s === 1) break; }
   var running = 0, next = 0, MAXPAR = 6;
   function pump() {
@@ -46,6 +48,10 @@
   }
   function progressText() { if (loadEl) loadEl.textContent = loaded < TOTAL ? 'Cargando ' + Math.round(loaded / TOTAL * 100) + '%' : ''; }
   function firstReady() { root.classList.add('ready'); resize(); }
+  // la libreta sin lápiz: se ve mientras el lápiz de la portada baja (ver pencil.js)
+  var blank = new Image(); blank.decoding = 'async';
+  blank.onload = function () { blankOk = true; wake(); };
+  var blankOk = false; blank.src = PATH + 'libreta-sin-lapiz.' + EXT;
   pump();
 
   /* ---------- tamaño del lienzo ---------- */
@@ -76,19 +82,23 @@
   }
 
   /* ---------- guion: qué fotograma toca en cada punto del scroll ----------
-     0–5 %   quieto en la libreta ("Todo empieza aquí")
-     5–40 %  la idea se despieza (vídeo 1) mientras se cuenta la historia
-     40–54 % quieto con las piezas flotando: las etiquetas aparecen una tras otra
-     54–92 % todo encaja en el móvil y el portátil (vídeo 2)
+     0–3 %   el lápiz acaba de aterrizar en la libreta en blanco
+     3–26 %  el lápiz dibuja el boceto ("Todo empieza aquí")
+     26–30 % quieto con el boceto terminado
+     30–52 % la idea se despieza mientras se cuenta la historia
+     52–64 % quieto con las piezas flotando: las etiquetas aparecen una tras otra
+     64–92 % todo encaja en el móvil y el portátil
      92–100% quieto en el producto (botones)                               */
-  var P = { v1a: 0.05, v1b: 0.40, v2a: 0.54, v2b: 0.92 };
+  var P = { d0: 0.03, d1: 0.26, v1a: 0.30, v1b: 0.52, v2a: 0.64, v2b: 0.92 };
   // en qué tramo del scroll se ve cada texto (en el mismo orden que en el HTML)
-  var STEPS = [[0, 0.06], [0.08, 0.22], [0.24, 0.38], [0.40, 0.55], [0.58, 0.86], [0.89, 1.01]];
+  var STEPS = [[0, 0.28], [0.30, 0.41], [0.42, 0.52], [0.53, 0.645], [0.66, 0.88], [0.90, 1.01]];
   function frameAt(p) {
-    if (p < P.v1a) return 0;
-    if (p < P.v1b) return Math.round(ease(seg(p, P.v1a, P.v1b)) * (SEG - 1));
+    if (p < P.d0) return 0;
+    if (p < P.d1) return Math.round(ease(seg(p, P.d0, P.d1)) * (SEG0 - 1));
+    if (p < P.v1a) return SEG0 - 1;
+    if (p < P.v1b) return SEG0 - 1 + Math.round(ease(seg(p, P.v1a, P.v1b)) * (SEG - SEG0));
     if (p < P.v2a) return SEG - 1;
-    if (p < P.v2b) return SEG + Math.round(ease(seg(p, P.v2a, P.v2b)) * (TOTAL - SEG - 1));
+    if (p < P.v2b) return SEG - 1 + Math.round(ease(seg(p, P.v2a, P.v2b)) * (TOTAL - SEG));
     return TOTAL - 1;
   }
   function nearestLoaded(i) {
@@ -99,11 +109,12 @@
 
   var lastDrawn = '', lastStep = -1, lastLab = null;
   function draw(p) {
-    var want = frameAt(p), i = nearestLoaded(want);
+    var pen = window.PC_PENCIL, useBlank = pen && !pen.landed && blankOk;   // el lápiz aún no ha llegado
+    var want = frameAt(p), i = useBlank ? -2 : nearestLoaded(want);
     var fp = ease(seg(p, P.v2a + 0.02, P.v2b + 0.02));
     var key = i + ':' + fp.toFixed(3) + ':' + W + 'x' + H;
-    if (i >= 0 && key !== lastDrawn) {
-      var img = frames[i], iw = img.naturalWidth, ih = img.naturalHeight, L = layout(iw, ih, fp);
+    if ((i >= 0 || i === -2) && key !== lastDrawn) {
+      var img = i === -2 ? blank : frames[i], iw = img.naturalWidth, ih = img.naturalHeight, L = layout(iw, ih, fp);
       var dw = iw * L.s, dh = ih * L.s;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
       ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
@@ -121,10 +132,10 @@
     if (st !== lastStep) { lastStep = st; steps.forEach(function (s, k) { s.classList.toggle('on', k === st); }); }
     // las etiquetas aparecen de una en una mientras se lee "Pieza a pieza"
     var labKey = '';
-    labels.forEach(function (l, k) { var on = p > 0.36 + k * 0.022 && p < 0.555; labKey += on ? 1 : 0; l.classList.toggle('on', on); });
+    labels.forEach(function (l, k) { var on = p > 0.525 + k * 0.018 && p < 0.645; labKey += on ? 1 : 0; l.classList.toggle('on', on); });
     lastLab = labKey;
     root.style.setProperty('--jr-p', p.toFixed(3));
-    var r = p < P.v1b ? 0 : p < P.v2a ? 1 : 2;
+    var r = p < P.v1a ? 0 : p < P.v2a ? 1 : 2;
     rail.forEach(function (s, k) { s.classList.toggle('on', k === r); });
   }
   function fadeEdge(x0, y0, x1, y1, on) {
@@ -159,6 +170,7 @@
     if (cur !== target) raf = requestAnimationFrame(frame);
   }
   function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  window.PC_JR_WAKE = wake;
   document.addEventListener('scroll', wake, { passive: true, capture: true });
   window.addEventListener('load', wake);
   resize(); measure(); cur = target; wake();

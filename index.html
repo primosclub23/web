@@ -11,8 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261202e">
-<link rel="stylesheet" href="cover.css?v=20261202k">
-<link rel="stylesheet" href="journey.css?v=20261202k">
+<link rel="stylesheet" href="cover.css?v=20261202m">
+<link rel="stylesheet" href="journey.css?v=20261202m">
 </head>
 <body>
 
@@ -36,6 +36,9 @@
 </div>
 
 <main>
+<!-- El lápiz que viaja de la portada a la libreta (lo mueve pencil.js) -->
+<img class="pencil-fly" src="assets/cover/lapiz.webp" alt="" aria-hidden="true" width="1800" height="1022">
+
 <!-- ================= PORTADA ================= -->
 <section class="cv" id="inicio" aria-label="Portada">
   <div class="cv-sticky">
@@ -55,10 +58,10 @@
 
 <!-- ================= LA IDEA: TODO EMPIEZA AQUÍ ================= -->
 <section class="jr" id="idea" aria-label="La idea: de la libreta al producto"
-  data-frames="121" data-seg="61" data-ext="webp" data-bg="#15171b"
+  data-frames="181" data-segs="61,121" data-ext="webp" data-bg="#15171b"
   data-path="assets/journey/d/" data-path-m="assets/journey/m/">
   <div class="jr-sticky">
-    <img class="jr-poster" src="assets/journey/d/0001.webp" alt="Una libreta abierta con el boceto de una app y un lápiz naranja" fetchpriority="high">
+    <img class="jr-poster" src="assets/journey/d/libreta-sin-lapiz.webp" alt="Una libreta abierta con la página en blanco" fetchpriority="high">
     <canvas class="jr-canvas" aria-hidden="true"></canvas>
     <div class="jr-shade" aria-hidden="true"></div>
 
@@ -197,7 +200,8 @@
 
 <script src="productos.js?v=20261202" defer></script>
 <script src="main.js?v=20261202e" defer></script>
-<script src="cover.js?v=20261202k" defer></script>
-<script src="journey.js?v=20261202k" defer></script>
+<script src="cover.js?v=20261202m" defer></script>
+<script src="journey.js?v=20261202m" defer></script>
+<script src="pencil.js?v=20261202m" defer></script>
 </body>
 </html>

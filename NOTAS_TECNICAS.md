@@ -11,8 +11,9 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 | `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos. Cada entrada genera su tarjeta y su página. |
 | `main.js` | Catálogo, filtros, carrusel, parallax, historia, menú y la ficha/rutas de producto. |
 | `cover.js` + `cover.css` + `assets/cover/lapiz.webp` | Portada: "PRIMOSCLUB23" gigante en Jost 800 (la letra del logo) con el lápiz naranja (PNG transparente generado con IA) intercalado: la palabra está dos veces, detrás y delante del lápiz, y en la capa de delante solo se ven las letras con clase `f` (la O y la U). Con el scroll las letras salen volando y el lápiz baja hacia la libreta. |
+| `pencil.js` | El lápiz continuo: el mismo lápiz va de la portada a la libreta sin desaparecer. Mientras hay letras usa `.cv-pencil` (entre las dos capas de letras); luego `.pencil-fly` (fijo). Se coloca alineando punta y goma con el lápiz del 1er fotograma de la escena (1247,382 y 1648,38 sobre 1920x1080) y gana grosor (`THICK`) para parecerse al del vídeo. Al fijarse la escena hace el relevo con un fundido corto. Hasta entonces la escena pinta `libreta-sin-lapiz.webp`. |
 | `journey.js` + `journey.css` | Escena inicial: secuencia de 121 fotogramas reales (libreta → idea despiezada → móvil y portátil) pintada en un `<canvas>` según el scroll, con textos y etiquetas por fase. |
-| `assets/journey/d/`, `assets/journey/m/` | Fotogramas WebP de la escena: 1600 px para ordenador (≈5 MB) y 960 px para móvil (≈2,6 MB). |
+| `assets/journey/d/`, `assets/journey/m/` | 181 fotogramas WebP: 1–61 el lápiz dibuja el boceto, 61–121 la idea se despieza, 121–181 se monta el producto (`data-segs="61,121"`). 1600 px para ordenador (≈7,5 MB) y 960 px para móvil (≈3,7 MB). Más `libreta-sin-lapiz.webp`: el fotograma 1 sin el lápiz (zona del lápiz rellenada con una imagen generada y alineada). |
 | `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
 | `assets/` | Logo PR23 (`logo-pr23.svg`), favicon y capturas de producto en `assets/img/` (WebP). |
 | `.htaccess` | Caché, HTTPS obligatorio, rutas de producto y seguridad (ver abajo). |
@@ -42,13 +43,13 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 
 ## Decisiones no obvias
 
-- **Escena inicial con fotogramas reales, no vídeo.** Las imágenes clave (libreta, despiece, producto) se generaron con IA
-  (Higgsfield, GPT Image 2.6) y las dos transiciones con Seedance 2.5 a 1080p usando la imagen inicial y final de cada tramo.
+- **Escena inicial con fotogramas reales, no vídeo.** Las imágenes clave (libreta en blanco, boceto, despiece, producto) se generaron con IA
+  (Higgsfield, GPT Image 2.6) y las tres transiciones con Seedance 2.5 a 1080p usando la imagen inicial y final de cada tramo.
   De los vídeos se extrae uno de cada dos fotogramas a WebP. Un `<video>` movido con `currentTime` va a saltos en muchos
   navegadores; los fotogramas en `<canvas>` van fluidos y permiten ir hacia atrás.
-- **Guion de la escena** (`P` y `STEPS` en `journey.js`): 0–5 % libreta quieta ("Todo empieza aquí"), 5–40 % despiece mientras
-  se cuenta la historia, 40–54 % quieto con las etiquetas apareciendo una tras otra, 54–92 % se monta el producto, 92–100 %
-  quieto con los botones. La sección mide 470vh (430vh en móvil): con 720vh había demasiado scroll sin que cambiara nada. Seis textos, uno por tramo. Los fotogramas del 1 al 61 son el primer vídeo.
+- **Guion de la escena** (`P` y `STEPS` en `journey.js`): 0–3 % el lápiz recién aterrizado, 3–26 % lo dibuja ("Todo empieza aquí"),
+  26–30 % boceto terminado, 30–52 % despiece con la historia, 52–64 % etiquetas una tras otra, 64–92 % se monta el producto,
+  92–100 % botones. La sección mide 620vh (560vh en móvil).
 - **La historia vive dentro de "La idea"**: la sección aparte de la historia se quedó solo con el comparador "Antes y ahora".
 - **Etiquetas de las piezas**: posiciones en `data-x`/`data-y` (0 a 1 sobre la imagen) medidas en el fotograma 61.
   Si se cambian los fotogramas, hay que volver a medirlas.
@@ -61,6 +62,9 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **prefers-reduced-motion:** la escena sigue avanzando con el scroll (lo controla quien lee), sin suavizado.
 
 ## Bugs y lecciones
+
+- **Pantallas reales en el móvil/portátil (descartado, 2 dic 2026):** pegar capturas encima de la foto quedaba falso, y la versión
+  integrada con IA salía torcida. Se dejaron las pantallas generadas; los productos reales se ven en el catálogo.
 
 - **2 dic 2026: la sección SVG "de la idea al producto" (scrolly.js) se sustituyó por la escena de fotogramas reales.**
   Las lecciones de abajo sobre el scroll siguen aplicadas en `journey.js`.
