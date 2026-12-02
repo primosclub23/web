@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261202d">
-<link rel="stylesheet" href="scrolly.css?v=20261202d">
+<link rel="stylesheet" href="styles.css?v=20261202e">
+<link rel="stylesheet" href="journey.css?v=20261202f">
 </head>
 <body>
 
@@ -21,150 +21,82 @@
     <img class="brand-logo" src="assets/logo-pr23.svg" alt="" width="40" height="40"><span>primosclub<b>23</b></span>
   </a>
   <nav class="nav-links" aria-label="Principal">
-    <a href="#historia">Historia</a>
     <a href="#productos">Productos</a>
-    <a href="#proceso">Proceso</a>
+    <a href="#historia">Historia</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <div class="menu-overlay" aria-hidden="true">
-  <a href="#historia">Historia</a>
   <a href="#productos">Productos</a>
-  <a href="#proceso">Proceso</a>
+  <a href="#historia">Historia</a>
   <a href="#contacto">Contacto</a>
 </div>
 
 <main>
-<!-- ================= HERO SLIDER ================= -->
-<section class="hero" id="inicio" aria-roledescription="carrusel" aria-label="Lo que hacemos">
-  <div class="hero-diag" data-speed="-0.12" aria-hidden="true"></div>
+<!-- ================= ESCENA INICIAL: TODO EMPIEZA AQUÍ ================= -->
+<section class="jr" id="inicio" aria-label="De la idea al producto"
+  data-frames="121" data-seg="61" data-ext="webp" data-bg="#15171b"
+  data-path="assets/journey/d/" data-path-m="assets/journey/m/">
+  <div class="jr-sticky">
+    <img class="jr-poster" src="assets/journey/d/0001.webp" alt="Una libreta abierta con el boceto de una app y un lápiz naranja" fetchpriority="high">
+    <canvas class="jr-canvas" aria-hidden="true"></canvas>
+    <div class="jr-shade" aria-hidden="true"></div>
 
-  <ol class="hero-index" aria-label="Diapositivas">
-    <li><button data-go="0" class="is-on">01</button></li>
-    <li><button data-go="1">02</button></li>
-    <li><button data-go="2">03</button></li>
-    <li><button data-go="3">04</button></li>
-  </ol>
+    <ul class="jr-labels" aria-hidden="true">
+      <!-- data-x / data-y: posición de cada pieza dentro de la imagen (0 a 1) -->
+      <li data-x="0.775" data-y="0.105"><b>Pantallas</b></li>
+      <li class="l" data-x="0.588" data-y="0.27"><b>Datos</b></li>
+      <li data-x="0.769" data-y="0.383"><b>Interfaz</b></li>
+      <li class="l" data-x="0.58" data-y="0.52"><b>Código</b></li>
+      <li data-x="0.756" data-y="0.633"><b><span class="full">Inteligencia artificial</span><span class="short">IA</span></b></li>
+    </ul>
 
-  <ul class="hero-social" aria-label="Redes">
-    <li><a href="#" aria-label="Instagram">Instagram</a></li>
-    <li><a href="#" aria-label="TikTok">TikTok</a></li>
-    <li><a href="#" aria-label="GitHub">GitHub</a></li>
-  </ul>
-
-  <div class="slides">
-    <!-- 01 APPS -->
-    <article class="slide is-on" data-i="0">
-      <span class="ghost" aria-hidden="true">APPS</span>
-      <div class="slide-text">
-        <p class="kicker">01 · Apps</p>
-        <h1 class="title"><b>APPS QUE</b><span>RESUELVEN</span></h1>
-        <p class="lead">Aplicaciones pequeñas, rápidas y útiles. Nacen de un problema real y las construimos con IA en días, no en meses.</p>
-        <a class="btn" href="#productos" data-filter-link="app">Ver apps</a>
+    <div class="jr-copy">
+      <div class="jr-step on">
+        <p class="kicker">primosclub23 · productos hechos con IA</p>
+        <h1 class="title"><b>TODO EMPIEZA</b><span>AQUÍ</span></h1>
+        <p class="lead">Con una nota en una libreta y una pregunta: <strong>¿y si…?</strong> Así nace cada app, web y herramienta que vas a ver aquí.</p>
+        <span class="jr-hint"><i></i>Baja y mira cómo crece</span>
       </div>
-      <div class="slide-obj" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="phone">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div class="ph-head"><i></i><i></i></div>
-            <div class="ph-hello">Hola, primo</div>
-            <div class="ph-card big"><span>Resumen de hoy</span><b>3 tareas</b><em></em></div>
-            <div class="ph-row"><div class="ph-card"></div><div class="ph-card or"></div></div>
-            <div class="ph-list"><i></i><i></i><i></i></div>
-            <div class="ph-btn">Preguntar a la IA</div>
-          </div>
-        </div>
+      <div class="jr-step">
+        <p class="kicker">La idea se despieza</p>
+        <h2 class="title mid"><b>PIEZA</b><span>A PIEZA</span></h2>
+        <p class="lead">Boceto, pantallas, datos y código. <strong>La IA me ayuda a convertir cada trozo de la idea</strong> en algo que funciona de verdad.</p>
       </div>
-    </article>
-
-    <!-- 02 DASHBOARDS -->
-    <article class="slide" data-i="1">
-      <span class="ghost" aria-hidden="true">DATA</span>
-      <div class="slide-text">
-        <p class="kicker">02 · Dashboards</p>
-        <h1 class="title"><b>TUS DATOS</b><span>A LA VISTA</span></h1>
-        <p class="lead">Paneles que convierten hojas de cálculo y APIs en decisiones. Se actualizan solos y se entienden de un vistazo.</p>
-        <a class="btn" href="#productos" data-filter-link="dashboard">Ver dashboards</a>
+      <div class="jr-step">
+        <p class="kicker">Y al final</p>
+        <h2 class="title mid"><b>SE CONVIERTE</b><span>EN PRODUCTO</span></h2>
+        <p class="lead">Una app, una web, una extensión o un dashboard <strong>listo para usar hoy</strong>.</p>
+        <div class="jr-ctas"><a class="btn" href="#productos">Ver los productos</a><a class="btn ghosty" href="#contacto">Tengo una idea</a></div>
       </div>
-      <div class="slide-obj" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="window">
-          <div class="win-bar"><i></i><i></i><i></i><span>pulse.primosclub23.com</span></div>
-          <div class="dash">
-            <div class="dash-side"><i class="on"></i><i></i><i></i><i></i></div>
-            <div class="dash-main">
-              <div class="kpis"><div><small>Ventas</small><b>12,4k</b></div><div><small>Usuarios</small><b>2.318</b></div><div class="or"><small>Hoy</small><b>+8%</b></div></div>
-              <svg class="chart" viewBox="0 0 300 110" preserveAspectRatio="none">
-                <path d="M0,90 C30,80 45,60 70,64 S110,30 140,40 S190,70 215,42 S260,10 300,18" fill="none" stroke="#ee6a3c" stroke-width="3"/>
-                <path d="M0,90 C30,80 45,60 70,64 S110,30 140,40 S190,70 215,42 S260,10 300,18 V110 H0Z" fill="url(#gfill)" opacity=".35"/>
-                <defs><linearGradient id="gfill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ee6a3c"/><stop offset="1" stop-color="#ee6a3c" stop-opacity="0"/></linearGradient></defs>
-              </svg>
-              <div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:58%"></i><i class="or" style="height:92%"></i><i style="height:70%"></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 03 EXTENSIONES -->
-    <article class="slide" data-i="2">
-      <span class="ghost" aria-hidden="true">EXT</span>
-      <div class="slide-text">
-        <p class="kicker">03 · Extensiones</p>
-        <h1 class="title"><b>NAVEGA</b><span>MÁS LISTO</span></h1>
-        <p class="lead">Extensiones para Chrome que se adelantan a lo que vas a hacer: resumir, ordenar, rellenar, avisar.</p>
-        <a class="btn" href="#productos" data-filter-link="extension">Ver extensiones</a>
-      </div>
-      <div class="slide-obj" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="window short">
-          <div class="win-bar"><i></i><i></i><i></i><span>nueva pestaña</span><em class="ext-ico">23</em></div>
-          <div class="page-lines"><i></i><i></i><i class="s"></i><i></i><i class="s"></i></div>
-        </div>
-        <div class="popup">
-          <div class="pop-head"><em>23</em><b>Tabby</b></div>
-          <div class="pop-row"><span>Agrupar pestañas</span><i class="tog on"></i></div>
-          <div class="pop-row"><span>Resumir página</span><i class="tog on"></i></div>
-          <div class="pop-row"><span>Modo foco</span><i class="tog"></i></div>
-          <div class="pop-btn">Ordenar ahora</div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 04 WEBS -->
-    <article class="slide" data-i="3">
-      <span class="ghost" aria-hidden="true">WEBS</span>
-      <div class="slide-text">
-        <p class="kicker">04 · Webs</p>
-        <h1 class="title"><b>WEBS QUE</b><span>SE MUEVEN</span></h1>
-        <p class="lead">Landings y webs con animación, parallax y carácter propio. Como esta, que también está hecha con IA.</p>
-        <a class="btn" href="#productos" data-filter-link="web">Ver webs</a>
-      </div>
-      <div class="slide-obj" aria-hidden="true">
-        <span class="ring"></span>
-        <div class="laptop">
-          <div class="lap-screen">
-            <div class="lap-nav"><i></i><span></span><span></span><span></span></div>
-            <div class="lap-hero"><div><b></b><b class="s"></b><em></em></div><span class="lap-circle"></span></div>
-            <div class="lap-cards"><i></i><i></i><i></i></div>
-          </div>
-          <div class="lap-base"></div>
-        </div>
-      </div>
-    </article>
-  </div>
-
-  <div class="hero-foot">
-    <div><h2>Hecho con IA</h2><p>Cada producto empieza como una conversación con la IA y termina como algo que puedes usar hoy.</p></div>
-    <div><h2>Listo para usar</h2><p>Nada de maquetas eternas: enlaces reales, instalables y en marcha.</p></div>
-    <div class="hero-nav">
-      <button class="arrow prev" aria-label="Anterior">←</button>
-      <div class="progress"><i></i></div>
-      <button class="arrow next" aria-label="Siguiente">→</button>
     </div>
+
+    <div class="jr-rail" aria-hidden="true"><span>Idea</span><span>Piezas</span><span>Producto</span><i><b></b></i></div>
+    <p class="jr-load" aria-hidden="true">Cargando</p>
+  </div>
+</section>
+
+<!-- ================= PRODUCTOS ================= -->
+<section class="products" id="productos">
+  <span class="ghost ghost-sec" data-speed="0.15" aria-hidden="true">LAB</span>
+  <div class="sec-head reveal">
+    <p class="kicker">Productos</p>
+    <h2 class="title sm"><b>EL</b><span>CATÁLOGO</span></h2>
+  </div>
+  <div class="filters reveal" role="tablist" aria-label="Filtrar por tipo">
+    <button class="chip is-on" data-filter="all">Todo</button>
+    <button class="chip" data-filter="app">Apps</button>
+    <button class="chip" data-filter="dashboard">Dashboards</button>
+    <button class="chip" data-filter="extension">Extensiones</button>
+    <button class="chip" data-filter="web">Webs</button>
+    <button class="chip" data-filter="proyecto">Proyectos</button>
+  </div>
+  <p class="sample-note">Productos de ejemplo: aquí irán los tuyos.</p>
+  <div class="grid" id="grid">
+    <!-- Contenido de respaldo: si el JS falla, se ve esta lista -->
+    <noscript><p>Activa JavaScript para ver el catálogo interactivo.</p></noscript>
   </div>
 </section>
 
@@ -235,153 +167,6 @@
   <p class="cmp-hint">Arrastra para comparar</p>
 </section>
 
-<!-- ================= SCROLLYTELLING: DE LA IDEA AL PRODUCTO ================= -->
-<section class="ss" id="proceso" aria-label="De la idea al producto">
-  <div class="ss-wrap">
-
-    <!-- Escenario fijo con el objeto que se transforma -->
-    <div class="ss-stage" aria-hidden="true">
-      <div class="ss-stage-in">
-        <svg class="ss-svg" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <defs>
-            <radialGradient id="ssHalo"><stop offset="0" stop-color="#ee6a3c" stop-opacity=".55"/><stop offset=".55" stop-color="#ee6a3c" stop-opacity=".12"/><stop offset="1" stop-color="#ee6a3c" stop-opacity="0"/></radialGradient>
-            <radialGradient id="ssCore" cx=".38" cy=".34" r=".75"><stop offset="0" stop-color="#ffc3a3"/><stop offset=".45" stop-color="#ee6a3c"/><stop offset="1" stop-color="#b8441f"/></radialGradient>
-            <linearGradient id="ssCard" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#f6ecdc"/><stop offset="1" stop-color="#e6d6bc"/></linearGradient>
-            <radialGradient id="ssShadow"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-            <pattern id="ssDotP" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#8d939d"/></pattern>
-            <radialGradient id="ssFade"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-            <mask id="ssDotMask"><rect x="20" y="40" width="360" height="360" fill="url(#ssFade)"/></mask>
-          </defs>
-
-          <!-- 01 · halo de la chispa -->
-          <circle class="ss-halo" cx="200" cy="220" r="185" fill="url(#ssHalo)"/>
-          <!-- 02 · papel de boceto (retícula de puntos) -->
-          <rect class="ss-dots" x="20" y="40" width="360" height="360" fill="url(#ssDotP)" mask="url(#ssDotMask)" style="opacity:0"/>
-
-          <!-- sombra de la tarjeta final -->
-          <ellipse class="ss-shadow" cx="200" cy="408" rx="125" ry="14" fill="url(#ssShadow)" style="opacity:0"/>
-
-          <!-- FORMA CENTRAL (el JS la deforma) -->
-          <path class="ss-core-b" fill="url(#ssCard)" style="opacity:0" d="M296,220A96,96 0 1,1 104,220A96,96 0 1,1 296,220Z"/>
-          <path class="ss-core-a" fill="url(#ssCore)" d="M296,220A96,96 0 1,1 104,220A96,96 0 1,1 296,220Z"/>
-          <path class="ss-core-s" fill="none" stroke="#f1e4cf" stroke-width="1.6" style="opacity:0" d="M296,220A96,96 0 1,1 104,220A96,96 0 1,1 296,220Z"/>
-          <circle class="ss-shine" cx="172" cy="190" r="26" fill="#fff" style="opacity:.45"/>
-          <path class="ss-spark" fill="#fff6ea" d="M200 190 C203 210 210 217 230 220 C210 223 203 230 200 250 C197 230 190 223 170 220 C190 217 197 210 200 190Z"/>
-
-          <!-- 02 · wireframe: guías que se dibujan -->
-          <g class="ss-wire" stroke="#f1e4cf" stroke-width="1" stroke-linecap="round">
-            <line class="ss-draw" pathLength="1" x1="160" y1="100" x2="160" y2="340" stroke-opacity=".5"/>
-            <line class="ss-draw" pathLength="1" x1="240" y1="100" x2="240" y2="340" stroke-opacity=".5"/>
-            <line class="ss-draw" pathLength="1" x1="80" y1="180" x2="320" y2="180" stroke-opacity=".5"/>
-            <line class="ss-draw" pathLength="1" x1="80" y1="260" x2="320" y2="260" stroke-opacity=".5"/>
-            <line class="ss-draw" pathLength="1" x1="80" y1="100" x2="320" y2="340" stroke-opacity=".3"/>
-            <line class="ss-draw" pathLength="1" x1="320" y1="100" x2="80" y2="340" stroke-opacity=".3"/>
-            <circle class="ss-draw" pathLength="1" cx="200" cy="220" r="120" stroke="#ee6a3c" stroke-opacity=".8"/>
-            <path class="ss-draw" pathLength="1" d="M80 76H320M80 70V82M320 70V82" stroke-opacity=".7"/>
-            <path class="ss-draw" pathLength="1" d="M56 100V340M50 100H62M50 340H62" stroke-opacity=".7"/>
-            <text class="ss-dim-t" x="200" y="64" text-anchor="middle" font-size="11" letter-spacing="2" fill="#8d939d" stroke="none">240 × 240</text>
-          </g>
-          <g class="ss-handles" fill="#1c1f25" stroke="#ee6a3c" stroke-width="1.5" style="opacity:0">
-            <rect x="76" y="96" width="8" height="8"/><rect x="316" y="96" width="8" height="8"/>
-            <rect x="76" y="336" width="8" height="8"/><rect x="316" y="336" width="8" height="8"/>
-          </g>
-
-          <!-- 03 · construcción: conexiones, módulos, nodos y pulsos -->
-          <g class="ss-links" stroke="#ee6a3c" stroke-width="1.6" stroke-opacity=".7">
-            <line class="ss-draw" pathLength="1" x1="140" y1="160" x2="200" y2="160"/><line class="ss-draw" pathLength="1" x1="200" y1="160" x2="260" y2="160"/>
-            <line class="ss-draw" pathLength="1" x1="140" y1="220" x2="200" y2="220"/><line class="ss-draw" pathLength="1" x1="200" y1="220" x2="260" y2="220"/>
-            <line class="ss-draw" pathLength="1" x1="140" y1="280" x2="200" y2="280"/><line class="ss-draw" pathLength="1" x1="200" y1="280" x2="260" y2="280"/>
-            <line class="ss-draw" pathLength="1" x1="140" y1="160" x2="140" y2="220"/><line class="ss-draw" pathLength="1" x1="140" y1="220" x2="140" y2="280"/>
-            <line class="ss-draw" pathLength="1" x1="200" y1="160" x2="200" y2="220"/><line class="ss-draw" pathLength="1" x1="200" y1="220" x2="200" y2="280"/>
-            <line class="ss-draw" pathLength="1" x1="260" y1="160" x2="260" y2="220"/><line class="ss-draw" pathLength="1" x1="260" y1="220" x2="260" y2="280"/>
-          </g>
-          <g class="ss-mods" stroke-width="1.4">
-            <rect class="ss-mod" x="117" y="137" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="177" y="137" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="237" y="137" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="117" y="197" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="177" y="197" width="46" height="46" rx="10" fill="#ee6a3c" stroke="#ffb08a" transform="scale(0)"/>
-            <rect class="ss-mod" x="237" y="197" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="117" y="257" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="177" y="257" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-            <rect class="ss-mod" x="237" y="257" width="46" height="46" rx="10" fill="#2b3038" fill-opacity=".85" stroke="#4a515c" transform="scale(0)"/>
-          </g>
-          <g class="ss-nodes" fill="#f1e4cf">
-            <circle cx="200" cy="80" r="2.6"/><circle cx="330" cy="200" r="2.6"/><circle cx="300" cy="330" r="2.6"/>
-            <circle cx="90" cy="320" r="2.6"/><circle cx="70" cy="180" r="2.6"/><circle cx="130" cy="90" r="2.6"/>
-            <circle cx="290" cy="110" r="2.6"/><circle cx="200" cy="370" r="2.6"/><circle cx="340" cy="270" r="2.6"/>
-          </g>
-          <g class="ss-pulses" fill="#ffd2b8"><circle r="3.2" style="opacity:0"/><circle r="3.2" style="opacity:0"/><circle r="3.2" style="opacity:0"/></g>
-
-          <!-- 04 · interfaz del producto terminado -->
-          <g class="ss-ui">
-            <g style="opacity:0"><circle cx="98" cy="84" r="4" fill="#c9bba3"/><circle cx="112" cy="84" r="4" fill="#c9bba3"/><circle cx="126" cy="84" r="4" fill="#c9bba3"/><rect x="252" y="78" width="52" height="12" rx="6" fill="#d9c9ad"/></g>
-            <g style="opacity:0"><rect x="96" y="106" width="44" height="44" rx="11" fill="#ee6a3c"/><text x="118" y="134" text-anchor="middle" font-size="16" font-weight="700" fill="#f6ecdc">23</text></g>
-            <g style="opacity:0"><rect x="154" y="112" width="118" height="12" rx="6" fill="#1c1f25"/><rect x="154" y="132" width="78" height="9" rx="4.5" fill="#9a8f7f"/></g>
-            <rect x="96" y="166" width="208" height="98" rx="12" fill="#e9dbc4" style="opacity:0"/>
-            <path class="ss-draw ss-chart" pathLength="1" d="M110 246C130 238 140 214 160 218S196 198 214 206S250 186 268 182S286 176 290 174" stroke="#ee6a3c" stroke-width="3" stroke-linecap="round" style="opacity:0"/>
-            <circle cx="290" cy="174" r="5" fill="#ee6a3c" style="opacity:0"/>
-            <g style="opacity:0"><rect x="96" y="284" width="140" height="9" rx="4.5" fill="#b3a690"/><rect x="96" y="302" width="96" height="9" rx="4.5" fill="#cbbfa9"/></g>
-            <g style="opacity:0"><rect x="266" y="282" width="38" height="20" rx="10" fill="#ee6a3c"/><circle cx="294" cy="292" r="7" fill="#f6ecdc"/></g>
-            <g style="opacity:0"><rect x="96" y="328" width="208" height="36" rx="12" fill="#1c1f25"/><text x="200" y="351" text-anchor="middle" font-size="13" font-weight="500" letter-spacing="1" fill="#f1e4cf">Abrir producto</text></g>
-          </g>
-        </svg>
-
-        <div class="ss-meter"><span class="ss-meter-n">01</span><span class="ss-meter-l">La idea</span><i><b></b></i></div>
-      </div>
-    </div>
-
-    <!-- Textos: un apartado por fase -->
-    <div class="ss-steps">
-      <article class="ss-step is-on" data-phase="0">
-        <p class="kicker">01 · La idea</p>
-        <h2 class="title sm"><b>TODO EMPIEZA</b><span>CON UNA CHISPA</span></h2>
-        <p class="ss-txt">Soy el primo detrás de <strong>primosclub23</strong>. Me fijo en los problemas pequeños del día a día y los convierto en productos digitales hechos con inteligencia artificial.</p>
-        <div class="ss-tags"><span>Apps</span><span>Dashboards</span><span>Extensiones</span><span>Webs</span></div>
-      </article>
-      <article class="ss-step" data-phase="1">
-        <p class="kicker">02 · El concepto</p>
-        <h2 class="title sm"><b>LE DOY</b><span>ESTRUCTURA</span></h2>
-        <p class="ss-txt">Antes de construir nada, la idea se dibuja: <strong>qué problema resuelve, para quién es y qué pantallas necesita</strong>. Un boceto limpio ahorra semanas de trabajo.</p>
-      </article>
-      <article class="ss-step" data-phase="2">
-        <p class="kicker">03 · La construcción</p>
-        <h2 class="title sm"><b>PIEZA A</b><span>PIEZA</span></h2>
-        <p class="ss-txt">Aquí entra la IA: genera el código, conecta servicios y automatiza lo repetitivo. <strong>Yo dirijo, pruebo y ajusto</strong> cada módulo hasta que todo encaja.</p>
-      </article>
-      <article class="ss-step" data-phase="3">
-        <p class="kicker">04 · El producto</p>
-        <h2 class="title sm"><b>LISTO PARA</b><span>USAR</span></h2>
-        <p class="ss-txt">La idea ya es algo que puedes <strong>abrir, instalar y usar hoy</strong>. Cada producto del catálogo ha hecho este mismo camino.</p>
-        <div class="ss-ctas"><a class="btn" href="#productos">Ver el catálogo</a><a class="btn ghosty" href="#contacto">Tengo una idea</a></div>
-      </article>
-    </div>
-
-  </div>
-</section>
-
-<!-- ================= PRODUCTOS ================= -->
-<section class="products" id="productos">
-  <span class="ghost ghost-sec" data-speed="0.15" aria-hidden="true">LAB</span>
-  <div class="sec-head reveal">
-    <p class="kicker">Productos</p>
-    <h2 class="title sm"><b>EL</b><span>CATÁLOGO</span></h2>
-  </div>
-  <div class="filters reveal" role="tablist" aria-label="Filtrar por tipo">
-    <button class="chip is-on" data-filter="all">Todo</button>
-    <button class="chip" data-filter="app">Apps</button>
-    <button class="chip" data-filter="dashboard">Dashboards</button>
-    <button class="chip" data-filter="extension">Extensiones</button>
-    <button class="chip" data-filter="web">Webs</button>
-    <button class="chip" data-filter="proyecto">Proyectos</button>
-  </div>
-  <p class="sample-note">Productos de ejemplo: aquí irán los tuyos.</p>
-  <div class="grid" id="grid">
-    <!-- Contenido de respaldo: si el JS falla, se ve esta lista -->
-    <noscript><p>Activa JavaScript para ver el catálogo interactivo.</p></noscript>
-  </div>
-</section>
-
 <!-- ================= CONTACTO ================= -->
 <section class="contact" id="contacto">
   <div class="contact-diag" data-speed="-0.08" aria-hidden="true"></div>
@@ -403,9 +188,8 @@
   <span id="year">2026</span>
 </footer>
 
-<script src="lib/gsap.min.js?v=3.12.5" defer></script>
 <script src="productos.js?v=20261202" defer></script>
-<script src="main.js?v=20261202d" defer></script>
-<script src="scrolly.js?v=20261202d" defer></script>
+<script src="main.js?v=20261202e" defer></script>
+<script src="journey.js?v=20261202f" defer></script>
 </body>
 </html>

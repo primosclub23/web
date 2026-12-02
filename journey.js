@@ -1,0 +1,159 @@
+/* =====================================================================
+   primosclub23 — Escena inicial "Todo empieza aquí"
+   Pinta en un <canvas> el fotograma que toca según el scroll.
+   Los fotogramas salen de dos vídeos: libreta → despiece → producto.
+   Script clásico (IIFE), sin dependencias.
+   ===================================================================== */
+(function () {
+  'use strict';
+  var root = document.querySelector('.jr');
+  if (!root) return;
+  var canvas = root.querySelector('.jr-canvas'), ctx = canvas && canvas.getContext('2d');
+  if (!ctx) return;
+  var sticky = root.querySelector('.jr-sticky');
+  var steps = [].slice.call(root.querySelectorAll('.jr-step'));
+  var labels = [].slice.call(root.querySelectorAll('.jr-labels li'));
+  var rail = [].slice.call(root.querySelectorAll('.jr-rail span'));
+  var loadEl = root.querySelector('.jr-load');
+
+  var TOTAL = +root.dataset.frames, SEG = +root.dataset.seg;      // nº de fotogramas y dónde acaba el 1er vídeo
+  var EXT = root.dataset.ext || 'webp';
+  var mobile = window.matchMedia('(max-width: 820px)').matches;
+  var PATH = mobile ? root.dataset.pathM : root.dataset.path;
+  var BG = root.dataset.bg || '#15171b';
+
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(x) { return x * x * (3 - 2 * x); }
+  function seg(p, a, b) { return clamp((p - a) / (b - a), 0, 1); }
+  function name(i) { return PATH + String(i + 1).padStart(4, '0') + '.' + EXT; }
+
+  /* ---------- carga de fotogramas: primero el 1º, luego uno de cada 6, luego el resto ---------- */
+  var frames = new Array(TOTAL), loaded = 0, order = [], seen = {};
+  function push(i) { if (i >= 0 && i < TOTAL && !seen[i]) { seen[i] = 1; order.push(i); } }
+  push(0); push(SEG - 1); push(TOTAL - 1);
+  for (var s = 6; s >= 1; s = s === 6 ? 3 : s === 3 ? 1 : 0) { for (var k = 0; k < TOTAL; k += s) push(k); if (s === 1) break; }
+  var running = 0, next = 0, MAXPAR = 6;
+  function pump() {
+    while (running < MAXPAR && next < order.length) {
+      (function (i) {
+        var img = new Image(); running++;
+        img.decoding = 'async';
+        img.onload = function () { frames[i] = img; loaded++; running--; if (i === 0) firstReady(); progressText(); wake(); pump(); };
+        img.onerror = function () { running--; pump(); };
+        img.src = name(i);
+      })(order[next++]);
+    }
+  }
+  function progressText() { if (loadEl) loadEl.textContent = loaded < TOTAL ? 'Cargando ' + Math.round(loaded / TOTAL * 100) + '%' : ''; }
+  function firstReady() { root.classList.add('ready'); resize(); }
+  pump();
+
+  /* ---------- tamaño del lienzo ---------- */
+  var W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = sticky.clientWidth; H = sticky.clientHeight;
+    canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
+    lastDrawn = ''; wake();
+  }
+  window.addEventListener('resize', function () { mobile = window.matchMedia('(max-width: 820px)').matches; resize(); });
+
+  /* encuadre: en ordenador llena la pantalla; en móvil se ve la parte derecha (el objeto) arriba.
+     fp (0→1) es el avance hacia el producto final: la imagen se aparta para dejar sitio al texto. */
+  function layout(iw, ih, fp) {
+    var s, dx, dy;
+    if (W / H < 0.9) {               // vertical (móvil)
+      var frac = 0.58 + 0.22 * fp;   // parte del ancho de la imagen que se ve (al final, más para que quepa el móvil)
+      s = W / (iw * frac);
+      dx = W - iw * s * (0.96 + 0.03 * fp);
+      dy = Math.max(60, H * 0.3 - ih * s / 2);
+    } else {
+      s = Math.max(W / iw, H / ih) * (1 - 0.08 * fp);
+      dx = (W - iw * s) * 0.62 + W * 0.16 * fp;
+      dy = (H - ih * s) / 2;
+    }
+    return { s: s, dx: dx, dy: dy };
+  }
+
+  /* ---------- guion: qué fotograma toca en cada punto del scroll ----------
+     0–10 %  quieto en la libreta (título)
+     10–42 % la idea se despieza (vídeo 1)
+     42–58 % quieto con las piezas flotando (etiquetas)
+     58–90 % todo encaja en el móvil y el portátil (vídeo 2)
+     90–100% quieto en el producto (botones)                               */
+  function frameAt(p) {
+    if (p < 0.10) return 0;
+    if (p < 0.42) return Math.round(ease(seg(p, 0.10, 0.42)) * (SEG - 1));
+    if (p < 0.58) return SEG - 1;
+    if (p < 0.90) return SEG + Math.round(ease(seg(p, 0.58, 0.90)) * (TOTAL - SEG - 1));
+    return TOTAL - 1;
+  }
+  function nearestLoaded(i) {
+    if (frames[i]) return i;
+    for (var d = 1; d < TOTAL; d++) { if (frames[i - d]) return i - d; if (frames[i + d]) return i + d; }
+    return -1;
+  }
+
+  var lastDrawn = '', lastStep = -1, lastLab = null;
+  function draw(p) {
+    var want = frameAt(p), i = nearestLoaded(want);
+    var fp = ease(seg(p, 0.6, 0.92));
+    var key = i + ':' + fp.toFixed(3) + ':' + W + 'x' + H;
+    if (i >= 0 && key !== lastDrawn) {
+      var img = frames[i], iw = img.naturalWidth, ih = img.naturalHeight, L = layout(iw, ih, fp);
+      var dw = iw * L.s, dh = ih * L.s;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
+      ctx.drawImage(img, L.dx, L.dy, dw, dh);
+      // funde los bordes de la imagen con el fondo cuando queda hueco
+      fadeEdge(L.dx, 0, L.dx + 140, 0, L.dx > 0);
+      fadeEdge(0, L.dy, 0, L.dy + 90, L.dy > 0);
+      fadeEdge(0, L.dy + dh, 0, L.dy + dh - 120, L.dy + dh < H);
+      lastDrawn = key;
+      placeLabels(L, iw, ih);
+    }
+    // textos
+    var st = p < 0.075 ? 0 : (p > 0.36 && p < 0.62) ? 1 : p > 0.84 ? 2 : -1;
+    if (st !== lastStep) { lastStep = st; steps.forEach(function (s, k) { s.classList.toggle('on', k === st); }); }
+    var labOn = p > 0.41 && p < 0.6;
+    if (labOn !== lastLab) { lastLab = labOn; labels.forEach(function (l, k) { l.style.transitionDelay = labOn ? (k * 0.07) + 's' : '0s'; l.classList.toggle('on', labOn); }); }
+    root.style.setProperty('--jr-p', p.toFixed(3));
+    var r = p < 0.34 ? 0 : p < 0.7 ? 1 : 2;
+    rail.forEach(function (s, k) { s.classList.toggle('on', k === r); });
+  }
+  function fadeEdge(x0, y0, x1, y1, on) {
+    if (!on) return;
+    var g = ctx.createLinearGradient(x0, y0, x1, y1);
+    g.addColorStop(0, BG); g.addColorStop(1, 'rgba(21,23,27,0)');
+    ctx.fillStyle = g;
+    if (x1 !== x0) ctx.fillRect(Math.min(x0, x1), 0, Math.abs(x1 - x0), H);
+    else ctx.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0));
+    if (x1 !== x0) { ctx.fillStyle = BG; ctx.fillRect(0, 0, Math.max(0, x0), H); }
+  }
+  function placeLabels(L, iw, ih) {
+    labels.forEach(function (l) {
+      l.style.left = (L.dx + (+l.dataset.x) * iw * L.s).toFixed(1) + 'px';
+      l.style.top = (L.dy + (+l.dataset.y) * ih * L.s).toFixed(1) + 'px';
+    });
+  }
+
+  /* ---------- seguimiento del scroll (medido en vivo, suavizado) ---------- */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, target = 0, raf = 0, last = performance.now();
+  function measure() {
+    var r = root.getBoundingClientRect(), span = r.height - (window.innerHeight || H);
+    target = span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+  }
+  function frame(now) {
+    raf = 0; measure();
+    var dt = Math.min(0.1, Math.max(0, now - last) / 1000); last = now;
+    cur += (target - cur) * (reduce ? 1 : 1 - Math.exp(-dt * 10));
+    if (Math.abs(target - cur) < 0.0004) cur = target;
+    draw(cur);
+    if (cur !== target) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  document.addEventListener('scroll', wake, { passive: true, capture: true });
+  window.addEventListener('load', wake);
+  resize(); measure(); cur = target; wake();
+})();

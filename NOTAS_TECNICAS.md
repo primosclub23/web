@@ -7,12 +7,12 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | Toda la web: portada en carrusel, manifiesto, historia, scrollytelling, catálogo, contacto y el contenedor de la ficha de producto (`#pd`). |
+| `index.html` | Toda la web: escena inicial "Todo empieza aquí", catálogo, manifiesto, historia, contacto y el contenedor de la ficha de producto (`#pd`). |
 | `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos. Cada entrada genera su tarjeta y su página. |
 | `main.js` | Catálogo, filtros, carrusel, parallax, historia, menú y la ficha/rutas de producto. |
-| `scrolly.js` + `scrolly.css` | Sección "De la idea al producto": objeto SVG fijo que se transforma con el scroll (chispa → boceto → módulos → tarjeta). |
+| `journey.js` + `journey.css` | Escena inicial: secuencia de 121 fotogramas reales (libreta → idea despiezada → móvil y portátil) pintada en un `<canvas>` según el scroll, con textos y etiquetas por fase. |
+| `assets/journey/d/`, `assets/journey/m/` | Fotogramas WebP de la escena: 1600 px para ordenador (≈5 MB) y 960 px para móvil (≈2,6 MB). |
 | `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
-| `lib/gsap.min.js` | GSAP 3.12.5 en local (sacado de npm). Solo se usa para la inclinación del objeto con el ratón. |
 | `assets/` | Logo PR23 (`logo-pr23.svg`), favicon y capturas de producto en `assets/img/` (WebP). |
 | `.htaccess` | Caché, HTTPS obligatorio, rutas de producto y seguridad (ver abajo). |
 
@@ -41,15 +41,26 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 
 ## Decisiones no obvias
 
-- **Scrollytelling sin ScrollTrigger.** El progreso se mide en cada fotograma con `getBoundingClientRect()` y se suaviza a mano.
-  ScrollTrigger guarda posiciones calculadas al cargar y en algunos visores y pantallas táctiles se quedaba atascado (ver bugs).
-- **El objeto se transforma con una superelipse propia** (círculo → cuadrado redondeado → tarjeta) en vez de un plugin de morphing:
-  sin dependencias y a 60 fps.
-- **Mesetas en el scroll** (`plateau()` en `scrolly.js`): la forma se queda quieta mientras su texto está centrado y cambia entre apartados.
-- **prefers-reduced-motion:** el objeto sigue cambiando con el scroll (lo controla quien lee), pero se apaga lo que se mueve solo
-  (respiración, órbitas, pulsos, inclinación). Windows trae esa opción activada en muchos equipos.
+- **Escena inicial con fotogramas reales, no vídeo.** Las imágenes clave (libreta, despiece, producto) se generaron con IA
+  (Higgsfield, GPT Image 2.6) y las dos transiciones con Seedance 2.5 a 1080p usando la imagen inicial y final de cada tramo.
+  De los vídeos se extrae uno de cada dos fotogramas a WebP. Un `<video>` movido con `currentTime` va a saltos en muchos
+  navegadores; los fotogramas en `<canvas>` van fluidos y permiten ir hacia atrás.
+- **Guion de la escena** (`frameAt()` en `journey.js`): 0–10 % libreta quieta (título), 10–42 % despiece, 42–58 % quieto con
+  etiquetas, 58–90 % se monta el producto, 90–100 % quieto con los botones. Los fotogramas del 1 al 61 son el primer vídeo.
+- **Etiquetas de las piezas**: posiciones en `data-x`/`data-y` (0 a 1 sobre la imagen) medidas en el fotograma 61.
+  Si se cambian los fotogramas, hay que volver a medirlas.
+- **Carga progresiva**: primero el fotograma 1 (también como `<img>` para que se vea al instante), luego el último de cada tramo,
+  luego uno de cada 6, 3 y el resto. Si falta un fotograma se pinta el más cercano ya cargado.
+- **Encuadre**: en ordenador la imagen cubre la pantalla y en la fase final se aparta a la derecha para dejar sitio al texto;
+  en móvil se ve la mitad derecha de la imagen arriba y el texto abajo.
+- **El progreso del scroll se mide en vivo** en cada fotograma (`getBoundingClientRect`) y se suaviza a mano: no depende de
+  posiciones calculadas al cargar (ver bugs).
+- **prefers-reduced-motion:** la escena sigue avanzando con el scroll (lo controla quien lee), sin suavizado.
 
 ## Bugs y lecciones
+
+- **2 dic 2026: la sección SVG "de la idea al producto" (scrolly.js) se sustituyó por la escena de fotogramas reales.**
+  Las lecciones de abajo sobre el scroll siguen aplicadas en `journey.js`.
 
 - **El objeto no cambiaba y se quedaba en la tarjeta final** (visto en el visor de Claude en táctil). Causa: ScrollTrigger calculaba
   inicio y fin al cargar y en ese entorno daba progreso 1. Solución: medir en vivo en cada fotograma y escuchar el scroll de cualquier
