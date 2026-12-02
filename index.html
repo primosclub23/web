@@ -9,9 +9,10 @@
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261202e">
-<link rel="stylesheet" href="journey.css?v=20261202f">
+<link rel="stylesheet" href="cover.css?v=20261202j">
+<link rel="stylesheet" href="journey.css?v=20261202h">
 </head>
 <body>
 
@@ -21,22 +22,39 @@
     <img class="brand-logo" src="assets/logo-pr23.svg" alt="" width="40" height="40"><span>primosclub<b>23</b></span>
   </a>
   <nav class="nav-links" aria-label="Principal">
+    <a href="#idea">La idea</a>
     <a href="#productos">Productos</a>
-    <a href="#historia">Historia</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <div class="menu-overlay" aria-hidden="true">
+  <a href="#idea">La idea</a>
   <a href="#productos">Productos</a>
-  <a href="#historia">Historia</a>
   <a href="#contacto">Contacto</a>
 </div>
 
 <main>
-<!-- ================= ESCENA INICIAL: TODO EMPIEZA AQUÍ ================= -->
-<section class="jr" id="inicio" aria-label="De la idea al producto"
+<!-- ================= PORTADA ================= -->
+<section class="cv" id="inicio" aria-label="Portada">
+  <div class="cv-sticky">
+    <div class="cv-bg" aria-hidden="true"></div>
+    <h1 class="sr-only">primosclub23: productos digitales hechos con inteligencia artificial</h1>
+    <p class="cv-tag" aria-hidden="true">Productos digitales · hechos con IA</p>
+    <div class="cv-word cv-back" aria-hidden="true"><span class="cv-line l1"><span class="cv-l" data-i="0" style="--d:0"><i>P</i></span><span class="cv-l" data-i="1" style="--d:1"><i>R</i></span><span class="cv-l" data-i="2" style="--d:2"><i>I</i></span><span class="cv-l" data-i="3" style="--d:3"><i>M</i></span><span class="cv-l" data-i="4" style="--d:4"><i>O</i></span><span class="cv-l" data-i="5" style="--d:5"><i>S</i></span></span><span class="cv-line l2"><span class="cv-l" data-i="0" style="--d:6"><i>C</i></span><span class="cv-l" data-i="1" style="--d:7"><i>L</i></span><span class="cv-l" data-i="2" style="--d:8"><i>U</i></span><span class="cv-l" data-i="3" style="--d:9"><i>B</i></span><span class="cv-l or" data-i="4" style="--d:10"><i>2</i></span><span class="cv-l or" data-i="5" style="--d:11"><i>3</i></span></span></div>
+    <img class="cv-pencil" src="assets/cover/lapiz.webp" alt="" width="1800" height="1022" fetchpriority="high">
+    <div class="cv-word cv-front" aria-hidden="true"><span class="cv-line l1"><span class="cv-l" data-i="0" style="--d:0"><i>P</i></span><span class="cv-l" data-i="1" style="--d:1"><i>R</i></span><span class="cv-l" data-i="2" style="--d:2"><i>I</i></span><span class="cv-l" data-i="3" style="--d:3"><i>M</i></span><span class="cv-l f" data-i="4" style="--d:4"><i>O</i></span><span class="cv-l" data-i="5" style="--d:5"><i>S</i></span></span><span class="cv-line l2"><span class="cv-l" data-i="0" style="--d:6"><i>C</i></span><span class="cv-l" data-i="1" style="--d:7"><i>L</i></span><span class="cv-l f" data-i="2" style="--d:8"><i>U</i></span><span class="cv-l" data-i="3" style="--d:9"><i>B</i></span><span class="cv-l or" data-i="4" style="--d:10"><i>2</i></span><span class="cv-l or" data-i="5" style="--d:11"><i>3</i></span></span></div>
+    <div class="cv-grain" aria-hidden="true"></div>
+    <div class="cv-meta">
+      <p>Apps, dashboards, extensiones y webs. <strong>Ideas pequeñas convertidas en productos reales</strong> con inteligencia artificial.</p>
+      <span class="jr-hint"><i></i>Desliza para ver de dónde salen</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LA IDEA: TODO EMPIEZA AQUÍ ================= -->
+<section class="jr" id="idea" aria-label="La idea: de la libreta al producto"
   data-frames="121" data-seg="61" data-ext="webp" data-bg="#15171b"
   data-path="assets/journey/d/" data-path-m="assets/journey/m/">
   <div class="jr-sticky">
@@ -46,28 +64,42 @@
 
     <ul class="jr-labels" aria-hidden="true">
       <!-- data-x / data-y: posición de cada pieza dentro de la imagen (0 a 1) -->
-      <li data-x="0.775" data-y="0.105"><b>Pantallas</b></li>
-      <li class="l" data-x="0.588" data-y="0.27"><b>Datos</b></li>
-      <li data-x="0.769" data-y="0.383"><b>Interfaz</b></li>
-      <li class="l" data-x="0.58" data-y="0.52"><b>Código</b></li>
-      <li data-x="0.756" data-y="0.633"><b><span class="full">Inteligencia artificial</span><span class="short">IA</span></b></li>
+      <li data-x="0.775" data-y="0.105"><b><span>Pantallas</span><small>Cómo se ve y cómo se usa</small></b></li>
+      <li class="l" data-x="0.588" data-y="0.27"><b><span>Datos</span><small>Lo que mide y te enseña</small></b></li>
+      <li data-x="0.769" data-y="0.383"><b><span>Interfaz</span><small>Botones y tarjetas claros</small></b></li>
+      <li class="l" data-x="0.58" data-y="0.52"><b><span>Código</span><small>Lo que hace que funcione</small></b></li>
+      <li data-x="0.756" data-y="0.633"><b><span><span class="full">Inteligencia artificial</span><span class="short">IA</span></span><small>Mi compañera para construirlo</small></b></li>
     </ul>
 
     <div class="jr-copy">
       <div class="jr-step on">
-        <p class="kicker">primosclub23 · productos hechos con IA</p>
-        <h1 class="title"><b>TODO EMPIEZA</b><span>AQUÍ</span></h1>
-        <p class="lead">Con una nota en una libreta y una pregunta: <strong>¿y si…?</strong> Así nace cada app, web y herramienta que vas a ver aquí.</p>
-        <span class="jr-hint"><i></i>Baja y mira cómo crece</span>
+        <p class="kicker">La idea</p>
+        <h2 class="title"><b>TODO EMPIEZA</b><span>AQUÍ</span></h2>
+        <p class="lead">Con una nota en una libreta y una pregunta: <strong>¿y si…?</strong></p>
       </div>
       <div class="jr-step">
-        <p class="kicker">La idea se despieza</p>
-        <h2 class="title mid"><b>PIEZA</b><span>A PIEZA</span></h2>
-        <p class="lead">Boceto, pantallas, datos y código. <strong>La IA me ayuda a convertir cada trozo de la idea</strong> en algo que funciona de verdad.</p>
+        <p class="kicker">01 · Me fijaba en todo</p>
+        <h3 class="title mid"><b>UN PROBLEMA</b><span>PEQUEÑO</span></h3>
+        <p class="lead">La tarea que repites cada semana, la hoja de cálculo que nadie entiende, el aviso que llega tarde. <strong>Siempre veía algo que se podía hacer mejor.</strong></p>
       </div>
       <div class="jr-step">
-        <p class="kicker">Y al final</p>
-        <h2 class="title mid"><b>SE CONVIERTE</b><span>EN PRODUCTO</span></h2>
+        <p class="kicker">02 · Pero no sabía darle forma</p>
+        <h3 class="title mid"><b>LA IDEA SE</b><span>QUEDABA AHÍ</span></h3>
+        <p class="lead">Convertirla en una app era cosa de programadores y de presupuestos que no tenía. <strong>Hasta que llegó la IA.</strong></p>
+      </div>
+      <div class="jr-step">
+        <p class="kicker">03 · La IA lo cambia todo</p>
+        <h3 class="title mid"><b>PIEZA</b><span>A PIEZA</span></h3>
+        <p class="lead">Ahora la idea se separa en sus partes y <strong>la IA me ayuda a construir cada una</strong>: lo que se ve, lo que mide, lo que lo hace funcionar.</p>
+      </div>
+      <div class="jr-step">
+        <p class="kicker">04 · Todo encaja</p>
+        <h3 class="title mid"><b>PRUEBO, AJUSTO</b><span>Y PULO</span></h3>
+        <p class="lead">Junto las piezas, lo uso, lo rompo y lo mejoro <strong>hasta que funciona como tiene que funcionar.</strong></p>
+      </div>
+      <div class="jr-step">
+        <p class="kicker">05 · Y al final</p>
+        <h3 class="title mid"><b>SE CONVIERTE</b><span>EN PRODUCTO</span></h3>
         <p class="lead">Una app, una web, una extensión o un dashboard <strong>listo para usar hoy</strong>.</p>
         <div class="jr-ctas"><a class="btn" href="#productos">Ver los productos</a><a class="btn ghosty" href="#contacto">Tengo una idea</a></div>
       </div>
@@ -112,34 +144,9 @@
 
 <!-- ================= HISTORIA ================= -->
 <section class="story" id="historia">
-  <span class="ghost ghost-story" data-speed="0.12" aria-hidden="true">IDEA</span>
   <div class="sec-head story-head reveal">
-    <p class="kicker">La historia</p>
-    <h2 class="title sm"><b>DE DÓNDE</b><span>SALE ESTO</span></h2>
-  </div>
-
-  <div class="timeline">
-    <div class="tl-line" aria-hidden="true"><i></i><b></b></div>
-    <article class="chap reveal">
-      <span class="chap-n" aria-hidden="true">01</span>
-      <h3><b>Me fijaba</b> en todo</h3>
-      <p>Siempre he sido de los que miran alrededor y ven cosas que se podrían hacer mejor. La tarea que repites cada semana, la hoja de cálculo que nadie entiende, el aviso que llega tarde. Problemas pequeños, del día a día, y para casi todos se me ocurría una solución.</p>
-    </article>
-    <article class="chap reveal">
-      <span class="chap-n" aria-hidden="true">02</span>
-      <h3><b>Pero no sabía</b> darle forma</h3>
-      <p>Tenía las ideas, pero no el camino. Convertir una idea en una app significaba saber programar o pagar a alguien que supiera. Hacía falta dinero, conocimientos y mucho tiempo. No estaba al alcance de cualquiera, así que las ideas se quedaban apuntadas en el móvil.</p>
-    </article>
-    <article class="chap reveal">
-      <span class="chap-n" aria-hidden="true">03</span>
-      <h3><b>Entonces</b> llegó la IA</h3>
-      <p>De repente podía explicar lo que quería con mis propias palabras y verlo tomar forma delante de mí. La IA hace de programador, de diseñador y de profesor a la vez. Lo que antes era un muro ahora es una conversación.</p>
-    </article>
-    <article class="chap reveal">
-      <span class="chap-n" aria-hidden="true">04</span>
-      <h3><b>Y nació</b> primosclub23</h3>
-      <p>Este es el sitio donde esas ideas por fin existen. Cada producto que ves aquí empezó como una nota en el móvil. Y si yo he podido, cualquiera con ganas de resolver algo también puede.</p>
-    </article>
+    <p class="kicker">Por qué ahora</p>
+    <h2 class="title sm"><b>ANTES</b><span>Y AHORA</span></h2>
   </div>
 
   <div class="compare reveal" style="--pos:50%">
@@ -190,6 +197,7 @@
 
 <script src="productos.js?v=20261202" defer></script>
 <script src="main.js?v=20261202e" defer></script>
-<script src="journey.js?v=20261202f" defer></script>
+<script src="cover.js?v=20261202g" defer></script>
+<script src="journey.js?v=20261202g" defer></script>
 </body>
 </html>

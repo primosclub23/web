@@ -7,9 +7,10 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | Toda la web: escena inicial "Todo empieza aquí", catálogo, manifiesto, historia, contacto y el contenedor de la ficha de producto (`#pd`). |
+| `index.html` | Toda la web: portada, "La idea" (escena de la libreta con la historia contada por pasos), catálogo, manifiesto, "Antes y ahora", contacto y el contenedor de la ficha de producto (`#pd`). |
 | `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos. Cada entrada genera su tarjeta y su página. |
 | `main.js` | Catálogo, filtros, carrusel, parallax, historia, menú y la ficha/rutas de producto. |
+| `cover.js` + `cover.css` + `assets/cover/lapiz.webp` | Portada: "PRIMOSCLUB23" gigante en Jost 800 (la letra del logo) con el lápiz naranja (PNG transparente generado con IA) intercalado: la palabra está dos veces, detrás y delante del lápiz, y en la capa de delante solo se ven las letras con clase `f` (la O y la U). Con el scroll las letras salen volando y el lápiz baja hacia la libreta. |
 | `journey.js` + `journey.css` | Escena inicial: secuencia de 121 fotogramas reales (libreta → idea despiezada → móvil y portátil) pintada en un `<canvas>` según el scroll, con textos y etiquetas por fase. |
 | `assets/journey/d/`, `assets/journey/m/` | Fotogramas WebP de la escena: 1600 px para ordenador (≈5 MB) y 960 px para móvil (≈2,6 MB). |
 | `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
@@ -45,8 +46,10 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
   (Higgsfield, GPT Image 2.6) y las dos transiciones con Seedance 2.5 a 1080p usando la imagen inicial y final de cada tramo.
   De los vídeos se extrae uno de cada dos fotogramas a WebP. Un `<video>` movido con `currentTime` va a saltos en muchos
   navegadores; los fotogramas en `<canvas>` van fluidos y permiten ir hacia atrás.
-- **Guion de la escena** (`frameAt()` en `journey.js`): 0–10 % libreta quieta (título), 10–42 % despiece, 42–58 % quieto con
-  etiquetas, 58–90 % se monta el producto, 90–100 % quieto con los botones. Los fotogramas del 1 al 61 son el primer vídeo.
+- **Guion de la escena** (`P` y `STEPS` en `journey.js`): 0–8 % libreta quieta ("Todo empieza aquí"), 8–36 % despiece mientras
+  se cuenta la historia, 36–64 % quieto con las etiquetas apareciendo de una en una, 64–90 % se monta el producto, 90–100 %
+  quieto con los botones. Seis textos, uno por tramo. Los fotogramas del 1 al 61 son el primer vídeo.
+- **La historia vive dentro de "La idea"**: la sección aparte de la historia se quedó solo con el comparador "Antes y ahora".
 - **Etiquetas de las piezas**: posiciones en `data-x`/`data-y` (0 a 1 sobre la imagen) medidas en el fotograma 61.
   Si se cambian los fotogramas, hay que volver a medirlas.
 - **Carga progresiva**: primero el fotograma 1 (también como `<img>` para que se vea al instante), luego el último de cada tramo,

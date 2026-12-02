@@ -76,16 +76,19 @@
   }
 
   /* ---------- guion: qué fotograma toca en cada punto del scroll ----------
-     0–10 %  quieto en la libreta (título)
-     10–42 % la idea se despieza (vídeo 1)
-     42–58 % quieto con las piezas flotando (etiquetas)
-     58–90 % todo encaja en el móvil y el portátil (vídeo 2)
+     0–8 %   quieto en la libreta ("Todo empieza aquí")
+     8–36 %  la idea se despieza (vídeo 1) mientras se cuenta la historia
+     36–64 % quieto con las piezas flotando: cada etiqueta aparece y se explica
+     64–90 % todo encaja en el móvil y el portátil (vídeo 2)
      90–100% quieto en el producto (botones)                               */
+  var P = { v1a: 0.08, v1b: 0.36, v2a: 0.64, v2b: 0.90 };
+  // en qué tramo del scroll se ve cada texto (en el mismo orden que en el HTML)
+  var STEPS = [[0, 0.07], [0.10, 0.21], [0.23, 0.34], [0.38, 0.62], [0.66, 0.84], [0.87, 1.01]];
   function frameAt(p) {
-    if (p < 0.10) return 0;
-    if (p < 0.42) return Math.round(ease(seg(p, 0.10, 0.42)) * (SEG - 1));
-    if (p < 0.58) return SEG - 1;
-    if (p < 0.90) return SEG + Math.round(ease(seg(p, 0.58, 0.90)) * (TOTAL - SEG - 1));
+    if (p < P.v1a) return 0;
+    if (p < P.v1b) return Math.round(ease(seg(p, P.v1a, P.v1b)) * (SEG - 1));
+    if (p < P.v2a) return SEG - 1;
+    if (p < P.v2b) return SEG + Math.round(ease(seg(p, P.v2a, P.v2b)) * (TOTAL - SEG - 1));
     return TOTAL - 1;
   }
   function nearestLoaded(i) {
@@ -97,7 +100,7 @@
   var lastDrawn = '', lastStep = -1, lastLab = null;
   function draw(p) {
     var want = frameAt(p), i = nearestLoaded(want);
-    var fp = ease(seg(p, 0.6, 0.92));
+    var fp = ease(seg(p, P.v2a + 0.02, P.v2b + 0.02));
     var key = i + ':' + fp.toFixed(3) + ':' + W + 'x' + H;
     if (i >= 0 && key !== lastDrawn) {
       var img = frames[i], iw = img.naturalWidth, ih = img.naturalHeight, L = layout(iw, ih, fp);
@@ -113,12 +116,15 @@
       placeLabels(L, iw, ih);
     }
     // textos
-    var st = p < 0.075 ? 0 : (p > 0.36 && p < 0.62) ? 1 : p > 0.84 ? 2 : -1;
+    var st = -1;
+    for (var q = 0; q < STEPS.length; q++) if (p >= STEPS[q][0] && p < STEPS[q][1]) st = q;
     if (st !== lastStep) { lastStep = st; steps.forEach(function (s, k) { s.classList.toggle('on', k === st); }); }
-    var labOn = p > 0.41 && p < 0.6;
-    if (labOn !== lastLab) { lastLab = labOn; labels.forEach(function (l, k) { l.style.transitionDelay = labOn ? (k * 0.07) + 's' : '0s'; l.classList.toggle('on', labOn); }); }
+    // las etiquetas aparecen de una en una mientras se lee "Pieza a pieza"
+    var labKey = '';
+    labels.forEach(function (l, k) { var on = p > 0.385 + k * 0.035 && p < 0.63; labKey += on ? 1 : 0; l.classList.toggle('on', on); });
+    lastLab = labKey;
     root.style.setProperty('--jr-p', p.toFixed(3));
-    var r = p < 0.34 ? 0 : p < 0.7 ? 1 : 2;
+    var r = p < P.v1b ? 0 : p < P.v2a ? 1 : 2;
     rail.forEach(function (s, k) { s.classList.toggle('on', k === r); });
   }
   function fadeEdge(x0, y0, x1, y1, on) {
