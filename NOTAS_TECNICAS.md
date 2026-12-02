@@ -46,9 +46,9 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
   (Higgsfield, GPT Image 2.6) y las dos transiciones con Seedance 2.5 a 1080p usando la imagen inicial y final de cada tramo.
   De los vídeos se extrae uno de cada dos fotogramas a WebP. Un `<video>` movido con `currentTime` va a saltos en muchos
   navegadores; los fotogramas en `<canvas>` van fluidos y permiten ir hacia atrás.
-- **Guion de la escena** (`P` y `STEPS` en `journey.js`): 0–8 % libreta quieta ("Todo empieza aquí"), 8–36 % despiece mientras
-  se cuenta la historia, 36–64 % quieto con las etiquetas apareciendo de una en una, 64–90 % se monta el producto, 90–100 %
-  quieto con los botones. Seis textos, uno por tramo. Los fotogramas del 1 al 61 son el primer vídeo.
+- **Guion de la escena** (`P` y `STEPS` en `journey.js`): 0–5 % libreta quieta ("Todo empieza aquí"), 5–40 % despiece mientras
+  se cuenta la historia, 40–54 % quieto con las etiquetas apareciendo una tras otra, 54–92 % se monta el producto, 92–100 %
+  quieto con los botones. La sección mide 470vh (430vh en móvil): con 720vh había demasiado scroll sin que cambiara nada. Seis textos, uno por tramo. Los fotogramas del 1 al 61 son el primer vídeo.
 - **La historia vive dentro de "La idea"**: la sección aparte de la historia se quedó solo con el comparador "Antes y ahora".
 - **Etiquetas de las piezas**: posiciones en `data-x`/`data-y` (0 a 1 sobre la imagen) medidas en el fotograma 61.
   Si se cambian los fotogramas, hay que volver a medirlas.

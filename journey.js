@@ -76,14 +76,14 @@
   }
 
   /* ---------- guion: qué fotograma toca en cada punto del scroll ----------
-     0–8 %   quieto en la libreta ("Todo empieza aquí")
-     8–36 %  la idea se despieza (vídeo 1) mientras se cuenta la historia
-     36–64 % quieto con las piezas flotando: cada etiqueta aparece y se explica
-     64–90 % todo encaja en el móvil y el portátil (vídeo 2)
-     90–100% quieto en el producto (botones)                               */
-  var P = { v1a: 0.08, v1b: 0.36, v2a: 0.64, v2b: 0.90 };
+     0–5 %   quieto en la libreta ("Todo empieza aquí")
+     5–40 %  la idea se despieza (vídeo 1) mientras se cuenta la historia
+     40–54 % quieto con las piezas flotando: las etiquetas aparecen una tras otra
+     54–92 % todo encaja en el móvil y el portátil (vídeo 2)
+     92–100% quieto en el producto (botones)                               */
+  var P = { v1a: 0.05, v1b: 0.40, v2a: 0.54, v2b: 0.92 };
   // en qué tramo del scroll se ve cada texto (en el mismo orden que en el HTML)
-  var STEPS = [[0, 0.07], [0.10, 0.21], [0.23, 0.34], [0.38, 0.62], [0.66, 0.84], [0.87, 1.01]];
+  var STEPS = [[0, 0.06], [0.08, 0.22], [0.24, 0.38], [0.40, 0.55], [0.58, 0.86], [0.89, 1.01]];
   function frameAt(p) {
     if (p < P.v1a) return 0;
     if (p < P.v1b) return Math.round(ease(seg(p, P.v1a, P.v1b)) * (SEG - 1));
@@ -121,7 +121,7 @@
     if (st !== lastStep) { lastStep = st; steps.forEach(function (s, k) { s.classList.toggle('on', k === st); }); }
     // las etiquetas aparecen de una en una mientras se lee "Pieza a pieza"
     var labKey = '';
-    labels.forEach(function (l, k) { var on = p > 0.385 + k * 0.035 && p < 0.63; labKey += on ? 1 : 0; l.classList.toggle('on', on); });
+    labels.forEach(function (l, k) { var on = p > 0.36 + k * 0.022 && p < 0.555; labKey += on ? 1 : 0; l.classList.toggle('on', on); });
     lastLab = labKey;
     root.style.setProperty('--jr-p', p.toFixed(3));
     var r = p < P.v1b ? 0 : p < P.v2a ? 1 : 2;

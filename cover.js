@@ -43,11 +43,13 @@
       if (front[i]) { front[i].style.transform = t; front[i].style.opacity = o; }
     }
     if (pencil) {
-      var q = ease(clamp(p * 1.1, 0, 1));
-      pencil.style.setProperty('--py', (q * 62).toFixed(2) + 'vh');
-      pencil.style.setProperty('--px', (q * -6).toFixed(2) + 'vw');
-      pencil.style.setProperty('--pr', (q * -14).toFixed(2) + 'deg');
-      pencil.style.setProperty('--ps', (1 - q * 0.35).toFixed(3));
+      // el lápiz cae hacia abajo y sale del todo de la pantalla antes de que empiece la libreta
+      var q = ease(clamp(p * 1.15, 0, 1));
+      pencil.style.setProperty('--py', (q * 120).toFixed(2) + 'vh');
+      pencil.style.setProperty('--px', (q * -10).toFixed(2) + 'vw');
+      pencil.style.setProperty('--pr', (q * -18).toFixed(2) + 'deg');
+      pencil.style.setProperty('--ps', (1 - q * 0.3).toFixed(3));
+      pencil.style.opacity = p > 0 ? (1 - ease(clamp((p - 0.55) / 0.35, 0, 1))).toFixed(3) : '';
     }
   }
   function frame(now) {

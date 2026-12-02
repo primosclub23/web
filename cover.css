@@ -4,7 +4,7 @@
    intercalado entre las letras. Con el scroll las letras salen volando
    y el lápiz baja hacia la libreta de la escena siguiente.
    ===================================================================== */
-.cv{position:relative;height:210vh;height:210svh;background:#15171b}
+.cv{position:relative;height:190vh;height:190svh;background:#15171b}
 .cv-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
 .cv-bg{position:absolute;inset:-10%;background:
   radial-gradient(60% 55% at 78% 18%,rgba(238,106,60,.30),rgba(238,106,60,0) 60%),
@@ -32,7 +32,7 @@
 .cv-pencil{position:absolute;width:min(106vw,170vh);height:auto;max-width:none;left:52%;top:54%;
   transform:translate(-50%,-52%) translate(var(--px,0px),var(--py,0px)) rotate(var(--pr,0deg)) scale(var(--ps,1));
   filter:drop-shadow(0 40px 40px rgba(0,0,0,.55)) drop-shadow(0 8px 10px rgba(0,0,0,.35));
-  opacity:0;animation:cvPencil 1.4s .55s cubic-bezier(.2,.8,.2,1) forwards;pointer-events:none;will-change:transform}
+  animation:cvPencil 1.4s .55s cubic-bezier(.2,.8,.2,1) backwards;pointer-events:none;will-change:transform}
 @keyframes cvPencil{from{opacity:0;translate:16vw -14vh}to{opacity:1;translate:0 0}}
 
 /* ---------- textos pequeños ---------- */
