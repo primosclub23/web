@@ -14,10 +14,12 @@
 (function () {
   'use strict';
   var cover = document.querySelector('.cv'), jr = document.querySelector('.jr');
-  var inner = document.querySelector('.cv-pencil'), fly = document.querySelector('.pencil-fly');
+  var inner = document.querySelector('.cv-pencil'), fly = document.querySelector('.pencil-fly:not(.pencil-real):not(.pencil-real-sh)');
+  // el lápiz recortado del propio vídeo (y su sombra): es el que aterriza, idéntico al del fotograma 1
+  var real = document.querySelector('.pencil-real'), realSh = document.querySelector('.pencil-real-sh');
   var sticky = jr && jr.querySelector('.jr-sticky');
   var api = window.PC_PENCIL = { landed: true, handoff: 1 };
-  if (!cover || !jr || !inner || !fly || !sticky) return;
+  if (!cover || !jr || !inner || !fly || !real || !realSh || !sticky) return;
   api.landed = false;
 
   // geometría del recorte del lápiz (lapiz.webp, 1800x1022): punta y extremo de la goma, en fracción
@@ -55,6 +57,15 @@
   }
   // el lápiz del vídeo se ve más grueso por la perspectiva: al bajar, el recorte gana grosor (THICK)
   var THICK = 1.18;
+  // recorte del vídeo: 550x560 px del fotograma 1920x1080 (desde x=1150, y=0)
+  var RT = { x: 1247 - 1150, y: 382 }, RE = { x: 1648 - 1150, y: 38 };
+  var RA = Math.atan2(RE.y - RT.y, RE.x - RT.x), RL = Math.hypot(RE.x - RT.x, RE.y - RT.y);
+  [real, realSh].forEach(function (el) { el.style.width = '550px'; el.style.height = '560px'; el.style.transformOrigin = RT.x + 'px ' + RT.y + 'px'; });
+  function placeReal(el, P) {
+    var ang = Math.atan2(P.ey - P.ty, P.ex - P.tx), len = Math.hypot(P.ex - P.tx, P.ey - P.ty);
+    el.style.transform = 'translate(' + (P.tx - RT.x).toFixed(2) + 'px,' + (P.ty - RT.y).toFixed(2) + 'px) rotate(' +
+      ((ang - RA) * 180 / Math.PI).toFixed(3) + 'deg) scale(' + (len / RL).toFixed(5) + ')';
+  }
   function place(el, P, k) {
     var ang = Math.atan2(P.ey - P.ty, P.ex - P.tx), len = Math.hypot(P.ex - P.tx, P.ey - P.ty), sx = len / LEN0;
     el.style.transform = 'translate(' + (P.tx - TIP_L.x).toFixed(1) + 'px,' + (P.ty - TIP_L.y).toFixed(1) + 'px) rotate(' +
@@ -73,7 +84,9 @@
     var k = ease(seg(t, 0.12, 1));                                // al principio se queda cruzando las letras
     var arc = Math.sin(Math.PI * k) * H * 0.06;                   // pequeña curva en la caída
     var P = { tx: lerp(A.tx, B.tx, k), ty: lerp(A.ty, B.ty, k) + arc, ex: lerp(A.ex, B.ex, k), ey: lerp(A.ey, B.ey, k) + arc };
-    place(inner, P, k); place(fly, P, k);
+    place(inner, P, k); place(fly, P, k); placeReal(real, P); placeReal(realSh, P);
+    // mientras cae, el lápiz de la portada se convierte en el del vídeo; la sombra aparece al acercarse al papel
+    var mix = ease(seg(k, 0.5, 0.85)), shOp = ease(seg(k, 0.8, 1));
 
     // mientras hay letras, el lápiz va entre ellas; luego pasa a la capa fija
     var coverPinned = cr.bottom > H + 1;
@@ -85,9 +98,14 @@
     var landed = jrr.top <= 0.5;
     var jp = landed ? clamp(-jrr.top / Math.max(1, jrr.height - H), 0, 1) : 0;
     api.landed = landed;
-    api.handoff = landed ? seg(jp, 0.004, 0.02) : 0;
-    fly.style.visibility = useInner || api.handoff >= 1 ? 'hidden' : 'visible';
-    fly.style.opacity = (1 - api.handoff).toFixed(3);
+    api.handoff = landed ? seg(jp, 0.002, 0.012) : 0;   // el recorte y el fotograma son idénticos: el relevo no se ve
+    var gone = useInner || api.handoff >= 1, keep = 1 - api.handoff;
+    fly.style.visibility = gone || mix >= 1 ? 'hidden' : 'visible';
+    fly.style.opacity = ((1 - mix) * keep).toFixed(3);
+    real.style.visibility = gone || mix <= 0 ? 'hidden' : 'visible';
+    real.style.opacity = (mix * keep).toFixed(3);
+    realSh.style.visibility = gone || shOp <= 0 ? 'hidden' : 'visible';
+    realSh.style.opacity = (shOp * keep).toFixed(3);
     if (window.PC_JR_WAKE) window.PC_JR_WAKE();
   }
   function wake() { if (!raf) raf = requestAnimationFrame(frame); }
