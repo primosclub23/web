@@ -11,7 +11,7 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 | `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos. Cada entrada genera su tarjeta y su página. |
 | `main.js` | Catálogo, filtros, carrusel, parallax, historia, menú y la ficha/rutas de producto. |
 | `cover.js` + `cover.css` + `assets/cover/lapiz.webp` | Portada: "PRIMOSCLUB23" gigante en Jost 800 (la letra del logo) con el lápiz naranja (PNG transparente generado con IA) intercalado: la palabra está dos veces, detrás y delante del lápiz, y en la capa de delante solo se ven las letras con clase `f` (la O y la U). Con el scroll las letras salen volando y el lápiz baja hacia la libreta. |
-| `pencil.js` | El lápiz continuo. `assets/cover/lapiz.webp` es el lápiz del vídeo (recortado de la imagen clave en alta resolución con GrabCut + rectas en los bordes del cuerpo, y ampliado x5 con IA): el mismo en portada, caída y aterrizaje, sin fundidos entre lápices distintos. Aterriza en la punta (1250,2; 380,3) y la goma (1652,2; 28,9) del fotograma 1 (1920x1080), medidas llevando la máscara de la imagen clave al fotograma con un registro ECC (0,9993). La sombra real (`lapiz-video-sombra.webp`) aparece al final. |
+| `pencil.js` | El lápiz continuo. En portada y caída se usa `assets/cover/lapiz.webp` (el lápiz original de la portada); al tocar el papel se cambia en seco por el lápiz del vídeo, en la misma punta (1250,2; 380,3) y goma (1652,2; 28,9) del fotograma 1. Sin fundido, para que nunca se vean dos lápices. La sombra real (`lapiz-video-sombra.webp`) aparece al final de la caída. |
 | `journey.js` + `journey.css` | Escena inicial: secuencia de 121 fotogramas reales (libreta → idea despiezada → móvil y portátil) pintada en un `<canvas>` según el scroll, con textos y etiquetas por fase. |
 | `assets/journey/d/`, `assets/journey/m/` | 181 fotogramas WebP: 1–61 el lápiz dibuja el boceto, 61–121 la idea se despieza, 121–181 se monta el producto (`data-segs="61,121"`). 1600 px para ordenador (≈7,5 MB) y 960 px para móvil (≈3,7 MB). Más `libreta-sin-lapiz.webp`: el fotograma 1 cambiando solo los píxeles del lápiz (papel reconstruido con inpaint; junto a la esquina y en la sombra, imagen generada y alineada). |
 | `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
@@ -64,7 +64,8 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 ## Bugs y lecciones
 
 - **Relevo del lápiz doble o borroso:** fundir el lápiz de la portada (otro dibujo, de perfil) con el del vídeo siempre se notaba, y ampliar el
-  recorte del fotograma lo emborronaba y arrastraba trozos de libreta. Solución: un único lápiz, el del vídeo, recortado en alta resolución.
+  recorte del fotograma lo emborronaba y arrastraba trozos de libreta. Se probó usar un único lápiz (el del vídeo ampliado x5 con IA) y en la portada se veía dentado y falso: descartado.
+  Solución final: lápiz original en la portada y relevo seco al aterrizar.
 
 - **Pantallas reales en el móvil/portátil (descartado, 2 dic 2026):** pegar capturas encima de la foto quedaba falso, y la versión
   integrada con IA salía torcida. Se dejaron las pantallas generadas; los productos reales se ven en el catálogo.

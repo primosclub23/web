@@ -23,9 +23,9 @@
   api.landed = false;
 
   // geometría del recorte del lápiz (lapiz.webp, 1800x1022): punta y extremo de la goma, en fracción
-  // lapiz.webp (2400x2193) es el lápiz del vídeo recortado y ampliado: el mismo en portada, caída y aterrizaje
-  var BW = 1000, BH = BW * 2193 / 2400;
-  var TIP_L = { x: 2.2 / 2400 * BW, y: 2187 / 2193 * BH }, END_L = { x: 2377.3 / 2400 * BW, y: 77.1 / 2193 * BH };
+  // lapiz.webp (1800x1022): el lápiz de la portada
+  var BW = 1000, BH = BW * 1022 / 1800;
+  var TIP_L = { x: 0.0011 * BW, y: 0.9922 * BH }, END_L = { x: 0.9989 * BW, y: 0.0783 * BH };
   var A0 = Math.atan2(END_L.y - TIP_L.y, END_L.x - TIP_L.x), LEN0 = Math.hypot(END_L.x - TIP_L.x, END_L.y - TIP_L.y);
   // dónde está el lápiz en el 1er fotograma de la escena (vídeo 1920x1080)
   var TIP_F = { x: 1250.2 / 1920, y: 380.3 / 1080 }, END_F = { x: 1652.2 / 1920, y: 28.9 / 1080 };
@@ -57,7 +57,7 @@
              ex: dx + END_F.x * iw * s, ey: stickyTop + dy + END_F.y * ih * s };
   }
   // el lápiz del vídeo se ve más grueso por la perspectiva: al bajar, el recorte gana grosor (THICK)
-  var THICK = 1;   // ya es el mismo lápiz: no hace falta engordarlo
+  var THICK = 1.18;   // el lápiz del vídeo se ve algo más grueso por la perspectiva
   // recorte del vídeo: 550x560 px del fotograma 1920x1080 (desde x=1150, y=0)
   var RT = { x: 1247 - 1150, y: 382 }, RE = { x: 1648 - 1150, y: 38 };
   var RA = Math.atan2(RE.y - RT.y, RE.x - RT.x), RL = Math.hypot(RE.x - RT.x, RE.y - RT.y);
@@ -100,7 +100,8 @@
     var landed = jrr.top <= 0.5;
     var jp = landed ? clamp(-jrr.top / Math.max(1, jrr.height - H), 0, 1) : 0;
     api.landed = landed;
-    api.handoff = landed ? seg(jp, 0.002, 0.012) : 0;   // el recorte y el fotograma son idénticos: el relevo no se ve
+    // relevo seco al tocar el papel (sin fundido, para que nunca se vean dos lápices a la vez)
+    api.handoff = landed ? seg(jp, 0.0015, 0.003) : 0;
     var gone = useInner || api.handoff >= 1, keep = 1 - api.handoff;
     fly.style.visibility = gone ? 'hidden' : 'visible';
     fly.style.opacity = keep.toFixed(3);
