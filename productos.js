@@ -23,6 +23,7 @@
      features  qué incluye (lista)
      code      (opcional) enlace al código en GitHub
      landing   enlace a su landing o tienda. Deja '#' si aún no existe
+     gallery   (opcional) capturas con su explicación debajo: [{ img: 'assets/img/...', title: '...', text: '...' }]
      cta       (opcional) texto del botón, ej. 'Añadir a Chrome'. Si no se pone: 'Ir a la landing'
    ===================================================================== */
 window.PRODUCTOS = [
@@ -33,6 +34,13 @@ window.PRODUCTOS = [
       problem: 'Para una cuenta rápida acabas abriendo otra pestaña, buscando "calculadora" en Google o sacando el móvil. Pierdes el hilo de lo que estabas haciendo por una simple suma.',
       steps: [['La añades a Chrome', 'Aparece en la barra del navegador con su icono de mini calculadora.'], ['La abres al instante', 'Un clic en el icono o Alt+Shift+C, estés en la página que estés.'], ['Calculas y copias', 'Con el ratón o con el teclado. Tocas la pantalla y el resultado queda copiado, listo para pegar.']],
       features: ['Pantalla ámbar retro con teclas en relieve', 'Historial de tus últimas 30 operaciones, como un rollo de papel', '4 sonidos de tecla: clásico, mecánico, suave y 8-bit', 'Tecla ⌫ para borrar el último número', 'Formato español: 1.234,56', 'Sin permisos, sin recoger datos y funciona sin conexión'],
+      gallery: [
+        { img: 'assets/img/calculadora-retro-1.webp', title: 'Siempre a un clic', text: 'Vive en la barra de Chrome. Ábrela con un clic o con Alt+Shift+C y haz la cuenta sin salir de la página en la que estás.' },
+        { img: 'assets/img/calculadora-retro-2.webp', title: 'Recupera cualquier resultado', text: 'Tus últimas 30 operaciones quedan en un rollo de papel. Toca una línea y su resultado vuelve a la pantalla. Se abre también con la tecla H.' },
+        { img: 'assets/img/calculadora-retro-3.webp', title: 'Teclas que suenan bien', text: 'Elige entre clásico, mecánico, suave, 8-bit o silencio. Con la tecla S vas cambiando y escuchas una muestra de cada uno.' },
+        { img: 'assets/img/calculadora-retro-4.webp', title: 'Sin tocar el ratón', text: 'Números y operaciones desde el teclado, Enter para el resultado, Esc para empezar de nuevo y ⌫ para corregir el último número.' },
+        { img: 'assets/img/calculadora-retro-5.webp', title: 'Copia el resultado con un clic', text: 'Pulsa la pantalla o Ctrl+C y el resultado queda copiado, con formato español (1.234,56), listo para pegar donde quieras.' }
+      ],
       code: 'https://github.com/primosclub23/calculadora',
       cta: 'Añadir a Chrome',
       landing: 'https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk' },

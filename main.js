@@ -203,6 +203,10 @@
         '<section class="pd-sec"><p class="kicker">Cómo funciona</p><ol class="pd-steps">' +
           p.steps.map(function (s, k) { return '<li><span>' + String(k + 1).padStart(2, '0') + '</span><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></li>'; }).join('') +
         '</ol></section>' +
+        (p.gallery && p.gallery.length ? '<section class="pd-gal"><div class="pd-gal-head"><p class="kicker">En imágenes</p><h2 class="title sm"><b>ASÍ ES</b><span>' + esc(p.name.toUpperCase()) + '</span></h2></div>' +
+          p.gallery.map(function (g, k) { return '<figure class="pd-g"><div class="pd-g-img"><img src="' + esc(g.img) + '" alt="' + esc(g.title) + '" loading="lazy"></div>' +
+            '<figcaption><span>' + String(k + 1).padStart(2, '0') + '</span><div><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p></div></figcaption></figure>'; }).join('') +
+        '</section>' : '') +
         '<section class="pd-sec pd-feat"><p class="kicker">Qué incluye</p><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' +
         '<section class="pd-cta"><h2 class="title sm"><b>PRUÉBALO</b><span>TÚ MISMO</span></h2>' +
           '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
@@ -236,6 +240,13 @@
       if (!pd.classList.contains('open')) lastScroll = window.scrollY;
       render(i);
       pd.hidden = false; pd.scrollTop = 0;
+      // las imágenes de la galería aparecen al llegar a ellas
+      var figs = [].slice.call(pd.querySelectorAll('.pd-g'));
+      if (figs.length && 'IntersectionObserver' in window) {
+        var gio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); gio.unobserve(e.target); } }); }, { root: pd, threshold: 0.05 });
+        figs.forEach(function (f) { gio.observe(f); });
+        setTimeout(function () { figs.forEach(function (f) { f.classList.add('in'); }); }, 6000);
+      } else figs.forEach(function (f) { f.classList.add('in'); });
       requestAnimationFrame(function () { pd.classList.add('open'); });
       document.body.classList.add('pd-lock');
       document.title = PRODUCTS[i].name + ' — primosclub23';
