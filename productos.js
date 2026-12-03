@@ -26,13 +26,13 @@
      cta       (opcional) texto del botón, ej. 'Añadir a Chrome'. Si no se pone: 'Ir a la landing'
    ===================================================================== */
 window.PRODUCTOS = [
-    { slug: 'calculadora', name: 'Calculadora·66', type: 'extension', label: 'Extensión',
-      image: 'assets/img/calculadora.webp',
-      desc: 'Una calculadora retro y elegante, siempre a un clic en tu navegador.',
+    { slug: 'calculadora', name: 'Calculadora Retro', type: 'extension', label: 'Extensión',
+      image: 'assets/img/calculadora-retro.webp',
+      desc: 'Calculadora de bolsillo clásica a un clic: historial, 4 sonidos de teclas, atajos de teclado y copia del resultado.',
       tagline: ['CALCULADORA', 'A UN CLIC'],
-      problem: 'Para una cuenta rápida acabas abriendo otra pestaña, buscando "calculadora" o sacando el móvil. Pierdes el hilo de lo que estabas haciendo por una simple suma.',
-      steps: [['La añades a Chrome', 'Aparece en la barra del navegador con su propio icono de mini calculadora.'], ['La abres al instante', 'Un clic en el icono o el atajo Alt+Shift+C, estés en la página que estés.'], ['Calculas y copias', 'Con el ratón o con el teclado. Tocas la pantalla y el resultado queda copiado, listo para pegar.']],
-      features: ['Pantalla ámbar retro con teclas en relieve', 'Historial de las últimas 30 operaciones, como un rollo de papel', '4 sonidos de tecla: clásico, mecánico, suave y 8-bit', 'Formato español: punto para miles y coma decimal', 'Todo con el teclado: números, operaciones, H para historial, S para sonido', 'Sin permisos especiales y sin enviar datos a ningún sitio'],
+      problem: 'Para una cuenta rápida acabas abriendo otra pestaña, buscando "calculadora" en Google o sacando el móvil. Pierdes el hilo de lo que estabas haciendo por una simple suma.',
+      steps: [['La añades a Chrome', 'Aparece en la barra del navegador con su icono de mini calculadora.'], ['La abres al instante', 'Un clic en el icono o Alt+Shift+C, estés en la página que estés.'], ['Calculas y copias', 'Con el ratón o con el teclado. Tocas la pantalla y el resultado queda copiado, listo para pegar.']],
+      features: ['Pantalla ámbar retro con teclas en relieve', 'Historial de tus últimas 30 operaciones, como un rollo de papel', '4 sonidos de tecla: clásico, mecánico, suave y 8-bit', 'Tecla ⌫ para borrar el último número', 'Formato español: 1.234,56', 'Sin permisos, sin recoger datos y funciona sin conexión'],
       code: 'https://github.com/primosclub23/calculadora',
       cta: 'Añadir a Chrome',
       landing: 'https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk' },
