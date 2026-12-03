@@ -197,7 +197,7 @@
           '<div class="pd-text"><p class="kicker">' + esc(p.label) + ' · ' + esc(p.name) + '</p>' +
           '<h1 class="title"><b>' + esc(p.tagline[0]) + '</b><span>' + esc(p.tagline[1]) + '</span></h1>' +
           (p.status ? '<p class="badge pd-badge">' + esc(p.status) + '</p>' : '') + '<p class="lead">' + esc(p.desc) + '</p>' +
-          '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>Ir a la landing</a></div>' +
+          '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || 'Ir a la landing') + '</a></div>' +
           '<div class="pd-art"><span class="ring"></span>' + (p.image ? '<img class="pd-shot" src="' + esc(p.image) + '" alt="Captura de ' + esc(p.name) + '">' : '<div class="pd-art-in">' + art(p.type, i) + '</div>') + '</div></header>' +
         '<section class="pd-sec pd-problem"><p class="kicker">El problema</p><p class="big">' + esc(p.problem) + '</p></section>' +
         '<section class="pd-sec"><p class="kicker">Cómo funciona</p><ol class="pd-steps">' +
@@ -205,7 +205,7 @@
         '</ol></section>' +
         '<section class="pd-sec pd-feat"><p class="kicker">Qué incluye</p><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' +
         '<section class="pd-cta"><h2 class="title sm"><b>PRUÉBALO</b><span>TÚ MISMO</span></h2>' +
-          '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>Ir a la landing de ' + esc(p.name) + '</a>' +
+          '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
           (ext ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
         '<a class="pd-next" href="' + esc(productHref(nx.slug)) + '" data-go="' + esc(nx.slug) + '"><small>Siguiente producto</small><b>' + esc(nx.name) + '</b><span>→</span></a>';
     }

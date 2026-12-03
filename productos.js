@@ -23,10 +23,10 @@
      features  qué incluye (lista)
      code      (opcional) enlace al código en GitHub
      landing   enlace a su landing o tienda. Deja '#' si aún no existe
+     cta       (opcional) texto del botón, ej. 'Añadir a Chrome'. Si no se pone: 'Ir a la landing'
    ===================================================================== */
 window.PRODUCTOS = [
     { slug: 'calculadora', name: 'Calculadora·66', type: 'extension', label: 'Extensión',
-      status: 'En revisión en la Chrome Web Store',
       image: 'assets/img/calculadora.webp',
       desc: 'Una calculadora retro y elegante, siempre a un clic en tu navegador.',
       tagline: ['CALCULADORA', 'A UN CLIC'],
@@ -34,7 +34,8 @@ window.PRODUCTOS = [
       steps: [['La añades a Chrome', 'Aparece en la barra del navegador con su propio icono de mini calculadora.'], ['La abres al instante', 'Un clic en el icono o el atajo Alt+Shift+C, estés en la página que estés.'], ['Calculas y copias', 'Con el ratón o con el teclado. Tocas la pantalla y el resultado queda copiado, listo para pegar.']],
       features: ['Pantalla ámbar retro con teclas en relieve', 'Historial de las últimas 30 operaciones, como un rollo de papel', '4 sonidos de tecla: clásico, mecánico, suave y 8-bit', 'Formato español: punto para miles y coma decimal', 'Todo con el teclado: números, operaciones, H para historial, S para sonido', 'Sin permisos especiales y sin enviar datos a ningún sitio'],
       code: 'https://github.com/primosclub23/calculadora',
-      landing: '#' },
+      cta: 'Añadir a Chrome',
+      landing: 'https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk' },
     { slug: 'pulse', name: 'Pulse', type: 'dashboard', label: 'Dashboard',
       desc: 'Panel de métricas que junta ventas, tráfico y redes en una sola pantalla.',
       tagline: ['TODOS TUS', 'NÚMEROS'],
