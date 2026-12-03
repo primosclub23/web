@@ -41,7 +41,6 @@ window.PRODUCTOS = [
         { img: 'assets/img/calculadora-retro-4.webp', title: 'Sin tocar el ratón', text: 'Números y operaciones desde el teclado, Enter para el resultado, Esc para empezar de nuevo y ⌫ para corregir el último número.' },
         { img: 'assets/img/calculadora-retro-5.webp', title: 'Copia el resultado con un clic', text: 'Pulsa la pantalla o Ctrl+C y el resultado queda copiado, con formato español (1.234,56), listo para pegar donde quieras.' }
       ],
-      code: 'https://github.com/primosclub23/calculadora',
       cta: 'Añadir a Chrome',
       landing: 'https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk' },
     { slug: 'pulse', name: 'Pulse', type: 'dashboard', label: 'Dashboard',
