@@ -10,7 +10,7 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 | `index.html` | Toda la web: portada, "La idea" (sección sencilla: foto de la libreta y la historia en 4 pasos), catálogo, manifiesto, "Antes y ahora", contacto y el contenedor de la ficha de producto (`#pd`). |
 | `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos. Cada entrada genera su tarjeta y su página. |
 | `main.js` | Catálogo, filtros, carrusel, parallax, historia, menú y la ficha/rutas de producto. |
-| `cover.js` + `cover.css` + `assets/cover/lapiz.webp` | Portada: "PRIMOSCLUB23" gigante en Jost 800 (la letra del logo) con el lápiz naranja (PNG transparente generado con IA) intercalado: la palabra está dos veces, detrás y delante del lápiz, y en la capa de delante solo se ven las letras con clase `f` (la O y la U). Con el scroll las letras salen volando y el lápiz baja hacia la libreta. |
+| `cover.js` + `cover.css` | Portada: "PRIMOSCLUB23" gigante en Jost 800 (la letra del logo) con capturas de los proyectos (`.cv-stack`, imágenes de `assets/img/`) intercaladas: la palabra está dos veces, detrás y delante de las capturas, y en la capa de delante solo se ven las letras con clase `f` (la P y el 2). Con el scroll las letras salen volando y las capturas se abren hacia fuera. Para cambiar las capturas, edita los `<figure class="cv-s">` de `index.html`. |
 | `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
 | `assets/` | Logo PR23 (`logo-pr23.svg`), favicon y capturas de producto en `assets/img/` (WebP). |
 | `contacto.php` | Formulario de contacto: recibe nombre, correo y propuesta y los envía con `mail()` de Hostinger. Anti-spam con campo trampa (`web`), tiempo mínimo de 3 s y máximo 5 envíos por hora e IP. Responde en JSON; `initContact()` en `main.js` lo envía con fetch. |
@@ -61,6 +61,8 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **prefers-reduced-motion:** la escena sigue avanzando con el scroll (lo controla quien lee), sin suavizado.
 
 ## Bugs y lecciones
+
+- **7 dic 2026: el lápiz de la portada se sustituyó por capturas de los proyectos** y el catálogo pasó a tarjetas grandes (2 columnas, píldoras con el tipo y el nombre, contador en los filtros). Logo y favicon pasan de cuadrados a redondos.
 
 - **6 dic 2026: se quitó la escena de scroll de "La idea"** (lápiz que dibuja, despiece y producto con 181 fotogramas) porque no convencía.
   Se sustituyó por una sección sencilla. La portada vuelve a su lápiz original, que sale de la pantalla al bajar.

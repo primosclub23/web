@@ -1,6 +1,6 @@
 /* =====================================================================
    primosclub23 — PORTADA: las letras salen volando con el scroll
-   y el lápiz baja hacia la escena de la libreta.
+   y las capturas de los proyectos se abren hacia fuera.
    ===================================================================== */
 (function () {
   'use strict';
@@ -8,7 +8,8 @@
   if (!root) return;
   var back = [].slice.call(root.querySelectorAll('.cv-back .cv-l'));
   var front = [].slice.call(root.querySelectorAll('.cv-front .cv-l'));
-  var pencil = root.querySelector('.cv-pencil');
+  var cards = [].slice.call(root.querySelectorAll('.cv-s'));
+  var CV = [[-26, -16, -10], [26, -18, 10], [-34, 16, -14], [0, 30, 4], [34, 18, 14]];
 
   // dirección de salida de cada letra: hacia fuera desde el centro, con algo de azar fijo
   function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
@@ -42,14 +43,15 @@
       back[i].style.transform = t; back[i].style.opacity = o;
       if (front[i]) { front[i].style.transform = t; front[i].style.opacity = o; }
     }
-    if (pencil) {
-      // el lápiz cae hacia abajo y sale del todo de la pantalla antes de que empiece la libreta
-      var q = ease(clamp(p * 1.15, 0, 1));
-      pencil.style.setProperty('--py', (q * 120).toFixed(2) + 'vh');
-      pencil.style.setProperty('--px', (q * -10).toFixed(2) + 'vw');
-      pencil.style.setProperty('--pr', (q * -18).toFixed(2) + 'deg');
-      pencil.style.setProperty('--ps', (1 - q * 0.3).toFixed(3));
-      pencil.style.opacity = p > 0 ? (1 - ease(clamp((p - 0.55) / 0.35, 0, 1))).toFixed(3) : '';
+    // las capturas se abren hacia fuera y se desvanecen
+    var q = ease(clamp(p * 1.1, 0, 1));
+    for (var c = 0; c < cards.length; c++) {
+      var w = CV[c % CV.length], s = cards[c].style;
+      s.setProperty('--sx', (w[0] * q).toFixed(2) + 'vw');
+      s.setProperty('--sy', (w[1] * q).toFixed(2) + 'vh');
+      s.setProperty('--sr', (w[2] * q).toFixed(2) + 'deg');
+      s.setProperty('--ss', (1 + q * 0.15).toFixed(3));
+      s.opacity = p > 0 ? (1 - ease(clamp((p - 0.45) / 0.4, 0, 1))).toFixed(3) : '';
     }
   }
   function frame(now) {

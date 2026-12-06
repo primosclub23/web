@@ -15,7 +15,8 @@
      type      'app' | 'dashboard' | 'extension' | 'web' | 'proyecto'  (para los filtros)
      label     cómo se muestra el tipo (ej. 'Extensión')
      status    (opcional) aviso, ej. 'En revisión en la Chrome Web Store'. Bórralo cuando esté publicado
-     image     (opcional) captura en assets/img/, ej. 'assets/img/calculadora.webp'
+     image     (opcional) captura vertical en assets/img/ (ficha del producto)
+     cover     (opcional) captura horizontal 16:10 para la tarjeta del catálogo, ej. 'assets/img/calculadora-retro-1.webp'
      desc      una frase de qué hace
      tagline   título grande de su página, en dos líneas: ['LÍNEA 1', 'LÍNEA 2']
      problem   el problema que resuelve (problemTitle cambia el título 'El problema', ej. 'El proyecto')
@@ -30,6 +31,7 @@
 window.PRODUCTOS = [
     { slug: 'calculadora', name: 'Calculadora Retro', type: 'extension', label: 'Extensión',
       image: 'assets/img/calculadora-retro.webp',
+      cover: 'assets/img/calculadora-retro-1.webp',
       desc: 'Calculadora de bolsillo clásica a un clic: historial, 4 sonidos de teclas, atajos de teclado y copia del resultado.',
       tagline: ['CALCULADORA', 'A UN CLIC'],
       problem: 'Para una cuenta rápida acabas abriendo otra pestaña, buscando "calculadora" en Google o sacando el móvil. Pierdes el hilo de lo que estabas haciendo por una simple suma.',
@@ -46,6 +48,7 @@ window.PRODUCTOS = [
       landing: 'https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk' },
     { slug: 'satoshi-trend', name: 'Satoshi Trend', type: 'proyecto', label: 'Estrategia TradingView',
       image: 'assets/img/satoshi-trend.webp',
+      cover: 'assets/img/satoshi-trend-wide.webp',
       desc: 'Estrategia para Bitcoin en TradingView: entra cuando hay tendencia alcista clara y sale cuando se pierde, para acabar el ciclo con más BTC.',
       tagline: ['MÁS BITCOIN', 'MENOS CAÍDAS'],
       problemTitle: 'El proyecto',
@@ -53,6 +56,15 @@ window.PRODUCTOS = [
       cta: 'Ver la landing',
       note: 'No es asesoramiento financiero. Invertir en bitcoin conlleva riesgo y puedes perder dinero. Rentabilidades pasadas no garantizan las futuras.',
       landing: 'https://primosclub23.com/satoshi/' },
+    { slug: 'abecedalia', name: 'Abecedalia', type: 'web', label: 'Web',
+      image: 'assets/img/abecedalia.webp',
+      cover: 'assets/img/abecedalia-wide.webp',
+      desc: 'Fichas infantiles para imprimir, de 3 a 8 años, en castellano, catalán e inglés. Para familias, profes y academias.',
+      tagline: ['FICHAS PARA', 'APRENDER JUGANDO'],
+      problemTitle: 'El proyecto',
+      problem: 'Encontrar fichas buenas para peques suele acabar en horas buscando en Pinterest, PDF sueltos y material en un solo idioma. Abecedalia las reúne en una web ordenada por edad, tema y mes del curso, listas para imprimir y con fiestas, letras, números, recortables y emociones.',
+      cta: 'Ver la web',
+      landing: 'https://abecedalia.com/' },
     { slug: 'pulse', name: 'Pulse', type: 'dashboard', label: 'Dashboard',
       desc: 'Panel de métricas que junta ventas, tráfico y redes en una sola pantalla.',
       tagline: ['TODOS TUS', 'NÚMEROS'],

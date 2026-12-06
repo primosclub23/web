@@ -35,20 +35,21 @@
   function initGrid() {
     var grid = $('#grid'); if (!grid || grid.querySelector('.card')) return;
     grid.innerHTML = PRODUCTS.map(function (p, i) {
+      var shot = p.cover || p.image;
       return '<article class="card reveal" data-type="' + esc(p.type) + '" data-slug="' + esc(p.slug) + '">' +
-        '<div class="card-art' + (p.image ? ' has-img' : '') + '">' + (p.image ? '<img src="' + esc(p.image) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy">' : art(p.type, i)) + (p.status ? '<span class="badge">' + esc(p.status) + '</span>' : '') + '</div>' +
-        '<div class="card-body"><span class="card-type">' + esc(p.label) + '</span><h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p>' +
-        '<a class="card-link" href="' + esc(productHref(p.slug)) + '" data-go="' + esc(p.slug) + '">Cómo funciona</a></div></article>';
+        '<span class="pill card-tag">' + esc(p.status || p.label) + '</span>' +
+        '<div class="card-art' + (shot ? ' has-img' + (p.cover ? ' wide' : '') : '') + '">' + (shot ? '<img src="' + esc(shot) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy">' : art(p.type, i)) + '</div>' +
+        '<div class="card-foot"><a class="pill card-name" href="' + esc(productHref(p.slug)) + '" data-go="' + esc(p.slug) + '">' + esc(p.name) + '</a>' +
+        '<p class="card-desc">' + esc(p.desc) + '</p><span class="card-go" aria-hidden="true">→</span></div></article>';
     }).join('');
-    // inclinación 3D
     $$('.card', grid).forEach(function (c) {
-      c.addEventListener('pointermove', function (e) {
-        if (e.pointerType !== 'mouse') return;
-        var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        c.style.transform = 'perspective(900px) rotateY(' + (x * 10) + 'deg) rotateX(' + (-y * 10) + 'deg) translateY(-4px)';
-      });
-      c.addEventListener('pointerleave', function () { c.style.transform = ''; });
       c.addEventListener('click', function (e) { if (e.target.closest('a')) return; goProduct(c.dataset.slug); });
+    });
+    // contador en cada filtro
+    $$('.chip').forEach(function (b) {
+      var f = b.dataset.filter, n = PRODUCTS.filter(function (p) { return f === 'all' || p.type === f; }).length;
+      if (!b.querySelector('small')) b.insertAdjacentHTML('beforeend', ' <small>' + n + '</small>');
+      if (!n && f !== 'all') b.hidden = true;
     });
   }
 
