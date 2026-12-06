@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satoshi Trend · Estrategia tendencial para Bitcoin en TradingView</title>
+<meta name="description" content="Satoshi Trend: estrategia solo largos para BTC en gráfico diario. Reglas claras, sin repintado. Sales en las caídas largas y vuelves a entrar en tendencia. Compara cuánto BTC habrías acumulado frente a holdear.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2048%2048%22%3E%20%20%20%3Cdefs%3E%20%20%20%20%20%3ClinearGradient%20id%3D%22stg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffb347%22/%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23ff6a1f%22/%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c2330a%22/%3E%20%20%20%20%20%3C/linearGradient%3E%20%20%20%20%20%3ClinearGradient%20id%3D%22sth%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.45%22/%3E%20%20%20%20%20%20%20%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22/%3E%20%20%20%20%20%3C/linearGradient%3E%20%20%20%3C/defs%3E%20%20%20%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22url%28%23stg%29%22/%3E%20%20%20%3Crect%20x%3D%22.75%22%20y%3D%22.75%22%20width%3D%2246.5%22%20height%3D%2246.5%22%20rx%3D%2213.25%22%20fill%3D%22none%22%20stroke%3D%22url%28%23sth%29%22%20stroke-width%3D%221.5%22/%3E%20%20%20%3Ccircle%20cx%3D%2222%22%20cy%3D%2226.5%22%20r%3D%2212.5%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.12%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%222.6%22/%3E%20%20%20%3Cpath%20d%3D%22M19.6%2010.6v4.4M24.4%2010.6v4.4M19.6%2038v-3.2M24.4%2038v-3.2%22%20stroke%3D%22%23fff%22%20stroke-opacity%3D%22.5%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22/%3E%20%20%20%3Cpath%20d%3D%22M12.2%2031.2l5.6-5.6%204.6%203.2%2011.6-12%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%20%20%20%3Cpath%20d%3D%22M27.6%2016.4h6.6v6.6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%20%3C/svg%3E%20">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="stg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset=".5" stop-color="#ff6a1f"/>
+      <stop offset="1" stop-color="#c2330a"/>
+    </linearGradient>
+    <linearGradient id="sth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <symbol id="stlogo" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="url(#stg)"/>
+  <rect x=".75" y=".75" width="46.5" height="46.5" rx="13.25" fill="none" stroke="url(#sth)" stroke-width="1.5"/>
+  <circle cx="22" cy="26.5" r="12.5" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-opacity=".5" stroke-width="2.6"/>
+  <path d="M19.6 10.6v4.4M24.4 10.6v4.4M19.6 38v-3.2M24.4 38v-3.2" stroke="#fff" stroke-opacity=".5" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M12.2 31.2l5.6-5.6 4.6 3.2 11.6-12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M27.6 16.4h6.6v6.6" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+<div class="bg-grid" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<!-- NAV -->
+<header class="nav" id="top">
+  <div class="nav__inner">
+    <a class="brand" href="#top" aria-label="Satoshi Trend, inicio">
+      <span class="brand__mark"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#stlogo"/></svg></span>
+      <span class="brand__name">Satoshi<span>Trend</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Secciones">
+      <a href="#btc">Calculadora</a>
+      <a href="#x2">x2 + USDC</a>
+      <a href="#caidas">Caídas</a>
+      <a href="#grafico">Gráfico</a>
+      <a href="#backtest">Backtest</a>
+      <a href="#reglas">Reglas</a>
+      <a href="#extras">Extras</a>
+      <a href="#acceso">Precios</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--sm btn--primary" href="#acceso">Conseguir acceso</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__glow" data-px="-0.35" aria-hidden="true"></div>
+  <div class="hero__arc" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--a" data-px="-0.6" aria-hidden="true"></div>
+  <div class="hero__orb hero__orb--b" data-px="-0.9" aria-hidden="true"></div>
+  <div class="container hero__content" id="heroContent">
+    <span class="pill reveal"><span class="pill__dot"></span>Estrategia para BTC · TradingView · Pine Script v6</span>
+    <h1 class="hero__title reveal" data-words>Más bitcoin.<br><span class="grad">Menos caídas.</span></h1>
+    <p class="hero__sub reveal">Satoshi Trend entra cuando Bitcoin está en tendencia alcista clara y sale cuando la pierde. Sin adivinar suelos ni techos. El objetivo: llegar al final del ciclo con más BTC que si lo hubieras holdeado.</p>
+    <div class="hero__ctas reveal">
+      <a class="btn btn--primary" href="#acceso" data-umami-event="cta-portada">Conseguir Satoshi Trend</a>
+      <a class="btn btn--ghost" href="#btc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Ver la comparativa</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- VIDEO -->
+<section class="vid" id="video">
+  <div class="container">
+    <div class="vid__head reveal">
+      <span class="eyebrow">En 80 segundos</span>
+      <h2>Cuándo entra, cuándo sale<br>y <span class="grad">la caída que te ahorras</span>.</h2>
+    </div>
+    <div class="vid__frame reveal" data-zoom id="vidFrame">
+      <video id="vid" preload="metadata" playsinline poster="assets/video/poster.webp">
+        <source src="assets/video/satoshi-trend.mp4" type="video/mp4">
+      </video>
+      <button class="vid__play" id="vidPlay" type="button" data-umami-event="video-play" aria-label="Reproducir el vídeo">
+        <span class="vid__btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="vid__label">Ver el vídeo <small>1:21 · voz en inglés, subtítulos en español</small></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<section class="strip">
+  <div class="container strip__inner">
+    <div class="strip__item"><b class="mono">68</b><span>operaciones desde 2012</span></div>
+    <div class="strip__item"><b class="mono">0</b><span>repintado: señal al cierre diario</span></div>
+    <div class="strip__item"><b class="mono">4</b><span>grandes caídas de BTC esquivadas en buena parte</span></div>
+    <div class="strip__item"><b class="mono">13/15</b><span>años de inicio con más BTC al final</span></div>
+  </div>
+</section>
+
+<!-- ZOOM STATEMENT -->
+<section class="zoom" id="zoom">
+  <div class="zoom__sticky">
+    <div class="zoom__rings" id="zoomRings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="zoom__stage" id="zoomStage">
+      <p class="zoom__kicker">Empezando el 01/01/2017 con 1 BTC</p>
+      <div class="zoom__num">
+        <span class="zoom__from">1,00</span>
+        <span class="zoom__arrow">→</span>
+        <span class="zoom__to" id="zoomTo">4,19</span>
+        <small>BTC</small>
+      </div>
+      <p class="zoom__sub">El mismo bitcoin de partida. Lo único que cambió fue cuándo estabas dentro y cuándo fuera.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BTC SIMULATOR -->
+<section class="section" id="btc">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <a class="calc-btn" href="#btc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 7.5h7M8.5 12h1M12 12h1M15.5 12h0M8.5 16h1M12 16h1M15.5 16h0"/></svg>Calculadora</a>
+      <h2>No se trata de cuántos dólares.<br>Se trata de <span class="grad">cuántos bitcoins</span>.</h2>
+      <p>Si crees en Bitcoin a largo plazo, la única comparación honesta es contra holdear. Elige cuándo habrías empezado y mira con cuántos BTC terminarías el 27/11/2026, partiendo de 1 BTC.</p>
+    </div>
+
+    <div class="sim card reveal" data-zoom>
+      <div class="sim__controls">
+        <div class="field">
+          <span class="field__label">Año de inicio</span>
+          <div class="years" id="years" role="radiogroup" aria-label="Año de inicio"></div>
+        </div>
+        <div class="sim__toggles">
+          <div class="field">
+            <span class="field__label">Apalancamiento</span>
+            <div class="seg" id="levSeg" role="radiogroup" aria-label="Apalancamiento">
+              <button type="button" data-v="1" class="is-on">x1 spot</button>
+              <button type="button" data-v="2">x2</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__label">Efectivo en USDC al 4 %</span>
+            <div class="seg" id="apySeg" role="radiogroup" aria-label="Interés del efectivo">
+              <button type="button" data-v="0" class="is-on">No</button>
+              <button type="button" data-v="4">Sí</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim__grid">
+        <div class="sim__stats">
+          <div class="big">
+            <span class="kpi__label">Terminarías con</span>
+            <span class="big__value mono"><span id="sBtc">4,19</span> <small>BTC</small></span>
+            <span class="big__note" id="sNote">frente a 1,00 BTC holdeando</span>
+          </div>
+          <div class="versus">
+            <div class="versus__row">
+              <span>Peor caída de la cuenta</span>
+              <b class="mono up" id="sDd">−39 %</b>
+            </div>
+            <div class="versus__row">
+              <span>Peor caída holdeando</span>
+              <b class="mono down" id="sHdd">−83 %</b>
+            </div>
+            <div class="versus__row">
+              <span>Rentabilidad anual (USD)</span>
+              <b class="mono" id="sCagr">—</b>
+            </div>
+            <div class="versus__row">
+              <span>Holdear (USD)</span>
+              <b class="mono" id="sHCagr">—</b>
+            </div>
+            <div class="versus__row">
+              <span>Operaciones en el periodo</span>
+              <b class="mono" id="sTrades">—</b>
+            </div>
+          </div>
+          <p class="fine" id="sWarn"></p>
+        </div>
+        <div class="sim__chart">
+          <div class="dash__chart-head">
+            <div><span class="kpi__label" id="sTitle">Valor de tu bitcoin en dólares</span><span class="muted small" id="sRange">2017–2026 · escala logarítmica</span></div>
+            <div class="chart-tools">
+              <div class="seg seg--sm" id="modeSeg" role="radiogroup" aria-label="Unidad del gráfico"><button type="button" data-v="usd" class="is-on">En dólares</button><button type="button" data-v="btc">En BTC</button></div>
+              <div class="legend"><span><i class="lg lg--o"></i>Satoshi Trend</span><span><i class="lg lg--g"></i>Holdear</span></div>
+            </div>
+          </div>
+          <div class="chart-wrap" id="simWrap">
+            <svg class="chart" id="simChart" viewBox="0 0 800 360" preserveAspectRatio="none" aria-label="Gráfico de BTC acumulado frente a holdear"></svg>
+            <div class="tip" id="simTip" hidden></div>
+          </div>
+        </div>
+      </div>
+      <div class="cmp">
+        <div class="cmp__col cmp__col--hold">
+          <span class="cmp__tag">Solo holdear</span>
+          <p id="cmpHold">Compras 1 BTC y no haces nada. Sigues teniendo 1 BTC y aguantas todas las caídas.</p>
+        </div>
+        <div class="cmp__vs mono">vs</div>
+        <div class="cmp__col cmp__col--trend">
+          <span class="cmp__tag">Con Satoshi Trend</span>
+          <p id="cmpTrend">Sales a efectivo cuando la tendencia se rompe y recompras cuando vuelve. Terminas con más BTC.</p>
+        </div>
+        <p class="cmp__res" id="cmpRes"></p>
+        <p class="cmp__how"><b>Cómo leer el gráfico.</b> En <b>dólares</b> verás las dos líneas moverse con el precio: la gris es el valor de tu bitcoin si solo holdeas; la naranja, el de tu cuenta con Satoshi Trend. En <b>BTC</b>, la línea gris es plana porque 1 BTC siempre es 1 BTC: lo que crece es la naranja, cada vez que vendes caro y recompras más barato.</p>
+      </div>
+      <p class="fine"><b>Cálculo prudente:</b> backtest sobre cierres diarios de Bitstamp BTCUSD (03/03/2012–27/11/2026), con comisiones del 0,105 % por lado y reinvirtiendo las ganancias. En TradingView o en otros exchanges los resultados pueden ser distintos según los precios de cada mercado y el momento de ejecución. Cuando la estrategia está fuera, tu dinero queda en efectivo: por eso el número de BTC sube cuando el precio cae. Rentabilidades pasadas no garantizan resultados futuros.</p>
+    </div>
+
+    <!-- Year grid -->
+    <div class="yeargrid reveal" data-zoom>
+      <div class="yeargrid__head">
+        <h3>Empieces cuando empieces</h3>
+        <p>BTC finales por cada 1 BTC holdeado, a x1 spot y sin intereses. Hemos dejado los dos años en los que no sale a cuenta.</p>
+      </div>
+      <div class="yeargrid__cells" id="yearCells">
+        <div class="ycell is-low"><span>2012</span><b>×0,92</b></div>
+        <div class="ycell is-low"><span>2013</span><b>×0,30</b></div>
+        <div class="ycell"><span>2014</span><b>×5,67</b></div>
+        <div class="ycell"><span>2015</span><b>×3,21</b></div>
+        <div class="ycell"><span>2016</span><b>×3,12</b></div>
+        <div class="ycell"><span>2017</span><b>×4,19</b></div>
+        <div class="ycell"><span>2018</span><b>×6,89</b></div>
+        <div class="ycell"><span>2019</span><b>×2,17</b></div>
+        <div class="ycell"><span>2020</span><b>×2,31</b></div>
+        <div class="ycell"><span>2021</span><b>×1,77</b></div>
+        <div class="ycell"><span>2022</span><b>×3,24</b></div>
+        <div class="ycell"><span>2023</span><b>×1,13</b></div>
+        <div class="ycell"><span>2024</span><b>×1,54</b></div>
+        <div class="ycell"><span>2025</span><b>×1,85</b></div>
+        <div class="ycell"><span>2026</span><b>×1,74</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTRATEGIA DEL AUTOR -->
+<section class="section section--tight" id="x2">
+  <div class="container">
+    <div class="pro card reveal" data-zoom>
+      <div class="pro__glow" aria-hidden="true"></div>
+      <div class="pro__head">
+        <span class="pill"><span class="pill__dot"></span>Modo avanzado</span>
+        <h2>Cómo lo uso yo: <span class="grad">x2 + USDC</span></h2>
+        <p>Las señales son exactamente las mismas. Lo único que cambia es cómo se gestiona el dinero dentro y fuera del mercado.</p>
+      </div>
+      <div class="pro__steps">
+        <div class="pro__step"><span class="mono">1</span><b>Mismas señales</b><p>Entra y sale con las reglas de Satoshi Trend: cierre diario sobre o bajo la SMA 50 y la SMA 200.</p></div>
+        <div class="pro__step"><span class="mono">2</span><b>Dentro: exposición x2</b><p>Cuando hay tendencia, la posición es del doble del capital. Lo hago en Quantfury, sin coste por mantener la operación abierta. Las subidas cuentan doble… y las caídas también.</p></div>
+        <div class="pro__step"><span class="mono">3</span><b>Fuera: USDC al 4 %</b><p>Mientras espera la siguiente señal, el efectivo está en USDC generando un interés anual de alrededor del 4 %.</p></div>
+      </div>
+      <div class="pro__table">
+        <div class="pro__row pro__row--h"><span>Desde el 01/01/2017, con 1 BTC</span><span>BTC al final</span><span>Peor caída</span><span>Rentab. anual</span></div>
+        <div class="pro__row"><span>Solo holdear</span><b class="mono">1,00</b><b class="mono down">−83 %</b><b class="mono">+51 %</b></div>
+        <div class="pro__row"><span>Satoshi Trend 1x (por defecto)</span><b class="mono">4,19</b><b class="mono">−39 %</b><b class="mono">+75 %</b></div>
+        <div class="pro__row pro__row--hot"><span>Satoshi Trend x2 + USDC 4 %</span><b class="mono o">82,2</b><b class="mono down">−53 %</b><b class="mono o">+136 %</b></div>
+      </div>
+      <div class="pro__risk">
+        <b>Antes de copiarlo, lee esto.</b>
+        <ul>
+          <li>El apalancamiento duplica también las pérdidas: la cuenta llegó a caer un −53 % desde 2017, y un −88 % si hubieras empezado en 2012.</li>
+          <li>Con apalancamiento existe riesgo de liquidación si el precio cae con fuerza antes de la señal de salida.</li>
+          <li>Coste de mantener la posición abierta: yo opero en <b>Quantfury</b>, que no cobra comisiones por mantener las operaciones abiertas mucho tiempo, así que el cálculo no las incluye. En otras plataformas el apalancamiento sí suele tener un coste diario que reduciría el resultado.</li>
+          <li>Conflicto de interés: si te registras en Quantfury con mi código de invitación, los dos recibimos una recompensa de Quantfury. Puedes registrarte sin él. Comprueba sus condiciones y si está disponible en tu país antes de abrir cuenta.</li>
+          <li>El 4 % del USDC es un supuesto: el tipo cambia y antes de octubre de 2018 el USDC no existía. Tiene riesgo de emisor y de plataforma.</li>
+          <li>Por eso el indicador viene configurado a 1x (spot). Usar x2 es una decisión tuya.</li>
+        </ul>
+      </div>
+      <div class="ref">
+        <div class="ref__l">
+          <span class="ref__gift" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M2.5 9h19v-3h-19z"/><path d="M12 6v14.5"/><path d="M12 6c-1.5-3-5.5-3.2-5.5-.8S10 6 12 6zm0 0c1.5-3 5.5-3.2 5.5-.8S14 6 12 6z"/></svg></span>
+          <div>
+            <b>¿Quieres operarlo como yo? Abre tu cuenta en Quantfury con mi código</b>
+            <p>Al registrarte con un código de invitación, Quantfury os regala <b>una acción o cripto</b> a ti y a mí, con un valor de entre 10 $ y 250 $ según sus condiciones vigentes. Introduce el código al crear tu cuenta en la app.</p>
+          </div>
+        </div>
+        <div class="ref__r">
+          <button class="ref__code mono" id="refCode" type="button" aria-label="Copiar el código de invitación ZA6C76E7">ZA6C76E7<span id="refMsg">Copiar</span></button>
+          <a class="btn btn--ghost btn--sm" href="https://quantfury.com" target="_blank" rel="noopener">Ir a Quantfury ↗</a>
+        </div>
+      </div>
+      <p class="fine ref__fine">Importe y condiciones de la recompensa según Quantfury; pueden cambiar o no estar disponibles en tu país. Los dos recibimos la recompensa, por eso te lo indicamos como conflicto de interés.</p>
+      <div class="pro__cta"><a class="btn btn--primary" href="#btc" id="proTry">Probar x2 + USDC en la calculadora</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEAR MARKETS -->
+<section class="section" id="caidas">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <span class="eyebrow">Te ahorras las caídas</span>
+      <h2>Cuando Bitcoin se desploma,<br><span class="grad">tú ya estás fuera</span>.</h2>
+      <p>Cada mercado bajista de Bitcoin ha borrado entre un 50 % y un 85 % del precio. Satoshi Trend no vende en el techo exacto, pero sale cuando la estructura se rompe y no vuelve hasta que la tendencia se recupera.</p>
+    </div>
+
+    <div class="bears">
+      <div class="analytic card reveal" id="bearCard" data-zoom data-px="0.05">
+        <div class="analytic__glow" data-px="-0.25" aria-hidden="true"></div>
+        <div class="analytic__top">
+          <div>
+            <span class="kpi__label">Caída de máximo a mínimo</span>
+            <span class="analytic__big mono" id="bearBig">−16 %</span>
+          </div>
+          <span class="badge-o"><i></i>Bajistas</span>
+        </div>
+        <div class="bars" id="bars">
+          <!-- hardcoded fallback; JS adds interactivity -->
+          <div class="bar-g" data-i="0"><div class="bar bar--g" style="--h:85%"></div><div class="bar bar--o" style="--h:67.5%"></div><span>2014</span></div>
+          <div class="bar-g" data-i="1"><div class="bar bar--g" style="--h:83.4%"></div><div class="bar bar--o" style="--h:37.6%"></div><span>2018</span></div>
+          <div class="bar-g is-on" data-i="2"><div class="bar bar--g" style="--h:76.7%"></div><div class="bar bar--o" style="--h:15.8%"></div><span>2022</span></div>
+          <div class="bar-g" data-i="3"><div class="bar bar--g" style="--h:52.8%"></div><div class="bar bar--o" style="--h:1%"></div><span>2026</span></div>
+          <div class="bars__tip" id="bearTip">
+            <b id="btTitle">Bajista 2021–2022</b>
+            <div><span>Bitcoin</span><span class="mono" id="btBtc">−76,7 %</span></div>
+            <div><span>Satoshi Trend</span><span class="mono o" id="btT">−15,8 %</span></div>
+          </div>
+        </div>
+        <div class="legend legend--b"><span><i class="lg lg--g"></i>Bitcoin</span><span><i class="lg lg--o"></i>Satoshi Trend (x1)</span></div>
+      </div>
+
+      <div class="bear-list" data-px="-0.06">
+        <article class="bear reveal" data-i="0">
+          <div class="bear__y">2013–2015</div>
+          <div class="bear__nums"><span>BTC <b class="mono down">−85 %</b></span><span>Satoshi Trend <b class="mono o">−68 %</b></span></div>
+          <p>El primer gran invierno. La señal llegó tarde y fue la caída más dura de la estrategia. Lo contamos igual.</p>
+        </article>
+        <article class="bear reveal" data-i="1">
+          <div class="bear__y">2017–2018</div>
+          <div class="bear__nums"><span>BTC <b class="mono down">−83 %</b></span><span>Satoshi Trend <b class="mono o">−38 %</b></span></div>
+          <p>De 19.188 $ a 3.180 $. La estrategia salió en la ruptura y pasó la mayor parte del desplome en efectivo.</p>
+        </article>
+        <article class="bear reveal" data-i="2">
+          <div class="bear__y">2021–2022</div>
+          <div class="bear__nums"><span>BTC <b class="mono down">−77 %</b></span><span>Satoshi Trend <b class="mono o">−16 %</b></span></div>
+          <p>De 67.559 $ a 15.766 $. Al tocar fondo, con el mismo dinero recomprabas casi cuatro veces más BTC.</p>
+        </article>
+        <article class="bear reveal" data-i="3">
+          <div class="bear__y">2025–2026</div>
+          <div class="bear__nums"><span>BTC <b class="mono down">−53 %</b></span><span>Satoshi Trend <b class="mono o">+5 %</b></span></div>
+          <p>Desde el máximo de 124.728 $. Fuera del mercado casi diez meses y con un tramo ganador en medio.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW: MORE BTC EXPLAINER -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="how">
+      <div class="how__step card reveal" data-px="0.03">
+        <span class="how__n mono">01</span>
+        <h3>Vendes cuando la tendencia se rompe</h3>
+        <p>Cierre diario por debajo de la SMA 50 o de la SMA 200: salida a la apertura siguiente.</p>
+      </div>
+      <div class="how__step card reveal" data-px="-0.03">
+        <span class="how__n mono">02</span>
+        <h3>Esperas en efectivo mientras cae</h3>
+        <p>Tus dólares no bajan con el precio. Cuanto más cae BTC, más BTC te compran.</p>
+      </div>
+      <div class="how__step card card--hot reveal" data-px="0.07">
+        <span class="how__n mono">03</span>
+        <h3>Recompras con más BTC</h3>
+        <p>Cuando el precio vuelve por encima de las dos medias, entras con más bitcoins de los que tenías al salir.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHART -->
+<section class="section" id="grafico">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <span class="eyebrow">Así se ve en tu gráfico</span>
+      <h2>Cada entrada y cada salida,<br><span class="grad">a la vista</span>.</h2>
+      <p>Precio de BTC, SMA 50 y SMA 200, y las señales reales de Satoshi Trend. Las zonas naranjas son los periodos dentro del mercado. Fuera de ellas, tu dinero espera en efectivo.</p>
+    </div>
+    <figure class="shot reveal" id="shot">
+      <div class="shot__frame" id="shotFrame">
+        <img src="assets/img/trend200-tradingview.webp" width="1984" height="943" alt="Captura real de TradingView: BTCUSD diario con Satoshi Trend, señal de compra, salida con +20 % y panel con el medidor de ciclo en zona de suelo" loading="lazy" decoding="async">
+        <span class="callout" style="--x:11.5%;--y:58%;--d:0">Señal de compra</span>
+        <span class="callout" style="--x:44.5%;--y:13%;--d:1">Salida con +20 %</span>
+        <span class="callout callout--r" style="--x:66.4%;--y:39.5%;--d:2">Panel en tiempo real</span>
+      </div>
+      <figcaption>Captura real de TradingView con Satoshi Trend. BTCUSD, gráfico diario, diciembre de 2026.</figcaption>
+    </figure>
+
+    <div class="tv__head reveal">
+      <h3>Todo el historial, señal a señal</h3>
+      <p>Recreación con los datos reales de Bitstamp y las 68 operaciones de Satoshi Trend. Cambia el periodo y pasa el ratón por el gráfico.</p>
+    </div>
+    <div class="tv card reveal" data-zoom>
+      <div class="tv__bar">
+        <div class="tv__sym"><span class="tv__logo">₿</span><b>BTCUSD</b><span class="muted">· 1D · Bitstamp</span><span class="tv__ind">Satoshi Trend</span></div>
+        <div class="seg" id="tvRange" role="radiogroup" aria-label="Periodo del gráfico">
+          <button type="button" data-v="1">1 año</button>
+          <button type="button" data-v="2" class="is-on">2 años</button>
+          <button type="button" data-v="5">5 años</button>
+          <button type="button" data-v="10">10 años</button>
+        </div>
+      </div>
+      <div class="tv__body" id="tvWrap">
+        <svg class="tv__svg" id="tvChart" aria-label="Gráfico de BTC con las señales de Satoshi Trend"></svg>
+        <div class="tv__panel" aria-hidden="true">
+          <div class="tv__ph">Satoshi Trend · Panel</div>
+          <div><span>Estado</span><b class="tag tag--off">FUERA</b></div>
+          <div><span>Compra si cierra &gt;</span><b class="mono o">74.245 $</b></div>
+          <div><span>SMA 50</span><b class="mono">74.245 $</b></div>
+          <div><span>SMA 200</span><b class="mono">71.810 $</b></div>
+          <div><span>Último cierre</span><b class="mono">59.873 $</b></div>
+        </div>
+        <div class="tip" id="tvTip" hidden></div>
+      </div>
+      <div class="tv__foot">
+        <div class="legend"><span><i class="lg lg--w"></i>Precio</span><span><i class="lg lg--o"></i>SMA 50</span><span><i class="lg lg--g"></i>SMA 200</span><span><i class="tri tri--up"></i>Compra</span><span><i class="tri tri--dn"></i>Venta</span><span><i class="lg lg--zone"></i>Dentro del mercado</span></div>
+        <span class="fine" style="margin:0">Datos reales hasta el 27/11/2026. Escala logarítmica.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKTEST -->
+<section class="section" id="backtest">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <span class="eyebrow">Backtest completo</span>
+      <h2>Las 68 operaciones,<br><span class="grad">una a una</span>.</h2>
+      <p>Todas las entradas y salidas desde 2012 con su resultado, las buenas y las malas. Así puedes comprobar por ti mismo cómo se comporta la estrategia.</p>
+    </div>
+    <div class="bt-kpis reveal">
+      <div class="bt-kpi"><b class="mono" id="btN">68</b><span>operaciones</span></div>
+      <div class="bt-kpi"><b class="mono" id="btW">30 (44 %)</b><span>ganadoras</span></div>
+      <div class="bt-kpi"><b class="mono up" id="btAW">+71,2 %</b><span>ganancia media</span></div>
+      <div class="bt-kpi"><b class="mono down" id="btAL">−4,9 %</b><span>pérdida media</span></div>
+      <div class="bt-kpi"><b class="mono" id="btD">35 días</b><span>duración media</span></div>
+      <div class="bt-kpi"><b class="mono" id="btIn">44 %</b><span>del tiempo dentro</span></div>
+    </div>
+    <div class="yr reveal">
+      <div class="yr__head">
+        <div>
+          <h3>Rentabilidad año a año</h3>
+          <p>Satoshi Trend frente a mantener BTC cada año natural. En los años alcistas captura buena parte de la subida; en los bajistas se queda fuera y protege lo ganado.</p>
+        </div>
+        <div class="yr__tools">
+          <div class="seg seg--sm scen" data-target="yr" role="radiogroup" aria-label="Escenario"><button type="button" data-v="1" class="is-on">1x spot</button><button type="button" data-v="2">x2 + USDC</button></div>
+          <div class="legend"><span><i class="lg lg--o"></i>Satoshi Trend</span><span><i class="lg lg--g"></i>Mantener BTC</span></div>
+        </div>
+      </div>
+      <div class="yr__grid" id="yrGrid"></div>
+      <p class="fine" id="yrNote">Posición completa (1x), reinvirtiendo, con comisiones. 2012 desde el 03/03 y 2026 hasta el 27/11. Barras en escala comprimida para que quepan los años de subidas muy grandes.</p>
+    </div>
+    <div class="stair reveal">
+      <div class="yr__head">
+        <div>
+          <h3>La escalera de bitcoins</h3>
+          <p>Cuántos BTC tendrías al final de cada año si hubieras empezado con 1 BTC. En los años alcistas se cede un poco; en cada bajista, un salto hacia arriba.</p>
+        </div>
+        <div class="yr__tools">
+        <div class="seg seg--sm scen" data-target="stair" role="radiogroup" aria-label="Escenario"><button type="button" data-v="1" class="is-on">1x spot</button><button type="button" data-v="2">x2 + USDC</button></div>
+        <div class="seg seg--sm" id="stairSeg" role="radiogroup" aria-label="Año de inicio">
+          <button type="button" data-v="2014">Desde 2014</button>
+          <button type="button" data-v="2017" class="is-on">Desde 2017</button>
+          <button type="button" data-v="2018">Desde 2018</button>
+          <button type="button" data-v="2020">Desde 2020</button>
+        </div>
+        </div>
+      </div>
+      <div class="legend stair__lg"><span><i class="lg lg--o"></i>Año con salto de BTC</span><span><i class="lg" style="background:rgba(255,138,61,.35)"></i>Año en que se cede algo</span><span><i class="lg" style="background:none;border-top:2px dashed #8a8a90;border-radius:0;height:0;width:16px"></i>Holdear: siempre 1 BTC</span></div>
+      <div class="stair__chart" id="stairWrap"><svg id="stairSvg" role="img" aria-label="BTC acumulados al final de cada año con Satoshi Trend frente a 1 BTC holdeando"></svg></div>
+      <p class="fine" id="stairNote">Posición completa (1x), reinvirtiendo, con comisiones. Valor a 31 de diciembre de cada año; 2026 hasta el 27/11. Las barras naranjas intensas son los años en que el número de BTC dio un salto.</p>
+    </div>
+    <div class="bt card reveal">
+      <div class="bt__bar">
+        <div class="seg" id="btSeg" role="radiogroup" aria-label="Periodo">
+          <button type="button" data-v="all" class="is-on">Todas</button>
+          <button type="button" data-v="2012">2012–2014</button>
+          <button type="button" data-v="2015">2015–2018</button>
+          <button type="button" data-v="2019">2019–2022</button>
+          <button type="button" data-v="2023">2023–2026</button>
+        </div>
+        <span class="bt__sum" id="btSum">68 operaciones · 30 ganadoras</span>
+      </div>
+      <div class="bt__scroll">
+        <table class="bt__table">
+          <thead><tr><th>Nº</th><th>Entrada</th><th class="r">Precio</th><th>Salida</th><th class="r">Precio</th><th class="r">Días</th><th class="r">Resultado</th></tr></thead>
+          <tbody id="btBody"><tr><td colspan="7" class="muted">Cargando operaciones…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="fine">Cálculo prudente con cierres diarios de Bitstamp BTCUSD y comisiones del 0,105 % por lado, posición completa (1x). En TradingView o en otros exchanges los precios de ejecución pueden variar ligeramente. La operación abierta, si la hay, no se incluye. Rentabilidades pasadas no garantizan resultados futuros.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RULES -->
+<section class="section" id="reglas">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <span class="eyebrow">Reglas claras, cero discreción</span>
+      <h2>Una estrategia que puedes<br><span class="grad">leer en un minuto</span>.</h2>
+      <p>Solo largos, gráfico diario de Bitcoin. Sin intuición, sin noticias, sin mirar el móvil cada hora.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile tile--wide card reveal">
+        <div class="tile__txt">
+          <h3>Entrada y salida</h3>
+          <p>Compra cuando el cierre diario está por encima de la SMA 50 <em>y</em> de la SMA 200. Venta cuando cierra por debajo de cualquiera de las dos.</p>
+        </div>
+        <div class="rule-viz" aria-hidden="true" data-zoom>
+          <svg viewBox="0 0 520 200" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="inZone" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".22"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></linearGradient>
+            </defs>
+            <rect x="170" y="0" width="230" height="200" fill="url(#inZone)"/>
+            <path class="rv-200" d="M0 150 C80 148 140 140 200 128 S320 100 400 96 S480 104 520 112"/>
+            <path class="rv-50" d="M0 160 C60 168 120 150 180 120 S300 70 380 74 S460 120 520 140"/>
+            <path class="rv-px" d="M0 170 L30 176 L60 160 L90 172 L120 150 L150 140 L175 112 L200 96 L230 84 L260 70 L290 56 L320 62 L350 44 L380 60 L402 104 L430 128 L460 150 L490 142 L520 162"/>
+            <circle cx="175" cy="112" r="6" class="rv-dot rv-dot--in"/>
+            <circle cx="402" cy="104" r="6" class="rv-dot rv-dot--out"/>
+            <text x="150" y="22" class="rv-t">COMPRA</text>
+            <text x="378" y="22" class="rv-t rv-t--g">VENTA</text>
+          </svg>
+          <div class="legend"><span><i class="lg lg--w"></i>Precio</span><span><i class="lg lg--o"></i>SMA 50</span><span><i class="lg lg--g"></i>SMA 200</span></div>
+        </div>
+      </article>
+
+      <article class="tile card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <h3>Sin repintado</h3>
+        <p>La señal salta al cierre de la vela y se ejecuta en la apertura siguiente. No mira al futuro ni recalcula velas en curso.</p>
+      </article>
+
+      <article class="tile card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+        <h3>Filtro anti-ruido</h3>
+        <p>Enfriamiento de 7 días tras cada salida para evitar entradas falsas en los rangos laterales.</p>
+      </article>
+
+      <article class="tile card reveal">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 19l6-6 4 4 6-9"/><path d="M15 8h5v5"/></svg></span>
+        <h3>Deja correr las tendencias</h3>
+        <p>Sin stop loss ni take profit fijos. Corta cuando se pierde la estructura, no por un porcentaje arbitrario.</p>
+      </article>
+
+      <article class="tile tile--wide card reveal">
+        <div class="tile__txt">
+          <h3>Tamaño según la volatilidad</h3>
+          <p>Ajusta la posición a la volatilidad anualizada de los últimos 30 días, con un objetivo del 40 % por defecto. Apalancamiento máximo configurable: 1x por defecto (spot puro), y más si operas con margen.</p>
+        </div>
+        <div class="vol" aria-hidden="true">
+          <div class="vol__row"><span>Volatilidad 30 d</span><b class="mono">35,3 %</b></div>
+          <div class="vol__meter"><i style="--w:35.3%"></i><em style="--x:40%"></em></div>
+          <div class="vol__row"><span>Objetivo</span><b class="mono">40 %</b></div>
+          <div class="vol__row vol__row--hl"><span>Tamaño de la posición</span><b class="mono">1,0x (tope)</b></div>
+          <div class="vol__row"><span>Tope de apalancamiento</span><b class="mono">1,0x</b></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXTRAS -->
+<section class="section" id="extras">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <span class="eyebrow">Todo en el mismo script</span>
+      <h2>Contexto de ciclo,<br><span class="grad">sin tocar las señales</span>.</h2>
+      <p>Las herramientas extra te dan perspectiva. Ninguna altera las reglas de entrada y salida.</p>
+    </div>
+
+    <div class="extras">
+      <article class="card xcard reveal" data-px="0.05">
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 200 120">
+            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#3ddc97"/><stop offset=".5" stop-color="#6b6b70"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient></defs>
+            <path d="M20 105 A80 80 0 0 1 180 105" stroke="url(#gg)" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <line x1="100" y1="105" x2="57" y2="91" class="gauge__needle"/>
+            <circle cx="100" cy="105" r="7" fill="#fff"/>
+          </svg>
+          <div class="gauge__v mono">10<small>/100</small></div>
+          <div class="gauge__l"><span>Suelo</span><span>Neutra</span><span>Techo</span></div>
+        </div>
+        <h3>Medidor de ciclo 0–100</h3>
+        <p>Zonas de suelo, neutra y techo calculadas solo con el precio, con histéresis para que no cambie a cada vela.</p>
+      </article>
+
+      <article class="card xcard reveal" data-px="-0.03">
+        <div class="fib" aria-hidden="true">
+          <div class="fib__z fib__z--t"><span>1,272</span>Extensión</div>
+          <div class="fib__line"></div>
+          <div class="fib__z"><span>0,500</span></div>
+          <div class="fib__z fib__z--m"><span>0,618</span>Zona de suelo</div>
+          <div class="fib__z"><span>0,786</span></div>
+        </div>
+        <h3>Zonas Fibonacci automáticas</h3>
+        <p>Recuadros de suelo (0,50 / 0,618 / 0,786) y techos o extensiones opcionales sobre el último impulso.</p>
+      </article>
+
+      <article class="card xcard reveal" data-px="0.09">
+        <div class="panel" aria-hidden="true">
+          <div class="panel__row"><span>Estado</span><b class="tag tag--off">FUERA</b></div>
+          <div class="panel__row"><span>Orden pendiente</span><b>Ninguna</b></div>
+          <div class="panel__row"><span>Compra si cierra &gt;</span><b class="mono o">74.245 $</b></div>
+          <div class="panel__row"><span>Ciclo</span><b class="up">Suelo · 10</b></div>
+          <div class="panel__row"><span>vs holdear</span><b class="mono up">+319 %</b></div>
+        </div>
+        <h3>Panel en tiempo real</h3>
+        <p>Si estás dentro o fuera, la orden pendiente, el cierre exacto que activa la compra o la venta y la comparativa con holdear.</p>
+      </article>
+
+      <article class="card xcard reveal" data-px="0.01">
+        <div class="alerts" aria-hidden="true">
+          <div class="alert"><span class="alert__ic alert__ic--o">↑</span><div><b>Satoshi Trend · COMPRA</b><small>BTCUSD cerró por encima de SMA 50 y SMA 200</small></div></div>
+          <div class="alert"><span class="alert__ic">↓</span><div><b>Satoshi Trend · VENTA</b><small>Cierre diario por debajo de la SMA 50</small></div></div>
+          <div class="alert"><span class="alert__ic alert__ic--g">◎</span><div><b>Ciclo · Zona de suelo</b><small>Medidor por debajo de 25</small></div></div>
+        </div>
+        <h3>Alertas listas</h3>
+        <p>Avisos automáticos de compra, venta y entrada en zonas de ciclo. Los configuras una vez en TradingView y te olvidas.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HONEST NUMBERS -->
+<section class="section section--tight">
+  <div class="container">
+    <div class="honest card reveal" data-zoom>
+      <div class="honest__l">
+        <span class="eyebrow">Sin letra pequeña</span>
+        <h3>Pierde más veces de las que gana. Y aun así gana.</h3>
+        <p>De 68 operaciones desde 2012, 30 terminaron en positivo. Las perdedoras son salidas rápidas y pequeñas en mercados laterales; las ganadoras son las grandes tendencias que pagan todo lo demás.</p>
+      </div>
+      <div class="honest__r">
+        <div class="ring" style="--p:44">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="ring__bg"/><circle cx="60" cy="60" r="50" class="ring__fg" pathLength="100"/></svg>
+          <div class="ring__c"><b class="mono">30/68</b><span>ganadoras</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / ACCESS -->
+<section class="section" id="acceso">
+  <div class="container">
+    <div class="head reveal" data-px="0.06">
+      <span class="eyebrow">Precios</span>
+      <h2>Acceso directo en<br><span class="grad">tu TradingView</span>.</h2>
+      <p>Satoshi Trend es un script solo por invitación. Pagas, nos dejas tu usuario de TradingView y te aparece en tu lista de indicadores, listo para añadir al gráfico.</p>
+    </div>
+
+    <div class="plans">
+      <article class="plan card reveal" data-px="0.04">
+        <span class="plan__name">Mensual</span>
+        <p class="plan__desc">Para probarlo durante un ciclo de señales.</p>
+        <div class="plan__price"><b class="mono" data-price="mensual">29 €</b><span>/mes</span></div>
+        <a class="btn btn--ghost plan__btn" data-plan="mensual" data-umami-event="plan-mensual" href="#">Suscribirme</a>
+        <ul class="plan__list">
+          <li>Script Satoshi Trend completo</li>
+          <li>Panel, medidor de ciclo y Fibonacci</li>
+          <li>Alertas de compra y venta</li>
+          <li>Cancela cuando quieras</li>
+        </ul>
+      </article>
+
+      <article class="plan plan--hot card reveal" data-px="-0.04">
+        <span class="plan__badge">Más elegido</span>
+        <span class="plan__name">Anual</span>
+        <p class="plan__desc">Las tendencias se miden en años, no en semanas.</p>
+        <div class="plan__price"><b class="mono" data-price="anual">199 €</b><span>/año</span></div>
+        <a class="btn btn--primary plan__btn" data-plan="anual" data-umami-event="plan-anual" href="#">Suscribirme</a>
+        <ul class="plan__list">
+          <li>Todo lo del plan mensual</li>
+          <li>Ahorras un 43 % frente al mensual</li>
+          <li>Actualizaciones del script incluidas</li>
+          <li>Cancela cuando quieras</li>
+        </ul>
+      </article>
+
+      <article class="plan card reveal" data-px="0.04">
+        <span class="plan__name">De por vida</span>
+        <p class="plan__desc">Un solo pago. Sin renovaciones.</p>
+        <div class="plan__price"><b class="mono" data-price="vida">349 €</b><span>pago único</span></div>
+        <a class="btn btn--ghost plan__btn" data-plan="vida" data-umami-event="plan-vida" href="#">Comprar acceso</a>
+        <ul class="plan__list">
+          <li>Todo lo del plan anual</li>
+          <li>Acceso permanente al script</li>
+          <li>Todas las versiones futuras</li>
+          <li>Sin cuotas</li>
+        </ul>
+      </article>
+    </div>
+    <div class="guarantee reveal"><span class="guarantee__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Garantía de devolución de 14 días</b><span>Si no te convence, escríbenos en los primeros 14 días y te devolvemos el dinero. En cualquier plan.</span></div></div>
+    <p class="fine plan__fine" id="planMsg">Pago seguro con Stripe: tarjeta, Apple Pay y Google Pay. Precios con IVA incluido.</p>
+
+    <div class="steps reveal">
+      <div class="step"><span class="step__n mono">1</span><div><b>Pagas con Stripe</b><p>En el pago te pedimos tu usuario de TradingView, el nombre que aparece en tu perfil.</p></div></div>
+      <div class="step"><span class="step__n mono">2</span><div><b>Te damos acceso</b><p>Añadimos tu usuario al script por invitación. Lo verás activo en menos de 24 horas.</p></div></div>
+      <div class="step"><span class="step__n mono">3</span><div><b>Lo añades al gráfico</b><p>En TradingView: Indicadores › Solo por invitación › Satoshi Trend. Ábrelo en BTCUSD diario.</p></div></div>
+    </div>
+
+    <div class="cta card reveal" data-zoom>
+      <div class="cta__glow" data-px="-0.3" aria-hidden="true"></div>
+      <span class="pill"><span class="pill__dot"></span>Script solo por invitación en TradingView</span>
+      <h2>Deja de aguantar caídas del 80 %.</h2>
+      <p>Satoshi Trend en tu cuenta de TradingView, con el panel, el medidor de ciclo, las zonas Fibonacci y las alertas.</p>
+      <div class="hero__ctas"><a class="btn btn--primary" data-plan="anual" data-umami-event="cta-final-anual" href="#">Empezar con el plan anual</a><a class="btn btn--ghost" href="#acceso">Ver los planes</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINIONES (se muestra solo si hay opiniones en OPINIONES, main.js) -->
+<section class="section section--tight" id="opiniones" hidden>
+  <div class="container">
+    <div class="head reveal">
+      <span class="eyebrow">Opiniones</span>
+      <h2>Lo que dicen quienes<br><span class="grad">ya lo usan</span>.</h2>
+    </div>
+    <div class="quotes" id="quotes"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container faq">
+    <div class="head head--left reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de empezar</h2>
+      <p>Si te queda alguna duda, escríbenos a <a class="mail" data-mail href="#">tu correo</a>.</p>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item reveal" open>
+        <summary>¿Qué es exactamente Satoshi Trend?</summary>
+        <p>Una estrategia en Pine Script v6 para el gráfico diario de BTC en TradingView. Solo compra (nunca abre cortos), está dentro en las tendencias alcistas claras y fuera durante las caídas largas.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Por qué dices que acabo con más BTC?</summary>
+        <p>Porque sales a efectivo cuando la tendencia se rompe y vuelves a comprar más abajo. Con los mismos dólares compras más bitcoins. En el backtest, a x1, terminas con más BTC que holdeando en 13 de los 15 años de inicio entre 2012 y 2026.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Cómo recibo el indicador?</summary>
+        <p>Es un script solo por invitación de TradingView: no se descarga ningún archivo. Al pagar nos indicas tu usuario de TradingView, te damos acceso y te aparece en Indicadores › Solo por invitación. Funciona con cualquier cuenta de TradingView, también la gratuita.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Qué pasa si cancelo la suscripción?</summary>
+        <p>Mantienes el acceso hasta el final del periodo que ya has pagado. Después el script deja de estar disponible en tu cuenta. Con el plan de por vida el acceso no caduca.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Puedo pedir que me devuelvan el dinero?</summary>
+        <p>Sí. Tienes 14 días desde la compra para pedir la devolución, en cualquier plan y sin dar explicaciones. Escríbenos y te devolvemos el importe completo con el mismo método de pago.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Repinta?</summary>
+        <p>No. Las señales se calculan al cierre de la vela diaria y se ejecutan en la apertura siguiente. Lo que ves en el histórico es lo que habrías visto en directo.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Necesito operar con apalancamiento?</summary>
+        <p>No. Por defecto funciona a 1x, en spot puro. El tope de apalancamiento es configurable si operas con margen, pero las caídas de la cuenta también crecen.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Cuántas operaciones hace?</summary>
+        <p>Unas 4 o 5 al año de media: 68 desde 2012. Basta con mirar el gráfico una vez al día, al cierre, o dejar que las alertas te avisen.</p>
+      </details>
+      <details class="faq__item reveal">
+        <summary>¿Hay algún periodo en el que no funcione?</summary>
+        <p>Sí. Empezando en 2012 o en 2013, a x1 y sin intereses del efectivo, habrías terminado con menos BTC que holdeando. Y en los rangos laterales encadena pequeñas pérdidas. Preferimos que lo sepas antes.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="legal">
+  <div class="container">
+    <nav class="legal__links" aria-label="Información legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="condiciones.html">Condiciones de venta</a><a data-mail href="#">Contacto</a></nav>
+    <p>Aviso de riesgo: Satoshi Trend es una herramienta de análisis técnico de uso general, no asesoramiento financiero personalizado. Resultados de backtest sobre Bitstamp BTCUSD (03/03/2012–27/11/2026) con comisiones del 0,105 %; rentabilidades pasadas no garantizan resultados futuros. © 2026 Satoshi Trend</p>
+  </div>
+</div>
+
+<script src="data.js?v=20261212" defer></script>
+<script src="main.js?v=20261212" defer></script>
+</body>
+</html>
