@@ -117,3 +117,11 @@
 <FilesMatch "(\.md|\.gitignore)$">
   Require all denied
 </FilesMatch>
+
+# ----- El archivo con el correo de destino no se puede abrir desde la web -----
+<Files "contacto-config.php">
+  Require all denied
+</Files>
+<Files "contacto-config.example.php">
+  Require all denied
+</Files>

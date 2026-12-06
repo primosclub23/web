@@ -266,6 +266,37 @@
     route();
   }
 
+  /* ---------- FORMULARIO DE CONTACTO ---------- */
+  function initContact() {
+    var f = $('#cform'); if (!f) return;
+    var msg = $('#cf-msg'), send = $('#cf-send'), t = $('#cf-t');
+    if (t) t.value = Date.now();
+    function say(text, cls) { msg.textContent = text; msg.className = 'cform-msg' + (cls ? ' ' + cls : ''); }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var fields = ['cf-nombre', 'cf-correo', 'cf-propuesta'].map(function (id) { return document.getElementById(id); });
+      var bad = null;
+      fields.forEach(function (el) {
+        var v = el.value.trim(), okv = v !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v));
+        el.setAttribute('aria-invalid', okv ? 'false' : 'true'); if (!okv && !bad) bad = el;
+      });
+      if (bad) { bad.focus(); say('Revisa los campos marcados: nombre, un correo válido y tu propuesta.', 'err'); return; }
+      // el envío solo funciona en el dominio real (en la vista previa no hay servidor que mande el correo)
+      if (!/(^|\.)primosclub23\.com$/.test(location.hostname) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+        say('Vista previa: el envío funcionará cuando la web esté en primosclub23.com.', 'err'); return;
+      }
+      send.disabled = true; send.firstChild && (send.dataset.txt = send.textContent); send.textContent = 'Enviando…'; say('');
+      fetch(f.getAttribute('action'), { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json().catch(function () { return { ok: false, error: 'No se ha podido enviar. Inténtalo más tarde.' }; }); })
+        .then(function (d) {
+          if (d && d.ok) { f.reset(); if (t) t.value = Date.now(); say('¡Gracias! Tu propuesta ha llegado. Te contesto pronto.', 'ok'); }
+          else say((d && d.error) || 'No se ha podido enviar. Inténtalo más tarde.', 'err');
+        })
+        .catch(function () { say('No hay conexión. Inténtalo de nuevo en un momento.', 'err'); })
+        .then(function () { send.disabled = false; send.textContent = send.dataset.txt || 'Enviar'; });
+    });
+  }
+
   /* ---------- MENÚ MÓVIL ---------- */
   function initMenu() {
     var b = $('.menu-btn'), o = $('.menu-overlay'); if (!b || !o) return;
@@ -282,6 +313,7 @@
     safe(initScroll, 'scroll');
     safe(initReveal, 'reveal');
     safe(initMenu, 'menu');
+    safe(initContact, 'contact');
     safe(initStory, 'story');
     safe(initDetail, 'detail');
     safe(function () { var y = $('#year'); if (y) y.textContent = new Date().getFullYear(); }, 'year');

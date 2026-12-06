@@ -341,3 +341,24 @@ body.pd-lock{overflow:hidden}
   .pd-g figcaption{gap:14px;margin-top:20px}
   .pd-g figcaption p{font-size:16px}
 }
+
+/* ---------- formulario de contacto ---------- */
+.contact-in{width:min(100%,720px)}
+.cform{display:grid;gap:18px;margin-top:10px}
+.cform-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.cf{display:grid;gap:8px}
+.cf span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cf input,.cf textarea{width:100%;font:inherit;font-size:16px;color:var(--cream);background:rgba(21,23,27,.72);border:1px solid var(--line);border-radius:10px;padding:14px 16px;transition:border-color .25s,background .25s;backdrop-filter:blur(6px)}
+.cf textarea{resize:vertical;min-height:140px;line-height:1.5}
+.cf input::placeholder,.cf textarea::placeholder{color:#5f6570}
+.cf input:focus,.cf textarea:focus{outline:none;border-color:var(--or);background:rgba(21,23,27,.9)}
+.cf input[aria-invalid=true],.cf textarea[aria-invalid=true]{border-color:#e5484d}
+.cf-trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cform-foot{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.cform .btn{border:0;cursor:pointer;min-height:48px}
+.cform .btn[disabled]{opacity:.6;cursor:wait}
+.cform-msg{margin:0;font-size:15px;color:var(--muted)}
+.cform-msg.ok{color:#7fd69a}.cform-msg.err{color:#ff8a7a}
+.cform-legal{margin:0;font-size:13px;color:#6d737d}
+@media (max-width:640px){.cform-row{grid-template-columns:1fr}}
+@media (max-width:820px){.contact .ring.big{width:130px;border-width:12px;right:-36px;top:36px;opacity:.55;z-index:0}}

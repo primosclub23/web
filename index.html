@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261203c">
+<link rel="stylesheet" href="styles.css?v=20261206b">
 <link rel="stylesheet" href="cover.css?v=20261202p">
 <link rel="stylesheet" href="journey.css?v=20261202m">
 </head>
@@ -185,8 +185,22 @@
   <div class="contact-in reveal">
     <p class="kicker">Contacto</p>
     <h2 class="title"><b>¿TIENES</b><span>UNA IDEA?</span></h2>
-    <p class="lead">Si quieres algo parecido a lo que ves aquí, o una versión a medida de alguno de estos productos, escríbeme.</p>
-    <a class="btn" href="mailto:hola@primosclub23.com">hola@primosclub23.com</a>
+    <p class="lead">Si quieres algo parecido a lo que ves aquí, o una versión a medida de alguno de estos productos, cuéntamelo y te respondo.</p>
+    <form class="cform" id="cform" action="contacto.php" method="post" novalidate>
+      <div class="cform-row">
+        <label class="cf"><span>Nombre</span><input type="text" name="nombre" id="cf-nombre" autocomplete="name" required maxlength="120" placeholder="Cómo te llamas"></label>
+        <label class="cf"><span>Correo electrónico</span><input type="email" name="correo" id="cf-correo" autocomplete="email" required maxlength="200" placeholder="para poder contestarte"></label>
+      </div>
+      <label class="cf"><span>Tu propuesta</span><textarea name="propuesta" id="cf-propuesta" rows="5" required maxlength="5000" placeholder="Qué problema quieres resolver, para quién es, qué tienes en mente…"></textarea></label>
+      <!-- campo trampa para bots: las personas no lo ven -->
+      <label class="cf-trap" aria-hidden="true">Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="t" id="cf-t">
+      <div class="cform-foot">
+        <button class="btn" type="submit" id="cf-send">Enviar</button>
+        <p class="cform-msg" id="cf-msg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="cform-legal">Solo uso tus datos para responderte. No se guardan ni se comparten.</p>
+    </form>
   </div>
 </section>
 </main>
@@ -200,7 +214,7 @@
 </footer>
 
 <script src="productos.js?v=20261203d" defer></script>
-<script src="main.js?v=20261203c" defer></script>
+<script src="main.js?v=20261206" defer></script>
 <script src="cover.js?v=20261202m" defer></script>
 <script src="journey.js?v=20261202q" defer></script>
 <script src="pencil.js?v=20261202r" defer></script>

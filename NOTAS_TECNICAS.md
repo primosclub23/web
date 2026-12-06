@@ -16,6 +16,8 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 | `assets/journey/d/`, `assets/journey/m/` | 181 fotogramas WebP: 1–61 el lápiz dibuja el boceto, 61–121 la idea se despieza, 121–181 se monta el producto (`data-segs="61,121"`). 1600 px para ordenador (≈7,5 MB) y 960 px para móvil (≈3,7 MB). Más `libreta-sin-lapiz.webp`: el fotograma 1 cambiando solo los píxeles del lápiz (papel reconstruido con inpaint; junto a la esquina y en la sombra, imagen generada y alineada). |
 | `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
 | `assets/` | Logo PR23 (`logo-pr23.svg`), favicon y capturas de producto en `assets/img/` (WebP). |
+| `contacto.php` | Formulario de contacto: recibe nombre, correo y propuesta y los envía con `mail()` de Hostinger. Anti-spam con campo trampa (`web`), tiempo mínimo de 3 s y máximo 5 envíos por hora e IP. Responde en JSON; `initContact()` en `main.js` lo envía con fetch. |
+| `contacto-config.php` | **No está en GitHub** (`.gitignore`): define `$DESTINO`, el correo que recibe las propuestas. Hay que subirlo a mano a `public_html` en Hostinger (modelo: `contacto-config.example.php`). `.htaccess` impide abrirlo desde la web. |
 | `.htaccess` | Caché, HTTPS obligatorio, rutas de producto y seguridad (ver abajo). |
 
 Todo el JS son scripts clásicos (IIFE) con `defer`, sin `type="module"`, para que funcione abriendo el archivo y en cualquier hosting.
