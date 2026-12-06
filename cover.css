@@ -56,3 +56,9 @@
   .cv-l > i{animation-duration:.01s;animation-delay:0s}
   .cv-pencil{animation-duration:.01s;animation-delay:0s}
 }
+
+/* rayita animada de "Desliza…" (antes en journey.css) */
+.jr-hint{display:inline-flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.jr-hint i{position:relative;width:1px;height:46px;background:rgba(241,228,207,.25);overflow:hidden}
+.jr-hint i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--or);animation:jrdrop 1.8s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes jrdrop{to{top:100%}}
