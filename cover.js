@@ -1,6 +1,6 @@
 /* =====================================================================
    primosclub23 — PORTADA: las letras salen volando con el scroll
-   (el lápiz lo mueve pencil.js).
+   y el lápiz baja hacia la escena de la libreta.
    ===================================================================== */
 (function () {
   'use strict';
@@ -8,6 +8,7 @@
   if (!root) return;
   var back = [].slice.call(root.querySelectorAll('.cv-back .cv-l'));
   var front = [].slice.call(root.querySelectorAll('.cv-front .cv-l'));
+  var pencil = root.querySelector('.cv-pencil');
 
   // dirección de salida de cada letra: hacia fuera desde el centro, con algo de azar fijo
   function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
@@ -40,6 +41,15 @@
       var o = (1 - k * 1.15).toFixed(3);
       back[i].style.transform = t; back[i].style.opacity = o;
       if (front[i]) { front[i].style.transform = t; front[i].style.opacity = o; }
+    }
+    if (pencil) {
+      // el lápiz cae hacia abajo y sale del todo de la pantalla antes de que empiece la libreta
+      var q = ease(clamp(p * 1.15, 0, 1));
+      pencil.style.setProperty('--py', (q * 120).toFixed(2) + 'vh');
+      pencil.style.setProperty('--px', (q * -10).toFixed(2) + 'vw');
+      pencil.style.setProperty('--pr', (q * -18).toFixed(2) + 'deg');
+      pencil.style.setProperty('--ps', (1 - q * 0.3).toFixed(3));
+      pencil.style.opacity = p > 0 ? (1 - ease(clamp((p - 0.55) / 0.35, 0, 1))).toFixed(3) : '';
     }
   }
   function frame(now) {

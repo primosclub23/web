@@ -10,9 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261206b">
-<link rel="stylesheet" href="cover.css?v=20261202p">
-<link rel="stylesheet" href="journey.css?v=20261202m">
+<link rel="stylesheet" href="styles.css?v=20261206c">
+<link rel="stylesheet" href="cover.css?v=20261206c">
 </head>
 <body>
 
@@ -36,9 +35,6 @@
 </div>
 
 <main>
-<!-- El lápiz que viaja de la portada a la libreta (lo mueve pencil.js) -->
-<img class="pencil-fly" src="assets/cover/lapiz.webp?v=3" alt="" aria-hidden="true" width="1800" height="1022">
-<img class="pencil-fly pencil-real-sh" src="assets/cover/lapiz-video-sombra.webp" alt="" aria-hidden="true" width="550" height="560">
 
 <!-- ================= PORTADA ================= -->
 <section class="cv" id="inicio" aria-label="Portada">
@@ -57,60 +53,27 @@
   </div>
 </section>
 
-<!-- ================= LA IDEA: TODO EMPIEZA AQUÍ ================= -->
-<section class="jr" id="idea" aria-label="La idea: de la libreta al producto"
-  data-frames="181" data-segs="61,121" data-ext="webp" data-bg="#15171b"
-  data-path="assets/journey/d/" data-path-m="assets/journey/m/">
-  <div class="jr-sticky">
-    <img class="jr-poster" src="assets/journey/d/libreta-sin-lapiz.webp" alt="Una libreta abierta con la página en blanco" fetchpriority="high">
-    <canvas class="jr-canvas" aria-hidden="true"></canvas>
-    <div class="jr-shade" aria-hidden="true"></div>
-
-    <ul class="jr-labels" aria-hidden="true">
-      <!-- data-x / data-y: posición de cada pieza dentro de la imagen (0 a 1) -->
-      <li data-x="0.775" data-y="0.105"><b><span>Pantallas</span><small>Cómo se ve y cómo se usa</small></b></li>
-      <li class="l" data-x="0.588" data-y="0.27"><b><span>Datos</span><small>Lo que mide y te enseña</small></b></li>
-      <li data-x="0.769" data-y="0.383"><b><span>Interfaz</span><small>Botones y tarjetas claros</small></b></li>
-      <li class="l" data-x="0.58" data-y="0.52"><b><span>Código</span><small>Lo que hace que funcione</small></b></li>
-      <li data-x="0.756" data-y="0.633"><b><span><span class="full">Inteligencia artificial</span><span class="short">IA</span></span><small>Mi compañera para construirlo</small></b></li>
-    </ul>
-
-    <div class="jr-copy">
-      <div class="jr-step on">
+<!-- ================= LA IDEA ================= -->
+<section class="idea" id="idea">
+  <div class="idea-in">
+    <div class="idea-pic reveal">
+      <img src="assets/img/idea-libreta.webp" alt="Una libreta abierta con el boceto de una app y la pregunta «¿Y si…?», junto a un lápiz naranja" width="1500" height="1130" loading="lazy">
+      <span class="ring" data-speed="0.08" aria-hidden="true"></span>
+    </div>
+    <div class="idea-text">
+      <div class="reveal">
         <p class="kicker">La idea</p>
-        <h2 class="title"><b>TODO EMPIEZA</b><span>AQUÍ</span></h2>
+        <h2 class="title sm"><b>TODO EMPIEZA</b><span>AQUÍ</span></h2>
         <p class="lead">Con una nota en una libreta y una pregunta: <strong>¿y si…?</strong></p>
       </div>
-      <div class="jr-step">
-        <p class="kicker">01 · Me fijaba en todo</p>
-        <h3 class="title mid"><b>UN PROBLEMA</b><span>PEQUEÑO</span></h3>
-        <p class="lead">La tarea que repites cada semana, la hoja de cálculo que nadie entiende, el aviso que llega tarde. <strong>Siempre veía algo que se podía hacer mejor.</strong></p>
-      </div>
-      <div class="jr-step">
-        <p class="kicker">02 · Pero no sabía darle forma</p>
-        <h3 class="title mid"><b>LA IDEA SE</b><span>QUEDABA AHÍ</span></h3>
-        <p class="lead">Convertirla en una app era cosa de programadores y de presupuestos que no tenía. <strong>Hasta que llegó la IA.</strong></p>
-      </div>
-      <div class="jr-step">
-        <p class="kicker">03 · La IA lo cambia todo</p>
-        <h3 class="title mid"><b>PIEZA</b><span>A PIEZA</span></h3>
-        <p class="lead">Ahora la idea se separa en sus partes y <strong>la IA me ayuda a construir cada una</strong>: lo que se ve, lo que mide, lo que lo hace funcionar.</p>
-      </div>
-      <div class="jr-step">
-        <p class="kicker">04 · Todo encaja</p>
-        <h3 class="title mid"><b>PRUEBO, AJUSTO</b><span>Y PULO</span></h3>
-        <p class="lead">Junto las piezas, lo uso, lo rompo y lo mejoro <strong>hasta que funciona como tiene que funcionar.</strong></p>
-      </div>
-      <div class="jr-step">
-        <p class="kicker">05 · Y al final</p>
-        <h3 class="title mid"><b>SE CONVIERTE</b><span>EN PRODUCTO</span></h3>
-        <p class="lead">Una app, una web, una extensión o un dashboard <strong>listo para usar hoy</strong>.</p>
-        <div class="jr-ctas"><a class="btn" href="#productos">Ver los productos</a><a class="btn ghosty" href="#contacto">Tengo una idea</a></div>
-      </div>
+      <ol class="idea-steps">
+        <li class="reveal"><span>01</span><div><h3>Me fijaba en todo</h3><p>La tarea que repites cada semana, la hoja de cálculo que nadie entiende, el aviso que llega tarde. Siempre veía algo que se podía hacer mejor.</p></div></li>
+        <li class="reveal"><span>02</span><div><h3>Pero no sabía darle forma</h3><p>Convertir una idea en una app era cosa de programadores y de presupuestos que no tenía. Las ideas se quedaban en la libreta.</p></div></li>
+        <li class="reveal"><span>03</span><div><h3>Entonces llegó la IA</h3><p>Ahora explico lo que quiero con mis palabras y la IA me ayuda con el diseño, los datos y el código. Yo dirijo, pruebo y pulo.</p></div></li>
+        <li class="reveal"><span>04</span><div><h3>Y se convierte en producto</h3><p>Una app, una web, una extensión o un dashboard listo para usar hoy. Cada producto de aquí abajo empezó así.</p></div></li>
+      </ol>
+      <a class="btn reveal" href="#productos">Ver los productos</a>
     </div>
-
-    <div class="jr-rail" aria-hidden="true"><span>Idea</span><span>Piezas</span><span>Producto</span><i><b></b></i></div>
-    <p class="jr-load" aria-hidden="true">Cargando</p>
   </div>
 </section>
 
@@ -214,9 +177,7 @@
 </footer>
 
 <script src="productos.js?v=20261203d" defer></script>
-<script src="main.js?v=20261206" defer></script>
-<script src="cover.js?v=20261202m" defer></script>
-<script src="journey.js?v=20261202q" defer></script>
-<script src="pencil.js?v=20261202r" defer></script>
+<script src="main.js?v=20261206c" defer></script>
+<script src="cover.js?v=20261206c" defer></script>
 </body>
 </html>

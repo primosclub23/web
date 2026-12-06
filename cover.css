@@ -29,11 +29,10 @@
 @keyframes cvIn{to{opacity:1;transform:none}}
 
 /* ---------- el lápiz ---------- */
-.cv-pencil,.pencil-fly{position:absolute;left:0;top:0;max-width:none;
+.cv-pencil{position:absolute;width:min(106vw,170vh);height:auto;max-width:none;left:52%;top:54%;
+  transform:translate(-50%,-52%) translate(var(--px,0px),var(--py,0px)) rotate(var(--pr,0deg)) scale(var(--ps,1));
   filter:drop-shadow(0 40px 40px rgba(0,0,0,.55)) drop-shadow(0 8px 10px rgba(0,0,0,.35));
   animation:cvPencil 1.4s .55s cubic-bezier(.2,.8,.2,1) backwards;pointer-events:none;will-change:transform}
-.pencil-fly{position:fixed;z-index:20;visibility:hidden;animation:none}
-.pencil-real,.pencil-real-sh{filter:none}
 @keyframes cvPencil{from{opacity:0;translate:16vw -14vh}to{opacity:1;translate:0 0}}
 
 /* ---------- textos pequeños ---------- */
@@ -48,6 +47,7 @@
 @media (max-width:820px){
   .cv{height:180vh;height:180svh}
   .cv-word{font-size:25vw;padding-bottom:12vh}
+  .cv-pencil{width:185vw;top:43%;left:50%}
   .cv-meta{left:20px;right:20px;bottom:26px}
   .cv-meta p{font-size:15px}
   .cv-tag{top:20vh;right:20px;font-size:11px;letter-spacing:.16em}
