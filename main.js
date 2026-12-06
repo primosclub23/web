@@ -210,7 +210,7 @@
         '<section class="pd-sec pd-feat"><p class="kicker">Qué incluye</p><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' +
         '<section class="pd-cta"><h2 class="title sm"><b>PRUÉBALO</b><span>TÚ MISMO</span></h2>' +
           '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
-          (ext ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
+          (ext ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.note ? '<p class="pd-note pd-legal">' + esc(p.note) + '</p>' : '') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
         '<a class="pd-next" href="' + esc(productHref(nx.slug)) + '" data-go="' + esc(nx.slug) + '"><small>Siguiente producto</small><b>' + esc(nx.name) + '</b><span>→</span></a>';
     }
     function currentSlug() {
