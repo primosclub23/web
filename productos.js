@@ -18,9 +18,9 @@
      image     (opcional) captura en assets/img/, ej. 'assets/img/calculadora.webp'
      desc      una frase de qué hace
      tagline   título grande de su página, en dos líneas: ['LÍNEA 1', 'LÍNEA 2']
-     problem   el problema que resuelve
-     steps     cómo funciona: 3 pasos ['Título', 'Texto']
-     features  qué incluye (lista)
+     problem   el problema que resuelve (problemTitle cambia el título 'El problema', ej. 'El proyecto')
+     steps     (opcional) cómo funciona: 3 pasos ['Título', 'Texto']
+     features  (opcional) qué incluye (lista)
      code      (opcional) enlace al código en GitHub
      landing   enlace a su landing o tienda. Deja '#' si aún no existe
      gallery   (opcional) capturas con su explicación debajo: [{ img: 'assets/img/...', title: '...', text: '...' }]
@@ -48,19 +48,11 @@ window.PRODUCTOS = [
       image: 'assets/img/satoshi-trend.webp',
       desc: 'Estrategia para Bitcoin en TradingView: entra cuando hay tendencia alcista clara y sale cuando se pierde, para acabar el ciclo con más BTC.',
       tagline: ['MÁS BITCOIN', 'MENOS CAÍDAS'],
-      problem: 'Quien guarda bitcoin a largo plazo se come caídas del 80 %, y quien intenta entrar y salir a ojo suele hacerlo tarde y con nervios. Satoshi Trend sigue unas reglas fijas sobre el gráfico diario para estar dentro en las subidas y esperar fuera en las bajadas, sin adivinar suelos ni techos.',
-      steps: [['Eliges tu plan', 'Mensual, anual o de por vida. Pagas de forma segura con Stripe.'], ['Nos dejas tu usuario de TradingView', 'En menos de 24 horas te damos acceso al script, que es solo por invitación.'], ['Lo añades al gráfico', 'Indicadores › Solo por invitación › Satoshi Trend, sobre BTC en diario. Las señales y las alertas aparecen solas.']],
-      features: ['Señales de compra y venta con las medias de 50 y 200 días, sin repintar', 'Tamaño de la posición ajustado a la volatilidad', 'Medidor de ciclo de 0 a 100 y zonas Fibonacci automáticas', 'Panel en tiempo real: dentro o fuera, próxima señal y comparativa con holdear', 'Alertas de compra, venta y zonas de ciclo', 'Backtest desde 2012: 13 de 15 años de inicio terminan con más BTC que holdeando'],
-      gallery: [
-        { img: 'assets/img/satoshi-trend-1.webp', title: 'Más bitcoin, menos caídas', text: 'Entra cuando bitcoin está en tendencia alcista clara y sale cuando la pierde. El objetivo: llegar al final del ciclo con más BTC que si lo hubieras guardado sin tocarlo.' },
-        { img: 'assets/img/satoshi-trend-2.webp', title: 'Así se ve en tu gráfico', text: 'Precio, medias de 50 y 200 días y las señales reales sobre el gráfico diario de BTC. Las zonas naranjas son los periodos dentro del mercado; fuera de ellas, el dinero espera.' },
-        { img: 'assets/img/satoshi-trend-3.webp', title: 'La comparativa honesta', text: 'Elige el año en que habrías empezado y mira con cuántos BTC terminarías frente a holdear. Partiendo de 1 BTC en 2017, acabarías con 4,19.' },
-        { img: 'assets/img/satoshi-trend-4.webp', title: 'Contexto sin tocar las señales', text: 'Medidor de ciclo, zonas Fibonacci, panel en tiempo real y alertas. Te dan perspectiva, pero ninguna cambia las reglas de entrada y salida.' },
-        { img: 'assets/img/satoshi-trend-5.webp', title: 'Tres planes, una estrategia', text: '29 € al mes, 199 € al año o 349 € de por vida, con 14 días de garantía de devolución. El acceso llega directo a tu TradingView.' }
-      ],
-      cta: 'Ver planes',
+      problemTitle: 'El proyecto',
+      problem: 'Guardar bitcoin a largo plazo obliga a aguantar caídas del 80 %, y entrar y salir a ojo suele salir mal. Satoshi Trend es un script para TradingView que sigue unas reglas fijas sobre el gráfico diario: dentro en las subidas, fuera en las bajadas, sin adivinar suelos ni techos.',
+      cta: 'Ver la landing',
       note: 'No es asesoramiento financiero. Invertir en bitcoin conlleva riesgo y puedes perder dinero. Rentabilidades pasadas no garantizan las futuras.',
-      landing: 'https://primosclub23.com/satoshi/#acceso' },
+      landing: 'https://primosclub23.com/satoshi/' },
     { slug: 'pulse', name: 'Pulse', type: 'dashboard', label: 'Dashboard',
       desc: 'Panel de métricas que junta ventas, tráfico y redes en una sola pantalla.',
       tagline: ['TODOS TUS', 'NÚMEROS'],

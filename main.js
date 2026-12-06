@@ -199,15 +199,15 @@
           (p.status ? '<p class="badge pd-badge">' + esc(p.status) + '</p>' : '') + '<p class="lead">' + esc(p.desc) + '</p>' +
           '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || 'Ir a la landing') + '</a></div>' +
           '<div class="pd-art"><span class="ring"></span>' + (p.image ? '<img class="pd-shot" src="' + esc(p.image) + '" alt="Captura de ' + esc(p.name) + '">' : '<div class="pd-art-in">' + art(p.type, i) + '</div>') + '</div></header>' +
-        '<section class="pd-sec pd-problem"><p class="kicker">El problema</p><p class="big">' + esc(p.problem) + '</p></section>' +
-        '<section class="pd-sec"><p class="kicker">Cómo funciona</p><ol class="pd-steps">' +
+        (p.problem ? '<section class="pd-sec pd-problem"><p class="kicker">' + esc(p.problemTitle || 'El problema') + '</p><p class="big">' + esc(p.problem) + '</p></section>' : '') +
+        (p.steps ? '<section class="pd-sec"><p class="kicker">Cómo funciona</p><ol class="pd-steps">' +
           p.steps.map(function (s, k) { return '<li><span>' + String(k + 1).padStart(2, '0') + '</span><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></li>'; }).join('') +
-        '</ol></section>' +
+        '</ol></section>' : '') +
         (p.gallery && p.gallery.length ? '<section class="pd-gal"><div class="pd-gal-head"><p class="kicker">En imágenes</p><h2 class="title sm"><b>ASÍ ES</b><span>' + esc(p.name.toUpperCase()) + '</span></h2></div>' +
           p.gallery.map(function (g, k) { return '<figure class="pd-g"><div class="pd-g-img"><img src="' + esc(g.img) + '" alt="' + esc(g.title) + '" loading="lazy"></div>' +
             '<figcaption><span>' + String(k + 1).padStart(2, '0') + '</span><div><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p></div></figcaption></figure>'; }).join('') +
         '</section>' : '') +
-        '<section class="pd-sec pd-feat"><p class="kicker">Qué incluye</p><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' +
+        (p.features ? '<section class="pd-sec pd-feat"><p class="kicker">Qué incluye</p><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' : '') +
         '<section class="pd-cta"><h2 class="title sm"><b>PRUÉBALO</b><span>TÚ MISMO</span></h2>' +
           '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
           (ext ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.note ? '<p class="pd-note pd-legal">' + esc(p.note) + '</p>' : '') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
