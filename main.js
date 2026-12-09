@@ -191,14 +191,16 @@
     function find(slug) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].slug === slug) return i; return -1; }
     function render(i) {
       var p = PRODUCTS[i], nx = PRODUCTS[(i + 1) % PRODUCTS.length];
-      var ext = p.landing && p.landing !== '#';
+      var internal = /^#./.test(p.landing || '');
+      var ext = p.landing && p.landing !== '#' && !internal;
+      var href = internal ? (USE_PATHS ? '/' : '') + p.landing : (p.landing || '#');
       pd.innerHTML =
         '<div class="pd-bar"><a class="pd-back" href="' + (USE_PATHS ? '/#productos' : '#productos') + '" data-close>← Catálogo</a><span class="pd-count">' + String(i + 1).padStart(2, '0') + ' / ' + String(PRODUCTS.length).padStart(2, '0') + '</span></div>' +
         '<header class="pd-hero"><div class="pd-diag" aria-hidden="true"></div><span class="ghost pd-ghost" aria-hidden="true">' + esc(p.name.split(' ')[0].toUpperCase()) + '</span>' +
           '<div class="pd-text"><p class="kicker">' + esc(p.label) + ' · ' + esc(p.name) + '</p>' +
           '<h1 class="title"><b>' + esc(p.tagline[0]) + '</b><span>' + esc(p.tagline[1]) + '</span></h1>' +
           (p.status ? '<p class="badge pd-badge">' + esc(p.status) + '</p>' : '') + '<p class="lead">' + esc(p.desc) + '</p>' +
-          '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || 'Ir a la landing') + '</a></div>' +
+          '<a class="btn" href="' + esc(href) + '"' + (internal ? ' data-to="' + esc(p.landing.slice(1)) + '"' : '') + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || 'Ir a la landing') + '</a></div>' +
           '<div class="pd-art"><span class="ring"></span>' + (p.image ? '<img class="pd-shot" src="' + esc(p.image) + '" alt="Captura de ' + esc(p.name) + '">' : '<div class="pd-art-in">' + art(p.type, i) + '</div>') + '</div></header>' +
         (p.problem ? '<section class="pd-sec pd-problem"><p class="kicker">' + esc(p.problemTitle || 'El problema') + '</p><p class="big">' + esc(p.problem) + '</p></section>' : '') +
         (p.steps ? '<section class="pd-sec"><p class="kicker">Cómo funciona</p><ol class="pd-steps">' +
@@ -208,10 +210,13 @@
           p.gallery.map(function (g, k) { return '<figure class="pd-g"><div class="pd-g-img"><img src="' + esc(g.img) + '" alt="' + esc(g.title) + '" loading="lazy"></div>' +
             '<figcaption><span>' + String(k + 1).padStart(2, '0') + '</span><div><h3>' + esc(g.title) + '</h3><p>' + esc(g.text) + '</p></div></figcaption></figure>'; }).join('') +
         '</section>' : '') +
+        (p.install ? '<section class="pd-sec pd-install"><p class="kicker">Cómo se instala</p>' + (p.requirements ? '<p class="pd-req">' + esc(p.requirements) + '</p>' : '') + '<ol>' +
+          p.install.map(function (s, k) { return '<li><span>' + String(k + 1).padStart(2, '0') + '</span><div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p></div></li>'; }).join('') +
+        '</ol></section>' : '') +
         (p.features ? '<section class="pd-sec pd-feat"><p class="kicker">Qué incluye</p><ul>' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul></section>' : '') +
         '<section class="pd-cta"><h2 class="title sm"><b>PRUÉBALO</b><span>TÚ MISMO</span></h2>' +
-          '<a class="btn" href="' + esc(p.landing || '#') + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
-          (ext ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.note ? '<p class="pd-note pd-legal">' + esc(p.note) + '</p>' : '') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
+          '<a class="btn" href="' + esc(href) + '"' + (internal ? ' data-to="' + esc(p.landing.slice(1)) + '"' : '') + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
+          (ext || internal ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.note ? '<p class="pd-note pd-legal">' + esc(p.note) + '</p>' : '') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
         '<a class="pd-next" href="' + esc(productHref(nx.slug)) + '" data-go="' + esc(nx.slug) + '"><small>Siguiente producto</small><b>' + esc(nx.name) + '</b><span>→</span></a>';
     }
     function currentSlug() {
@@ -258,9 +263,16 @@
     window.addEventListener('pc:route', route);
     // enlaces internos de la ficha y del catálogo sin recargar la página
     document.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[data-go], a[data-close]');
+      var a = e.target.closest && e.target.closest('a[data-go], a[data-close], a[data-to]');
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
+      if (a.hasAttribute('data-to')) {   // botón de la ficha que lleva a una sección de la portada (p. ej. el formulario)
+        var id = a.getAttribute('data-to');
+        history.pushState({}, '', (USE_PATHS ? '/' : location.pathname + location.search) + '#' + id);
+        route();
+        setTimeout(function () { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 480);
+        return;
+      }
       if (a.hasAttribute('data-close')) close(true); else goProduct(a.getAttribute('data-go'));
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pd.classList.contains('open')) close(true); });
