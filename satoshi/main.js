@@ -30,7 +30,7 @@
      Ejemplo de formato: { texto: "...", nombre: "Nombre", detalle: "Cliente desde 2027" } */
   var OPINIONES = [];
 
-  var D = window.__T200__ || null;
+  var D = window.__ST__ || null;
   var COST = 0.00105;
   var USDC_FIRST = 1;
 
@@ -324,12 +324,12 @@
     if (!svg || !D || svg.__done) return;
     svg.__done = true;
     var C = D.closes, N = C.length, T = D.trades;
-    function sma(n) {
+    function ma(n) {
       var out = new Array(N), sum = 0;
       for (var i = 0; i < N; i++) { sum += C[i]; if (i >= n) sum -= C[i - n]; out[i] = i >= n - 1 ? sum / n : NaN; }
       return out;
     }
-    var S50 = sma(50), S200 = sma(200);
+    var maFast = ma(50), maSlow = ma(200);
     var years = 2, wrap = document.getElementById("tvWrap"), tip = document.getElementById("tvTip");
     var g = null;
     function draw() {
@@ -339,7 +339,7 @@
       var padL = 8, padR = W < 520 ? 52 : 70, padT = 20, padB = 26;
       var s = Math.max(200, N - 1 - Math.round(years * 365.25)), e = N - 1;
       var lo = Infinity, hi = -Infinity;
-      for (var i = s; i <= e; i++) { [C[i], S50[i], S200[i]].forEach(function (v) { if (v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; } }); }
+      for (var i = s; i <= e; i++) { [C[i], maFast[i], maSlow[i]].forEach(function (v) { if (v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; } }); }
       var lmin = Math.log10(lo) - 0.03, lmax = Math.log10(hi) + 0.05;
       function x(i) { return padL + ((i - s) / (e - s)) * (W - padL - padR); }
       function y(v) { return padT + (1 - (Math.log10(v) - lmin) / (lmax - lmin)) * (H - padT - padB); }
@@ -386,8 +386,8 @@
         if (arr[e] > 0) d += "L" + x(e).toFixed(1) + "," + y(arr[e]).toFixed(1);
         return d;
       }
-      el("path", { d: path(S200), fill: "none", stroke: "#77777d", "stroke-width": 2, "stroke-dasharray": "1 0" }, svg);
-      el("path", { d: path(S50), fill: "none", stroke: "#ff5a1f", "stroke-width": 2 }, svg);
+      el("path", { d: path(maSlow), fill: "none", stroke: "#77777d", "stroke-width": 2, "stroke-dasharray": "1 0" }, svg);
+      el("path", { d: path(maFast), fill: "none", stroke: "#ff5a1f", "stroke-width": 2 }, svg);
       var pl = el("path", { d: path(C), fill: "none", stroke: "#ececec", "stroke-width": 1.4, "stroke-linejoin": "round" }, svg);
       pl.style.strokeDasharray = 6000; pl.style.strokeDashoffset = 6000; pl.getBoundingClientRect();
       pl.style.transition = "stroke-dashoffset 2s cubic-bezier(.3,.7,.2,1)";
@@ -422,7 +422,7 @@
       g.firstChild.setAttribute("x1", G.x(i)); g.firstChild.setAttribute("x2", G.x(i)); g.firstChild.setAttribute("y1", G.padT); g.firstChild.setAttribute("y2", G.H - G.padB);
       g.lastChild.setAttribute("cx", G.x(i)); g.lastChild.setAttribute("cy", G.y(C[i]));
       g.style.display = "";
-      tip.innerHTML = "<b>" + fmtDate(i) + "</b><div><span>Cierre</span><span>" + fmtNum(C[i], 0) + " $</span></div><div><span>SMA 50</span><span>" + fmtNum(S50[i], 0) + " $</span></div><div><span>SMA 200</span><span>" + fmtNum(S200[i], 0) + " $</span></div><div><span>Satoshi Trend</span><span>" + (isIn(i) ? "Dentro" : "Fuera") + "</span></div>";
+      tip.innerHTML = "<b>" + fmtDate(i) + "</b><div><span>Cierre</span><span>" + fmtNum(C[i], 0) + " $</span></div><div><span>Satoshi Trend</span><span>" + (isIn(i) ? "Dentro" : "Fuera") + "</span></div>";
       tip.hidden = false;
       tip.style.left = Math.max(100, Math.min(rect.width - 100, px)) + "px";
       tip.style.top = Math.max(G.y(C[i]), 140) + "px";
