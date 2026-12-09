@@ -20,6 +20,15 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 Todo el JS son scripts clásicos (IIFE) con `defer`, sin `type="module"`, para que funcione abriendo el archivo y en cualquier hosting.
 Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigue funcionando.
 
+## Landings propias
+
+- Cada producto con campo `url` en `productos.js` no tiene ficha: la tarjeta lleva directo a su landing (misma pestaña si es de
+  primosclub23.com, pestaña nueva si es de otra web). Las fichas antiguas redirigen allí (`.htaccess` y `route()` en `main.js`).
+- `calculadora/`: landing de la Calculadora Retro. `calculadora/demo/` es una copia de `popup.html/css/js` de la extensión
+  (repo `primosclub23/calculadora`) que funciona dentro de un iframe; `skins.css` + `demo.js` pintan las skins de muestra.
+  Si cambia la extensión, hay que volver a copiar esos tres archivos.
+- `satoshi/`: landing de Satoshi Trend (la mantiene su propio proyecto; cada merge a main se publica solo).
+
 ## Páginas de producto: primosclub23.com/<slug>
 
 - No hay un HTML por producto. El `.htaccess` sirve `index.html` para cualquier `/nombre` que no sea un archivo o carpeta real,

@@ -1,0 +1,41 @@
+/* Skins de muestra para la demo de la landing (conceptos de la próxima versión).
+   La skin se elige con una clase en <html>: skin-atardecer, skin-lcd, skin-estereo. */
+
+/* ---------- Atardecer 80s ---------- */
+html.skin-atardecer { --body-1:#3b1f5c; --body-2:#170c2c; --amber:#ff5fd2; --amber-soft:rgba(255,95,210,.6); background:#170c2c; }
+html.skin-atardecer .display { background:linear-gradient(180deg,#2a0f4a,#0b0418 75%); }
+html.skin-atardecer .value { text-shadow:0 0 4px rgba(255,120,220,.8),0 0 16px rgba(120,80,255,.55); }
+html.skin-atardecer .expr { color:#7fe7ff; text-shadow:0 0 6px rgba(80,220,255,.5); }
+html.skin-atardecer .key { --k1:#4a2a72; --k2:#2f1850; --edge:#12081f; --t:#f6e8ff; }
+html.skin-atardecer .key.fn { --k1:#7fe7ff; --k2:#45b9e0; --edge:#1d5f7a; --t:#10203a; }
+html.skin-atardecer .key.op { --k1:#6b2f8f; --k2:#4e1f6d; --edge:#1e0b2c; --t:#ffc6f1; }
+html.skin-atardecer .key.op.active { --k1:#ffd1f3; --k2:#ff9ee6; --edge:#9b3d86; --t:#3a0f33; }
+html.skin-atardecer .key.eq { --k1:#ff8a3d; --k2:#ff3e8a; --edge:#8a1846; --t:#fff; }
+html.skin-atardecer .key.back { color:#7fe7ff; }
+html.skin-atardecer .brand, html.skin-atardecer .model { color:#ff9ee6; }
+
+/* ---------- LCD clásico ---------- */
+html.skin-lcd { --body-1:#c9c6b8; --body-2:#9d9a8c; --amber:#1f2a12; --amber-soft:rgba(31,42,18,.55); background:#9d9a8c; }
+html.skin-lcd .display { background:linear-gradient(180deg,#a9b98a,#8fa271); box-shadow:inset 0 3px 8px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.3); }
+html.skin-lcd .display::before { background:repeating-linear-gradient(0deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px); }
+html.skin-lcd .value, html.skin-lcd .expr, html.skin-lcd .toast { text-shadow:1px 1px 0 rgba(0,0,0,.12); }
+html.skin-lcd .key { --k1:#4b4a52; --k2:#35343b; --edge:#1d1c21; --t:#efeee8; }
+html.skin-lcd .key.fn { --k1:#efeee8; --k2:#d6d4cb; --edge:#8a887e; --t:#2a2a2e; }
+html.skin-lcd .key.op { --k1:#8a2b4f; --k2:#6d1f3d; --edge:#36101f; --t:#fff; }
+html.skin-lcd .key.op.active { --k1:#f6c3d6; --k2:#e89ab7; --edge:#8a2b4f; --t:#3a0f22; }
+html.skin-lcd .key.eq { --k1:#8a2b4f; --k2:#6d1f3d; --edge:#36101f; --t:#fff; }
+html.skin-lcd .key.back { color:#f3c9d8; }
+html.skin-lcd .brand, html.skin-lcd .model { color:#3a3a40; }
+
+/* ---------- Estéreo ---------- */
+html.skin-estereo { --body-1:#3a3d42; --body-2:#141518; --amber:#5dff7a; --amber-soft:rgba(93,255,122,.55); background:#141518; }
+html.skin-estereo .display { background:radial-gradient(120% 140% at 50% 0%,#07150b,#020503 70%); }
+html.skin-estereo .value { text-shadow:0 0 4px rgba(93,255,122,.8),0 0 14px rgba(40,200,80,.4); }
+html.skin-estereo .expr { text-shadow:0 0 6px rgba(93,255,122,.4); }
+html.skin-estereo .key { --k1:#5a5e65; --k2:#3c3f45; --edge:#17181b; --t:#e8ebef; }
+html.skin-estereo .key.fn { --k1:#cfd3d8; --k2:#a9aeb5; --edge:#5d6168; --t:#1a1c1f; }
+html.skin-estereo .key.op { --k1:#2c2f34; --k2:#1e2024; --edge:#08090a; --t:#5dff7a; }
+html.skin-estereo .key.op.active { --k1:#c8ffd2; --k2:#8ef0a1; --edge:#2f7a3d; --t:#0b2a12; }
+html.skin-estereo .key.eq { --k1:#ffd34d; --k2:#e8a91a; --edge:#7a5508; --t:#1a1205; }
+html.skin-estereo .key.back { color:#5dff7a; }
+html.skin-estereo .brand, html.skin-estereo .model { color:#cfd3d8; }

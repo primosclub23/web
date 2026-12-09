@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora Retro — tu calculadora a un clic en Chrome</title>
+<meta name="description" content="Extensión gratuita para Chrome: calculadora de bolsillo clásica a un clic, con historial, 4 sonidos de teclas, atajos de teclado y copia del resultado. Sin permisos y sin recoger datos.">
+<meta name="theme-color" content="#1b1816">
+<meta property="og:title" content="Calculadora Retro para Chrome">
+<meta property="og:description" content="Tu calculadora de bolsillo, a un clic en la barra de Chrome. Gratis, sin permisos y sin recoger datos.">
+<meta property="og:image" content="https://primosclub23.com/assets/img/calculadora-retro-1.webp">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css?v=20261209a">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#inicio"><img src="icono.png" alt="" width="36" height="36"><span>Calculadora <b>Retro</b></span></a>
+  <nav class="links" aria-label="Secciones">
+    <a href="#funciones">Funciones</a>
+    <a href="#skins">Skins</a>
+    <a href="#instalar">Instalar</a>
+  </nav>
+  <a class="btn sm" href="https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk" target="_blank" rel="noopener">Añadir a Chrome</a>
+</header>
+
+<main>
+
+<!-- ============ PORTADA ============ -->
+<section class="hero" id="inicio">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-text">
+    <p class="eyebrow">Extensión gratuita para Chrome</p>
+    <h1>Tu calculadora,<br><em>a un clic.</em></h1>
+    <p class="lead">Una calculadora de bolsillo clásica que vive en la barra de Chrome. Ábrela con un clic o con <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, haz la cuenta y sigue con lo tuyo, sin abrir pestañas ni buscar «calculadora» en Google.</p>
+    <div class="ctas">
+      <a class="btn" href="https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Descargar gratis
+      </a>
+      <a class="btn ghost" href="#probar">Pruébala aquí</a>
+    </div>
+    <ul class="trust">
+      <li>Sin permisos</li><li>No recoge datos</li><li>Funciona sin conexión</li>
+    </ul>
+  </div>
+  <div class="hero-device" id="probar">
+    <div class="device"><div class="screen">
+      <iframe src="demo/" title="Calculadora Retro: demo que funciona" width="272" height="402" loading="eager"></iframe>
+    </div></div>
+    <p class="device-note"><span class="dot"></span>Es la de verdad: pulsa las teclas o escribe con el teclado</p>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div>
+  <span>1.234,56</span><span>Historial de 30 operaciones</span><span>4 sonidos de tecla</span><span>Alt+Shift+C</span><span>0,1 + 0,2 = 0,3</span><span>Copia con un clic</span><span>Sin conexión</span>
+  <span>1.234,56</span><span>Historial de 30 operaciones</span><span>4 sonidos de tecla</span><span>Alt+Shift+C</span><span>0,1 + 0,2 = 0,3</span><span>Copia con un clic</span><span>Sin conexión</span>
+</div></div>
+
+<!-- ============ FUNCIONES ============ -->
+<section class="features" id="funciones">
+  <div class="head reveal">
+    <p class="eyebrow">Funciones</p>
+    <h2>Pequeña por fuera,<br><em>completa por dentro.</em></h2>
+  </div>
+
+  <article class="feat reveal">
+    <div class="feat-img"><img src="../assets/img/calculadora-retro-1.webp" alt="La calculadora abierta desde la barra de Chrome" width="1280" height="800" loading="lazy"></div>
+    <div class="feat-text"><span class="n">01</span><h3>Siempre a un clic</h3><p>Vive en la barra de Chrome. Ábrela con un clic o con <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> y haz la cuenta sin salir de la página en la que estás.</p></div>
+  </article>
+  <article class="feat flip reveal">
+    <div class="feat-img"><img src="../assets/img/calculadora-retro-2.webp" alt="El historial en forma de rollo de papel" width="1280" height="800" loading="lazy"></div>
+    <div class="feat-text"><span class="n">02</span><h3>Recupera cualquier resultado</h3><p>Tus últimas 30 operaciones quedan en un rollo de papel. Toca una línea y su resultado vuelve a la pantalla. También se abre con la tecla <kbd>H</kbd>.</p></div>
+  </article>
+  <article class="feat reveal">
+    <div class="feat-img"><img src="../assets/img/calculadora-retro-3.webp" alt="Selector de sonidos de las teclas" width="1280" height="800" loading="lazy"></div>
+    <div class="feat-text"><span class="n">03</span><h3>Teclas que suenan bien</h3><p>Clásico, mecánico, suave, 8-bit o silencio. Con la tecla <kbd>S</kbd> vas cambiando y escuchas una muestra de cada uno.</p></div>
+  </article>
+  <article class="feat flip reveal">
+    <div class="feat-img"><img src="../assets/img/calculadora-retro-4.webp" alt="Uso con el teclado" width="1280" height="800" loading="lazy"></div>
+    <div class="feat-text"><span class="n">04</span><h3>Sin tocar el ratón</h3><p>Números y operaciones desde el teclado, <kbd>Enter</kbd> para el resultado, <kbd>Esc</kbd> para empezar de nuevo y <kbd>⌫</kbd> para corregir el último número.</p></div>
+  </article>
+  <article class="feat reveal">
+    <div class="feat-img"><img src="../assets/img/calculadora-retro-5.webp" alt="Resultado copiado al portapapeles" width="1280" height="800" loading="lazy"></div>
+    <div class="feat-text"><span class="n">05</span><h3>Copia el resultado con un clic</h3><p>Pulsa la pantalla o <kbd>Ctrl</kbd>+<kbd>C</kbd> y el resultado queda copiado con formato español (1.234,56), listo para pegar donde quieras.</p></div>
+  </article>
+</section>
+
+<!-- ============ ATAJOS ============ -->
+<section class="keys-sec reveal" aria-labelledby="atajos">
+  <p class="eyebrow">Atajos de teclado</p>
+  <h2 id="atajos">Todo con el teclado</h2>
+  <dl class="shortcuts">
+    <div><dt><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd></dt><dd>Abrir la calculadora <small>(en Mac: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>)</small></dd></div>
+    <div><dt><kbd>0</kbd>–<kbd>9</kbd> <kbd>,</kbd></dt><dd>Números y decimales (vale punto o coma)</dd></div>
+    <div><dt><kbd>+</kbd> <kbd>−</kbd> <kbd>×</kbd> <kbd>÷</kbd></dt><dd>Operaciones (<kbd>*</kbd> y <kbd>/</kbd> también)</dd></div>
+    <div><dt><kbd>Enter</kbd></dt><dd>Resultado. Púlsalo otra vez para repetir la operación</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Empezar de nuevo</dd></div>
+    <div><dt><kbd>⌫</kbd></dt><dd>Borrar el último número</dd></div>
+    <div><dt><kbd>%</kbd></dt><dd>Porcentaje</dd></div>
+    <div><dt><kbd>H</kbd> · <kbd>S</kbd></dt><dd>Historial · Sonido</dd></div>
+    <div><dt><kbd>Ctrl</kbd>+<kbd>C</kbd></dt><dd>Copiar el resultado</dd></div>
+  </dl>
+</section>
+
+<!-- ============ SKINS ============ -->
+<section class="skins" id="skins">
+  <div class="skins-text reveal">
+    <p class="eyebrow">Próximamente</p>
+    <h2>Dale tu estilo:<br><em>skins.</em></h2>
+    <p class="lead">En la próxima versión podrás cambiar la piel de la calculadora, como en los reproductores de música de antes. La Retro seguirá siendo gratis, y las skins llegarán como un extra opcional.</p>
+    <div class="skin-picker" role="radiogroup" aria-label="Probar una skin">
+      <button class="skin is-on" role="radio" aria-checked="true" data-skin=""><i style="--a:#ffb547;--b:#2f2a26"></i>Retro <small>Incluida</small></button>
+      <button class="skin" role="radio" aria-checked="false" data-skin="atardecer"><i style="--a:#ff5fd2;--b:#3b1f5c"></i>Atardecer 80s <small>Pronto</small></button>
+      <button class="skin" role="radio" aria-checked="false" data-skin="lcd"><i style="--a:#a9b98a;--b:#8a2b4f"></i>LCD clásico <small>Pronto</small></button>
+      <button class="skin" role="radio" aria-checked="false" data-skin="estereo"><i style="--a:#5dff7a;--b:#3a3d42"></i>Estéreo <small>Pronto</small></button>
+    </div>
+    <p class="fine">Son bocetos: los colores y los nombres pueden cambiar.</p>
+  </div>
+  <div class="skins-device reveal">
+    <div class="device"><div class="screen"><iframe id="skinDemo" src="demo/" title="Vista previa de las skins" width="272" height="402" loading="lazy"></iframe></div></div>
+  </div>
+</section>
+
+<!-- ============ INSTALAR ============ -->
+<section class="install" id="instalar">
+  <div class="head reveal">
+    <p class="eyebrow">Instalación</p>
+    <h2>Lista en<br><em>30 segundos.</em></h2>
+  </div>
+  <ol class="steps">
+    <li class="reveal"><span>01</span><h3>Añádela a Chrome</h3><p>Pulsa «Descargar gratis». Se abre su página en la Chrome Web Store: pulsa <b>Añadir a Chrome</b> y confirma con <b>Añadir extensión</b>.</p></li>
+    <li class="reveal"><span>02</span><h3>Fíjala en la barra</h3><p>Pulsa el icono de la pieza de puzle, arriba a la derecha de Chrome, y la chincheta junto a <b>Calculadora Retro</b>. Así queda siempre a la vista.</p></li>
+    <li class="reveal"><span>03</span><h3>Calcula</h3><p>Un clic en su icono o <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd>, estés en la página que estés. Funciona también en Edge, Brave y otros navegadores basados en Chrome.</p></li>
+  </ol>
+  <p class="note reveal">Es para Chrome en el ordenador: los navegadores del móvil no admiten extensiones.</p>
+</section>
+
+<!-- ============ PRIVACIDAD ============ -->
+<section class="privacy reveal">
+  <div class="shield" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div>
+    <h2>Tus cuentas son tuyas</h2>
+    <p>No pide ningún permiso, no recoge datos y funciona sin conexión. El historial y tus ajustes se guardan solo en tu navegador.</p>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final reveal">
+  <img src="icono.png" alt="" width="96" height="96">
+  <h2>Haz la cuenta<br><em>y sigue con lo tuyo.</em></h2>
+  <a class="btn big" href="https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Descargar gratis para Chrome
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="made" href="https://primosclub23.com/"><img src="../assets/logo-pr23.svg" alt="" width="28" height="28">Hecha por <b>primosclub23</b></a>
+  <span>Calculadora Retro · v1.0.1</span>
+</footer>
+
+<script src="landing.js?v=20261209a" defer></script>
+</body>
+</html>

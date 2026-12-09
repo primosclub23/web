@@ -13,6 +13,12 @@
      En cualquier otro sitio (vista previa, archivo local): #<slug>. */
   var USE_PATHS = /(^|\.)primosclub23\.com$/.test(location.hostname) || document.documentElement.getAttribute('data-rutas') === 'si';
   function productHref(slug) { return USE_PATHS ? '/' + slug : '#' + slug; }
+  // productos con landing propia (campo url): la tarjeta lleva directo allí
+  function isExternal(url) { try { return new URL(url, location.href).host !== location.host; } catch (e) { return true; } }
+  function linkAttrs(p) {
+    if (p.url) return ' href="' + esc(p.url) + '"' + (isExternal(p.url) ? ' target="_blank" rel="noopener"' : '');
+    return ' href="' + esc(productHref(p.slug)) + '" data-go="' + esc(p.slug) + '"';
+  }
   function goProduct(slug) {
     if (USE_PATHS) { history.pushState({}, '', '/' + slug); window.dispatchEvent(new Event('pc:route')); }
     else location.hash = slug;
@@ -39,11 +45,11 @@
       return '<article class="card reveal" data-type="' + esc(p.type) + '" data-slug="' + esc(p.slug) + '">' +
         '<span class="pill card-tag">' + esc(p.status || p.label) + '</span>' +
         '<div class="card-art' + (shot ? ' has-img' + (p.cover ? ' wide' : '') : '') + '">' + (shot ? '<img src="' + esc(shot) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy">' : art(p.type, i)) + '</div>' +
-        '<div class="card-foot"><a class="pill card-name" href="' + esc(productHref(p.slug)) + '" data-go="' + esc(p.slug) + '">' + esc(p.name) + '</a>' +
+        '<div class="card-foot"><a class="pill card-name"' + linkAttrs(p) + '>' + esc(p.name) + '</a>' +
         '<p class="card-desc">' + esc(p.desc) + '</p><span class="card-go" aria-hidden="true">→</span></div></article>';
     }).join('');
     $$('.card', grid).forEach(function (c) {
-      c.addEventListener('click', function (e) { if (e.target.closest('a')) return; goProduct(c.dataset.slug); });
+      c.addEventListener('click', function (e) { if (e.target.closest('a')) return; c.querySelector('.card-name').click(); });
     });
     // contador en cada filtro
     $$('.chip').forEach(function (b) {
@@ -217,7 +223,7 @@
         '<section class="pd-cta"><h2 class="title sm"><b>PRUÉBALO</b><span>TÚ MISMO</span></h2>' +
           '<a class="btn" href="' + esc(href) + '"' + (internal ? ' data-to="' + esc(p.landing.slice(1)) + '"' : '') + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(p.cta || ('Ir a la landing de ' + p.name)) + '</a>' +
           (ext || internal ? '' : '<p class="pd-note">' + (p.status ? esc(p.status) + '. El enlace se activará en cuanto esté publicada.' : 'El enlace a la landing se añadirá cuando esté publicada.') + '</p>') + (p.note ? '<p class="pd-note pd-legal">' + esc(p.note) + '</p>' : '') + (p.code ? '<p class="pd-note"><a class="pd-code" href="' + esc(p.code) + '" target="_blank" rel="noopener">Ver el código en GitHub</a></p>' : '') + '</section>' +
-        '<a class="pd-next" href="' + esc(productHref(nx.slug)) + '" data-go="' + esc(nx.slug) + '"><small>Siguiente producto</small><b>' + esc(nx.name) + '</b><span>→</span></a>';
+        '<a class="pd-next"' + linkAttrs(nx) + '><small>Siguiente producto</small><b>' + esc(nx.name) + '</b><span>→</span></a>';
     }
     function currentSlug() {
       var h = decodeURIComponent((location.hash || '').slice(1));
@@ -243,6 +249,7 @@
         document.title = baseTitle;
         return;
       }
+      if (PRODUCTS[i].url) { location.replace(PRODUCTS[i].url); return; }   // ya no tiene ficha: a su landing
       if (!pd.classList.contains('open')) lastScroll = window.scrollY;
       render(i);
       pd.hidden = false; pd.scrollTop = 0;

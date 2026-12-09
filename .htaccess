@@ -102,6 +102,9 @@
   # quitar la barra final: /calculadora/ -> /calculadora
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule ^([a-z0-9-]+)/$ /$1 [R=301,L]
+  # productos que ya tienen landing propia: la antigua ficha redirige allí
+  RewriteRule ^satoshi-trend/?$ /satoshi/ [R=301,L]
+  RewriteRule ^abecedalia/?$ https://abecedalia.com/ [R=301,L]
   # cualquier /nombre que no sea un archivo o carpeta real se sirve con index.html
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
