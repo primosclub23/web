@@ -1,4 +1,4 @@
-/* Trend 200 — landing */
+/* Satoshi Trend — landing */
 :root{
   --bg:#0a0a0b;
   --bg2:#111113;
@@ -226,8 +226,8 @@ main,footer,header{position:relative;z-index:1}
 .ico svg{width:20px;height:20px;fill:none;stroke:var(--o2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rule-viz{padding:18px;border-radius:16px;background:var(--bg2);border:1px solid var(--line)}
 .rule-viz svg{width:100%;height:200px;margin-bottom:12px}
-.rv-200{fill:none;stroke:var(--g);stroke-width:2.5}
-.rv-50{fill:none;stroke:var(--o);stroke-width:2.5}
+.rv-slow{fill:none;stroke:var(--g);stroke-width:2.5}
+.rv-fast{fill:none;stroke:var(--o);stroke-width:2.5}
 .rv-px{fill:none;stroke:#e8e8e8;stroke-width:1.6;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.4s ease}
 .is-in .rv-px,.no-js .rv-px{stroke-dashoffset:0}
 .rv-dot{stroke:#0a0a0b;stroke-width:3}
