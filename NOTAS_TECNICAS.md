@@ -28,6 +28,8 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
   (repo `primosclub23/calculadora`) que funciona dentro de un iframe; `skins.css` + `demo.js` pintan las skins de muestra.
   Si cambia la extensión, hay que volver a copiar esos tres archivos.
 - `satoshi/`: landing de Satoshi Trend (la mantiene su propio proyecto; cada merge a main se publica solo).
+- `butaca/`: landing de Butaca (app de Mac que graba reuniones de Zoom). Problema › solución › instalación. El botón «Pídemela»
+  lleva al formulario de contacto de la portada: el zip NO se publica, se envía a mano. Las capturas son maquetas con el nombre «Alex».
 
 ## Páginas de producto: primosclub23.com/<slug>
 

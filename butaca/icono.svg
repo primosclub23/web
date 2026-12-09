@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 100 824 824" width="824" height="824">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F2555D"/><stop offset="1" stop-color="#9E1730"/></linearGradient>
+  <linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F4E4E6"/></linearGradient>
+  <radialGradient id="spot" cx="0.5" cy="0.05" r="0.75"><stop offset="0" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#spot)"/>
+  <ellipse cx="512" cy="792" rx="250" ry="26" fill="#000" opacity=".18"/>
+  <rect x="300" y="700" width="44" height="86" rx="14" fill="#E9CFD3"/>
+  <rect x="680" y="700" width="44" height="86" rx="14" fill="#E9CFD3"/>
+  <rect x="346" y="236" width="332" height="360" rx="86" fill="url(#seat)"/>
+  <rect x="318" y="552" width="388" height="150" rx="58" fill="url(#seat)"/>
+  <rect x="318" y="552" width="388" height="150" rx="58" fill="#000" opacity=".06"/>
+  <rect x="262" y="462" width="96" height="262" rx="48" fill="url(#seat)"/>
+  <rect x="666" y="462" width="96" height="262" rx="48" fill="url(#seat)"/>
+  <circle cx="512" cy="400" r="74" fill="#E5383F" opacity=".18"/>
+  <circle cx="512" cy="400" r="50" fill="#E5383F"/>
+</svg>
