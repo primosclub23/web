@@ -9,7 +9,7 @@
   var back = [].slice.call(root.querySelectorAll('.cv-back .cv-l'));
   var front = [].slice.call(root.querySelectorAll('.cv-front .cv-l'));
   var cards = [].slice.call(root.querySelectorAll('.cv-s'));
-  var CV = [[-26, -16, -10], [26, -18, 10], [-34, 16, -14], [0, 30, 4], [34, 18, 14]];
+  var CV = [[-26, -16, -10], [26, -18, 10], [34, 18, 14], [0, 30, 4], [34, 18, 14]];
 
   // dirección de salida de cada letra: hacia fuera desde el centro, con algo de azar fijo
   function rnd(i, k) { var x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); }
