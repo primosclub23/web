@@ -108,15 +108,13 @@
   /* ---------- DOCK ---------- */
   function initDock() {
     var d = $('#dock'); if (!d) return;
-    d.innerHTML = '<button type="button" class="dk dk-home" data-home aria-label="Inicio"><img src="assets/logo-pr23.svg" alt=""><i class="tip">primosclub23</i><b class="dot"></b></button>' +
-      P.map(function (p, i) {
+    d.innerHTML = P.map(function (p, i) {
         return '<button type="button" class="dk' + (i > 2 ? ' dk-more' : '') + '" data-dock="' + esc(p.slug) + '" aria-label="' + esc(p.name) + '">' + icon(p, 'dk-ico') + '<i class="tip">' + esc(p.name) + '</i><b class="dot"></b></button>';
       }).join('') +
       '<span class="dk-sep" aria-hidden="true"></span>' +
       '<a class="dk" href="#contacto" aria-label="Contacto"><span class="dk-ico tile" style="background:linear-gradient(180deg,#5ac8fa,#0a7cff)">' + MAIL + '</span><i class="tip">Contacto</i></a>';
     d.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-dock],[data-home]'); if (!b) return;
-      if (b.hasAttribute('data-home')) { state.cat = 'all'; state.open = null; minimize(false); renderWin(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      var b = e.target.closest('[data-dock]'); if (!b) return;
       openProduct(b.getAttribute('data-dock'));
     });
     setDockDots();
