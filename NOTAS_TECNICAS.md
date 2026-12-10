@@ -7,13 +7,12 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | Toda la web: portada, "La idea" (sección sencilla: foto de la libreta y la historia en 4 pasos), catálogo, manifiesto, "Antes y ahora", contacto y el contenedor de la ficha de producto (`#pd`). |
-| `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos. Cada entrada genera su tarjeta y su página. |
-| `main.js` | Catálogo, filtros, carrusel, parallax, historia, menú y la ficha/rutas de producto. |
-| `cover.js` + `cover.css` | Portada: "PRIMOSCLUB23" gigante en Jost 800 (la letra del logo) con capturas de los proyectos (`.cv-stack`, imágenes de `assets/img/`) intercaladas: la palabra está dos veces, detrás y delante de las capturas, y en la capa de delante solo se ven las letras con clase `f` (la P y el 2). Con el scroll las letras salen volando y las capturas se abren hacia fuera. Para cambiar las capturas, edita los `<figure class="cv-s">` de `index.html`. |
-| `styles.css` | Estilos generales. Paleta: pizarra `#1c1f25`, crema `#f1e4cf`, naranja `#ee6a3c`, gris `#8d939d`. Tipografía Jost (Google Fonts). |
+| `index.html` | Toda la web, estilo Mac + Apple (desde el 10 dic 2026): barra de menú translúcida, portada con «PRIMOSCLUB23» gigante (Jost 800) y una ventana de cristal con el catálogo, secciones de producto al estilo apple.com, "La idea" (libreta + 4 pasos), contacto en una ventana de Mail y un Dock fijo abajo. |
+| `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos: sale solo en la ventana del catálogo, en su sección grande (`band: 'dark'/'light'`, o baldosa de dos en dos si no tiene `band`), en el Dock y en la pantalla de apps del móvil. Los campos están explicados arriba del archivo. |
+| `mac.js` | Ventana del catálogo (categorías, detalle, semáforo: rojo/amarillo minimizan, verde vuelve a «Todos»), secciones de producto, Dock, pantalla de apps y ficha a pantalla completa del móvil, rutas `/<slug>`, aparición al bajar y envío del formulario (`initContact`). |
+| `mac.css` | Estilos. Fondo de marca: degradados naranja `#ee6a3c`, morado `#7b4ad8` y azul `#1d5fd6` sobre `#241a2e`. Letra del sistema (San Francisco en Apple, Inter como respaldo) y Jost 800 solo en el rótulo. En móvil (≤760 px) la ventana se cambia por una pantalla de inicio de iPhone (iconos) y el Dock deja 4 iconos. |
 | `assets/` | Logo PR23 (`logo-pr23.svg`), favicon y capturas de producto en `assets/img/` (WebP). |
-| `contacto.php` | Formulario de contacto: recibe nombre, correo y propuesta y los envía con `mail()` de Hostinger. Anti-spam con campo trampa (`web`), tiempo mínimo de 3 s y máximo 5 envíos por hora e IP. Responde en JSON; `initContact()` en `main.js` lo envía con fetch. |
+| `contacto.php` | Formulario de contacto: recibe nombre, correo y propuesta y los envía con `mail()` de Hostinger. Anti-spam con campo trampa (`web`), tiempo mínimo de 3 s y máximo 5 envíos por hora e IP. Responde en JSON; `initContact()` en `mac.js` lo envía con fetch. |
 | `contacto-config.php` | **No está en GitHub** (`.gitignore`): define `$DESTINO`, el correo que recibe las propuestas. Hay que subirlo a mano a `public_html` en Hostinger (modelo: `contacto-config.example.php`). `.htaccess` impide abrirlo desde la web. |
 | `.htaccess` | Caché, HTTPS obligatorio, rutas de producto y seguridad (ver abajo). |
 
@@ -23,7 +22,7 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 ## Landings propias
 
 - Cada producto con campo `url` en `productos.js` no tiene ficha: la tarjeta lleva directo a su landing (misma pestaña si es de
-  primosclub23.com, pestaña nueva si es de otra web). Las fichas antiguas redirigen allí (`.htaccess` y `route()` en `main.js`).
+  primosclub23.com, pestaña nueva si es de otra web). Las fichas antiguas redirigen allí (`.htaccess` e `initRoute()` en `mac.js`).
 - `calculadora/`: landing de la Calculadora Retro. `calculadora/demo/` es una copia de `popup.html/css/js` de la extensión
   (repo `primosclub23/calculadora`) que funciona dentro de un iframe; `skins.css` + `demo.js` pintan las skins de muestra.
   Si cambia la extensión, hay que volver a copiar esos tres archivos.
@@ -34,10 +33,8 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 ## Páginas de producto: primosclub23.com/<slug>
 
 - No hay un HTML por producto. El `.htaccess` sirve `index.html` para cualquier `/nombre` que no sea un archivo o carpeta real,
-  y `main.js` lee la dirección y abre la ficha del producto cuyo `slug` coincide.
-- `/calculadora/` (con barra) redirige a `/calculadora` para que las rutas relativas (`styles.css`, `assets/...`) sigan funcionando.
-- Fuera del dominio real (vista previa de Claude, archivo local) se usan anclas `#slug`, porque allí no hay `.htaccess`.
-  Lo decide `USE_PATHS` en `main.js` (dominio `primosclub23.com` o atributo `data-rutas="si"` en `<html>`, que usan las pruebas).
+  y `mac.js` lee la dirección: si el producto tiene `url` lleva allí; si no, lo abre en la ventana del catálogo (o en la ficha del móvil).
+- Una dirección `/<slug>/` con barra redirige a `/<slug>` para que las rutas relativas (`mac.css`, `assets/...`) sigan funcionando.
 - Una dirección que no existe muestra la portada.
 
 ## Despliegue y caché
@@ -99,3 +96,6 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **Móvil:** el texto quedaba debajo del objeto fijo. Solución: en móvil cada paso ocupa una pantalla con el texto abajo
   y el contador se oculta.
 - **Marquee solapado:** `* { min-width: 0 }` dejaba encoger los `<span>` del marquee. Solución: `flex: none` en esos spans.
+- **10 dic 2026: rediseño estilo Mac + Apple.** La portada pasa a una ventana de cristal con el catálogo y el Dock, y las secciones a
+  bandas estilo apple.com. Se quitaron el manifiesto y «Antes y ahora». Los archivos antiguos (`styles.css`, `main.js`, `cover.css`,
+  `cover.js`) se borraron: están en el historial de git (commit anterior a este cambio) por si hay que volver atrás.
