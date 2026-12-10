@@ -53,7 +53,7 @@ window.PRODUCTOS = [
       url: 'https://primosclub23.com/calculadora/',
       extra: { text: 'Descargar gratis', href: 'https://chromewebstore.google.com/detail/hngidgbcjplelhbpbkedjjdnkjmneijk' } },
     { slug: 'abecedalia', name: 'Abecedalia', type: 'web', label: 'Web',
-      tile: 'linear-gradient(160deg,#8fd694,#2f9e5b)',
+      icon: 'assets/img/abecedalia-icono.png',
       cover: 'assets/img/abecedalia-wide.webp',
       headline: 'Fichas para aprender jugando.',
       desc: 'Fichas infantiles para imprimir, de 3 a 8 años, en castellano, catalán e inglés. Para familias, profes y academias.',
