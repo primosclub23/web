@@ -105,3 +105,5 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **10 dic 2026: sin rótulo gigante y Dock al estilo Mac.** La portada ya no lleva «PRIMOSCLUB23» de fondo. El Dock es más pequeño (46 px),
   amplía los iconos bajo el ratón (`initMagnify`) y al minimizar la ventana del catálogo hace el efecto genio hacia una miniatura
   que aparece en el Dock (`minimize`, `genieFrames`); al pulsarla vuelve a salir.
+- **10 dic 2026: portada fija con zoom de la ventana.** En escritorio (≥1101 px) la portada mide 230vh y su capa `.hero-stick` se queda fija:
+  la ventana se endereza, va al centro y crece (`--e`), luego se agranda y se funde (`--z`). `measure()` en `initScrollFx` calcula `--dx/--dy/--s1`.

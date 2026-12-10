@@ -36,13 +36,13 @@ h1,h2,h3,p{margin:0}
 .bar-links a:hover{opacity:1}
 
 /* ---------- portada ---------- */
-.hero{--h:0;--mx:0;--my:0;position:relative;margin-top:-44px;padding:104px 24px 110px;min-height:100vh;display:flex;align-items:center;color:#f5f5f7;background:#241a2e;overflow:hidden}
+.hero{--h:0;--mx:0;--my:0;--e:0;--z:0;--dx:0px;--dy:0px;--s1:.3;position:relative;margin-top:-44px;padding:104px 24px 110px;min-height:100vh;display:flex;align-items:center;color:#f5f5f7;background:#241a2e;overflow:hidden}
 @keyframes markIn{from{opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px)}}
 .hero-row{position:relative;z-index:1;perspective:1800px;max-width:1320px;width:100%;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:56px}
-.hero-text{flex:1 1 380px;max-width:540px;display:flex;flex-direction:column;gap:18px}
+.hero-text{flex:1 1 400px;max-width:640px;display:flex;flex-direction:column;gap:18px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .eyebrow.dark{color:var(--or)}
-.hero h1{font-size:clamp(44px,5vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-shadow:0 6px 40px rgba(0,0,0,.25)}
+.hero h1{font-size:clamp(50px,6.4vw,96px);font-weight:800;letter-spacing:-.035em;line-height:1.02;text-shadow:0 6px 40px rgba(0,0,0,.25)}
 .hero-lead{font-size:19px;line-height:1.5;color:rgba(255,255,255,.86)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .hero-cta .solid{background:#fff;color:var(--ink)}
@@ -216,7 +216,7 @@ h1,h2,h3,p{margin:0}
   .hero{min-height:0;padding:96px 18px 150px}
   .hero-row{gap:26px}
   .hero-text{gap:12px}
-  .hero h1{font-size:40px}
+  .hero h1{font-size:46px}
   .hero-lead{font-size:16.5px}
   .hero-cta{display:none}
   .win,.win-reopen{display:none!important}
@@ -302,4 +302,25 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){
   .say{height:auto}.say-stick{position:static;height:auto;padding:100px 24px}
   .say-text .w,.steps li{opacity:1}
+}
+
+/* =====================================================================
+   PORTADA FIJA CON ZOOM DE LA VENTANA (solo escritorio, estilo Apple)
+   mac.js pone --e (0→1: la ventana se endereza, va al centro y crece),
+   --z (0→1: se agranda hasta llenar la pantalla y funde a negro),
+   --dx/--dy (distancia al centro) y --s1 (cuánto crece en la primera fase).
+   ===================================================================== */
+.hero-stick{width:100%;display:flex;align-items:center}
+@media (min-width:1101px){
+  .hero{height:230vh;min-height:0;padding:0;display:block;overflow:clip}
+  .hero-stick{position:sticky;top:0;height:100vh;padding:70px 32px 100px;overflow:hidden}
+  .hero-stick::after{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:calc(var(--z)*.6);pointer-events:none}
+  .orbs{scale:calc(1 + var(--h)*.7)}
+  .hero-text{translate:calc(var(--e)*-160px) calc(var(--e)*-30px);opacity:calc(1 - var(--e)*1.6);filter:blur(calc(var(--e)*12px))}
+  .win{z-index:2;transform-origin:50% 50%;
+    translate:calc(var(--e)*var(--dx) + var(--mx)*(1 - var(--e))*-14px) calc(var(--e)*var(--dy) + var(--my)*(1 - var(--e))*-8px);
+    rotate:.35 -1 0 calc((1 - var(--e))*16deg);
+    scale:calc(1 + var(--e)*var(--s1) + var(--z)*1.6);
+    opacity:calc(1 - var(--z)*var(--z));
+    box-shadow:0 calc(40px + var(--e)*60px) calc(90px + var(--e)*80px) -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
 }

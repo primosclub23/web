@@ -252,7 +252,16 @@
       root.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
       if (hero) {
         var hh = hero.offsetHeight;
-        if (y < hh + 200) hero.style.setProperty('--h', clamp(y / hh).toFixed(4));
+        if (pin.matches) {
+          // portada fija: el progreso va de 0 a 1 mientras dura la parte fija
+          if (y < hh + 200) {
+            var h = clamp(y / Math.max(1, hh - vh)), e = clamp(h / .5), z = clamp((h - .5) / .5);
+            e = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;   // suave al empezar y al acabar
+            hero.style.setProperty('--h', h.toFixed(4));
+            hero.style.setProperty('--e', e.toFixed(4));
+            hero.style.setProperty('--z', (z * z).toFixed(4));
+          }
+        } else if (y < hh + 200) hero.style.setProperty('--h', clamp(y / hh).toFixed(4));
       }
       els.forEach(function (el) {
         var r = el.getBoundingClientRect();
@@ -268,9 +277,21 @@
       }
       steps.forEach(function (s) { s.classList.toggle('on', s.getBoundingClientRect().top < vh * .62); });
     }
+    // dónde está el centro de la pantalla respecto a la ventana en reposo, y cuánto debe crecer
+    var pin = window.matchMedia('(min-width: 1101px)'), win = $('#win'), row = $('.hero-row');
+    function measure() {
+      if (!hero || !win || !row || !pin.matches) return;
+      var rr = row.getBoundingClientRect(), w = win.offsetWidth, h = win.offsetHeight;
+      var cx = rr.left + win.offsetLeft + w / 2, cy = rr.top + win.offsetTop + h / 2;
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      hero.style.setProperty('--dx', (vw / 2 - cx).toFixed(1) + 'px');
+      hero.style.setProperty('--dy', (vh / 2 - cy).toFixed(1) + 'px');
+      hero.style.setProperty('--s1', Math.max(0, Math.min(vw * .8 / w, vh * .78 / h) - 1).toFixed(3));
+    }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', req);
+    window.addEventListener('resize', function () { measure(); req(); });
+    measure();
     // las manchas de color de la portada siguen un poco al ratón
     if (hero) hero.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;
