@@ -237,6 +237,26 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 6000);
   }
 
+  /* ---------- TITULAR GIGANTE: lo parte en letras (entrada escalonada y brillo continuo) ---------- */
+  function initTitle() {
+    var tl = $('#tl'); if (!tl) return;
+    var i = 0;
+    $$('.l1,.l2', tl).forEach(function (line) {
+      line.innerHTML = line.textContent.trim().split(' ').map(function (word) {
+        return '<span class="w">' + word.split('').map(function (ch) {
+          return '<span class="ch" style="--i:' + (i++) + '">' + esc(ch) + '</span>';
+        }).join('') + '</span>';
+      }).join('<span class="sp"> </span>');
+    });
+    function measure() {
+      // offsetLeft no cuenta las transformaciones, así no importa que la letra esté entrando
+      $$('.ch', tl).forEach(function (s) { s.style.setProperty('--o', s.offsetLeft); });
+    }
+    measure();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    window.addEventListener('resize', function () { clearTimeout(measure.t); measure.t = setTimeout(measure, 150); });
+  }
+
   /* ---------- EFECTOS AL BAJAR (estilo Apple) ----------
      Solo calcula números y los deja en variables CSS (--h, --p, --sp); el movimiento lo define mac.css. */
   function initScrollFx() {
@@ -334,6 +354,7 @@
     safe(initDock, 'dock');
     safe(initSheet, 'sheet');
     safe(initReveal, 'reveal');
+    safe(initTitle, 'title');
     safe(initScrollFx, 'scrollfx');
     safe(initBar, 'bar');
     safe(initContact, 'contact');

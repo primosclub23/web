@@ -276,28 +276,45 @@ h1,h2,h3,p{margin:0}
    ===================================================================== */
 .hero-stick{width:100%;display:flex;align-items:center}
 .tl{display:none}
+@property --s{syntax:'<length>';inherits:true;initial-value:0px}
 @media (min-width:1101px){
-  .hero{padding:56px 24px 112px}
-  .hero-row{--F:clamp(68px,min(9vw,13vh),170px);max-width:1500px;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:22px}
+  .hero{padding:52px 24px 104px}
+  .hero-row{--F:clamp(80px,min(12.6vw,17.5vh),230px);max-width:none;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:30px}
   .tl,.win{grid-area:1/1}
-  .tl{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;justify-self:stretch;margin:0;pointer-events:none;
-    font-size:var(--F);font-weight:800;letter-spacing:-.045em;line-height:.92;white-space:nowrap;color:#fff}
-  .tl b{font-weight:inherit}
-  .tl .l1{align-self:center;translate:calc(var(--h)*-70vw) 0;opacity:calc(1 - var(--h)*1.4)}
-  .tl .l2{align-self:center;translate:calc(var(--h)*70vw) 0;opacity:calc(1 - var(--h)*1.4)}
-  .tl-back{z-index:0;color:rgba(255,255,255,.92)}
-  .tl-front{z-index:2;text-shadow:0 14px 50px rgba(0,0,0,.35)}
-  .tl-front b:not(.f){visibility:hidden}
-  .tl-front .f{background:linear-gradient(180deg,#fff 30%,#ffd9c7);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .win{z-index:1;flex:none;width:min(780px,56vw);height:clamp(300px,100vh - 520px,500px);min-height:0;margin:calc(var(--F)*.55) 0;
-    transform-origin:50% 100%;
-    translate:calc(var(--mx)*-10px) calc(var(--h)*-50px + var(--my)*-6px);
+  .hero .eyebrow{display:none}
+  /* el titular: dos líneas enormes detrás del cristal */
+  .tl{z-index:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;align-self:stretch;justify-self:stretch;
+    margin:0;pointer-events:none;font-size:var(--F);font-weight:800;letter-spacing:-.05em;line-height:.86;white-space:nowrap;color:#fff;
+    perspective:1100px;animation:sheen 9s linear infinite}
+  .tl .l1,.tl .l2{display:block;transform-style:preserve-3d;
+    filter:drop-shadow(0 18px 60px rgba(238,106,60,.28)) blur(calc(var(--h)*14px));
+    opacity:calc(1 - var(--h)*1.25)}
+  .tl .l1{translate:calc(var(--h)*-34vw + var(--mx)*34px) calc(var(--h)*-40px + var(--my)*20px);scale:calc(1 + var(--h)*.35);rotate:y calc(var(--mx)*7deg)}
+  .tl .l2{translate:calc(var(--h)*34vw + var(--mx)*44px) calc(var(--h)*-30px + var(--my)*26px);scale:calc(1 + var(--h)*.35);rotate:y calc(var(--mx)*7deg)}
+  /* cada letra lleva su trozo del degradado (--o = su posición), así el brillo cruza la frase entera */
+  .tl .w{display:inline-block;white-space:nowrap}
+  .tl .ch{display:inline-block;color:transparent;
+    background:linear-gradient(100deg,#fff 0,#fff 12%,#ffd0bb 18%,#ff8a62 23%,#ffe3d6 27%,#b79cff 32%,#e9e1ff 36%,#fff 42%,#fff 100%);
+    background-size:200vw 100%;background-repeat:repeat-x;background-position:calc(var(--s) - var(--o,0)*1px) 0;
+    -webkit-background-clip:text;background-clip:text;
+    transform-origin:50% 90%;animation:chIn 1.15s cubic-bezier(.16,.9,.24,1) both;animation-delay:calc(var(--i,0)*42ms + .15s)}
+  .tl .sp{display:inline-block;width:.24em}
+  .win{z-index:1;flex:none;width:min(800px,54vw);height:clamp(290px,100vh - var(--F)*1.04 - 300px,520px);min-height:0;margin:calc(var(--F)*.52) 0;
+    transform-origin:50% 100%;animation:winRise 1.2s 1.05s cubic-bezier(.16,.9,.24,1) both;
+    translate:calc(var(--mx)*-14px) calc(var(--h)*-70px + var(--my)*-8px);
     rotate:x calc(max(0, 1 - var(--h)*2.5)*10deg);
     scale:calc(.97 + min(1, var(--h)*2.5)*.03)}
-  .hero-text{grid-area:2/1;max-width:660px;text-align:center;align-items:center}
+  .hero-text{grid-area:2/1;max-width:640px;text-align:center;align-items:center;gap:14px}
   .hero-text h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .hero-cta{justify-content:center}
 }
+@keyframes chIn{
+  from{opacity:0;transform:translateY(.55em) rotateX(-85deg) scale(.9);filter:blur(14px)}
+  60%{opacity:1}
+  to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes winRise{from{opacity:0;transform:translateY(160px) scale(.86)}}
+@keyframes sheen{to{--s:200vw}}
+@media (prefers-reduced-motion:reduce){.tl,.tl .ch,.win{animation:none!important}}
 
 /* productos: la captura llega inclinada y se endereza al entrar */
 .pc-shot img{rotate:x calc((1 - var(--p,1))*22deg);translate:0 calc((1 - var(--p,1))*60px)}
