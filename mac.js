@@ -178,10 +178,10 @@
         var r = ic.parentNode.getBoundingClientRect(), c = r.left + r.width / 2, dist = Math.abs(e.clientX - c);
         var k = dist < R ? (Math.cos(dist / R * Math.PI) + 1) / 2 : 0;
         var px = Math.round(BASE * (1 + (MAX - 1) * k));
-        ic.style.width = ic.style.height = px + 'px';
+        ic.parentNode.style.setProperty('--w', px + 'px');
       });
     });
-    d.addEventListener('mouseleave', function () { $$('.dk-ico', d).forEach(function (ic) { ic.style.width = ic.style.height = ''; }); });
+    d.addEventListener('mouseleave', function () { $$('.dk', d).forEach(function (k) { k.style.removeProperty('--w'); }); });
   }
 
   /* ---------- FICHA A PANTALLA COMPLETA (móvil) ---------- */
@@ -240,7 +240,7 @@
   /* ---------- EFECTOS AL BAJAR (estilo Apple) ----------
      Solo calcula números y los deja en variables CSS (--h, --p, --sp); el movimiento lo define mac.css. */
   function initScrollFx() {
-    var root = document.documentElement, hero = $('.hero'), els = $$('.sc'), steps = $$('.steps li');
+    var root = document.documentElement, hero = $('.hero'), els = $$('.sc');
     var say = $('#sayText'), words = [];
     if (say) {
       var HL = { laboratorio: 1, 'inteligencia': 1, 'artificial:': 1 };
@@ -250,7 +250,7 @@
       words = $$('.w', say);
     }
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (still) { words.forEach(function (w) { w.classList.add('lit'); }); steps.forEach(function (s) { s.classList.add('on'); }); return; }
+    if (still) { words.forEach(function (w) { w.classList.add('lit'); }); return; }
     function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
     var ticking = false;
     function update() {
@@ -260,16 +260,7 @@
       root.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
       if (hero) {
         var hh = hero.offsetHeight;
-        if (pin.matches) {
-          // portada fija: el progreso va de 0 a 1 mientras dura la parte fija
-          if (y < hh + 200) {
-            var h = clamp(y / Math.max(1, hh - vh)), e = clamp(h / .5), z = clamp((h - .5) / .5);
-            e = e < .5 ? 2 * e * e : 1 - Math.pow(-2 * e + 2, 2) / 2;   // suave al empezar y al acabar
-            hero.style.setProperty('--h', h.toFixed(4));
-            hero.style.setProperty('--e', e.toFixed(4));
-            hero.style.setProperty('--z', (z * z).toFixed(4));
-          }
-        } else if (y < hh + 200) hero.style.setProperty('--h', clamp(y / hh).toFixed(4));
+        if (y < hh + 200) hero.style.setProperty('--h', clamp(y / hh).toFixed(4));
       }
       els.forEach(function (el) {
         var r = el.getBoundingClientRect();
@@ -278,28 +269,15 @@
         el.style.setProperty('--p', clamp(p).toFixed(4));
       });
       if (words.length) {
-        var box = $('#club').getBoundingClientRect();
+        var box = $('#idea').getBoundingClientRect();
         var k = clamp((-box.top + vh * .15) / (box.height - vh * 1.1));
         var lit = Math.round(k * words.length);
         words.forEach(function (w, i) { w.classList.toggle('lit', i < lit); });
       }
-      steps.forEach(function (s) { s.classList.toggle('on', s.getBoundingClientRect().top < vh * .62); });
-    }
-    // dónde está el centro de la pantalla respecto a la ventana en reposo, y cuánto debe crecer
-    var pin = window.matchMedia('(min-width: 1101px)'), win = $('#win'), row = $('.hero-row');
-    function measure() {
-      if (!hero || !win || !row || !pin.matches) return;
-      var rr = row.getBoundingClientRect(), w = win.offsetWidth, h = win.offsetHeight;
-      var cx = rr.left + win.offsetLeft + w / 2, cy = rr.top + win.offsetTop + h / 2;
-      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-      hero.style.setProperty('--dx', (vw / 2 - cx).toFixed(1) + 'px');
-      hero.style.setProperty('--dy', (vh / 2 - cy).toFixed(1) + 'px');
-      hero.style.setProperty('--s1', Math.max(0, Math.min(vw * .8 / w, vh * .78 / h) - 1).toFixed(3));
     }
     function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
     window.addEventListener('scroll', req, { passive: true });
-    window.addEventListener('resize', function () { measure(); req(); });
-    measure();
+    window.addEventListener('resize', req);
     // las manchas de color de la portada siguen un poco al ratón
     if (hero) hero.addEventListener('pointermove', function (e) {
       if (e.pointerType !== 'mouse') return;

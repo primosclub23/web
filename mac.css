@@ -116,18 +116,10 @@ h1,h2,h3,p{margin:0}
 .pc .btns{justify-content:flex-start}
 .pc .pill{min-height:40px;font-size:15px;padding:0 20px}
 
-/* ---------- la idea ---------- */
+/* ---------- cabeceras de sección ---------- */
 .sec-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:760px;margin:0 auto}
 .sec-head h2{font-size:clamp(40px,5vw,60px);font-weight:700;letter-spacing:-.03em;line-height:1.05}
 .sec-lead{font-size:clamp(18px,1.8vw,21px);line-height:1.5;color:var(--ink2)}
-.idea{padding:110px 24px 110px;max-width:1160px;margin:0 auto}
-.idea-in{margin-top:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.idea-pic{width:100%;border-radius:24px;box-shadow:0 30px 70px -30px rgba(0,0,0,.35)}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
-.steps li{display:flex;gap:16px;background:var(--soft);border-radius:18px;padding:20px 22px}
-.steps span{font-weight:800;color:var(--or);font-size:15px;padding-top:2px}
-.steps h3{font-size:18px;font-weight:700;margin-bottom:4px}
-.steps p{font-size:15px;line-height:1.5;color:#424245}
 
 /* ---------- contacto: ventana de Mail ---------- */
 .contact{padding:100px 24px 120px;background:var(--wall);color:#f5f5f7}
@@ -158,19 +150,19 @@ h1,h2,h3,p{margin:0}
 
 /* ---------- Dock ---------- */
 .dock{position:fixed;left:50%;bottom:10px;z-index:60;transform:translateX(-50%);display:flex;align-items:flex-end;gap:6px;padding:6px 8px;border-radius:18px;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.35);box-shadow:0 18px 40px -12px rgba(0,0,0,.45)}
-.dk{position:relative;border:0;padding:0;background:transparent;cursor:pointer;display:block}
+.dk{--w:46px;position:relative;border:0;padding:0;background:transparent;cursor:pointer;display:block;width:var(--w);height:46px;flex:0 0 auto;transition:width .12s ease-out}
 .dk:active .dk-ico{filter:brightness(.8)}
-.dk-ico{width:46px;height:46px;border-radius:22%;display:block;object-fit:cover;transition:width .12s ease-out,height .12s ease-out}
+.dk-ico{position:absolute;left:50%;bottom:0;translate:-50% 0;width:var(--w);height:var(--w);border-radius:22%;display:block;object-fit:cover;transition:width .12s ease-out,height .12s ease-out}
 .dk-ico.tile{display:grid;font-size:22px}
 .dk-ico svg{width:24px;height:24px}
 .dk-sep{align-self:stretch;width:1px;margin:4px 2px;background:rgba(255,255,255,.45)}
-.tip{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);padding:4px 10px;border-radius:7px;background:rgba(30,30,32,.85);color:#fff;font-size:12.5px;font-style:normal;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.tip{position:absolute;left:50%;bottom:calc(var(--w) + 10px);transform:translateX(-50%);padding:4px 10px;border-radius:7px;background:rgba(30,30,32,.85);color:#fff;font-size:12.5px;font-style:normal;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
 .dk:hover .tip,.dk:focus-visible .tip{opacity:1}
 .dot{display:none}
 /* ventana minimizada en el Dock: miniatura del catálogo */
 .dk-win{animation:dkIn .35s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes dkIn{from{scale:.2;opacity:0}}
-.dk-ico.mini{position:relative;overflow:hidden;border-radius:7px;background:rgba(28,26,34,.85);border:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column}
+.dk-ico.mini{overflow:hidden;border-radius:7px;background:rgba(28,26,34,.85);border:1px solid rgba(255,255,255,.35);display:flex;flex-direction:column}
 .mini b{display:flex;gap:2px;padding:3px 4px}
 .mini b i{width:4px;height:4px;border-radius:50%;background:#ff5f57}
 .mini b i+i{background:#febc2e}.mini b i+i+i{background:#28c840}
@@ -198,8 +190,6 @@ h1,h2,h3,p{margin:0}
 @media (max-width:1100px){
   .hero-text{max-width:680px;flex-basis:100%;text-align:center;align-items:center}
   .hero-cta{justify-content:center}
-  .idea-in{grid-template-columns:minmax(0,1fr)}
-  .idea-pic{max-width:640px;margin:0 auto}
 }
 
 /* ---------- móvil: pantalla de inicio de iPhone ---------- */
@@ -218,17 +208,17 @@ h1,h2,h3,p{margin:0}
   .app-ico{width:60px;height:60px;border-radius:14px;box-shadow:0 6px 16px -6px rgba(0,0,0,.45);font-size:28px;transition:transform .15s}
   .app:active .app-ico{transform:scale(.9)}
   .app>span:last-child{font-size:11.5px;font-weight:500;text-shadow:0 1px 4px rgba(0,0,0,.35);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .idea{padding:80px 18px}
-  .steps li{padding:18px}
   .contact{padding:80px 14px 120px}
   .mail-row span{flex-basis:58px}
   .dock{left:12px;right:12px;bottom:10px;transform:none;justify-content:space-around;padding:10px 8px;border-radius:28px;background:rgba(255,255,255,.3)}
-  .dk-ico{width:54px;height:54px;border-radius:13px}
+  .dk{--w:54px;height:54px}
+  .dk-ico{border-radius:13px}
   .dk-more,.dk-sep,.dk-win,.tip{display:none}
 }
 @media (max-width:380px){
   .bar-links a:first-child{display:none}
-  .app-ico,.dk-ico{width:50px;height:50px}
+  .app-ico{width:50px;height:50px}
+  .dk{--w:50px;height:50px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -264,14 +254,6 @@ h1,h2,h3,p{margin:0}
 .say-text .w.hl.lit{color:var(--or)}
 
 
-/* la idea: libreta fija que gira y pasos que se encienden */
-.idea-pic{rotate:calc((var(--p,1) - .5)*-8deg);scale:calc(.9 + var(--p,1)*.1)}
-.steps li{opacity:.35;scale:.97;transition:opacity .5s,scale .5s,background .5s}
-.steps li.on{opacity:1;scale:1;background:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.3)}
-@media (min-width:1101px){
-  .idea-in{align-items:start}
-  .idea-pic{position:sticky;top:120px}
-}
 
 /* contacto: la ventana de Mail se endereza */
 .contact{perspective:1600px}
@@ -283,28 +265,38 @@ h1,h2,h3,p{margin:0}
 }
 @media (prefers-reduced-motion:reduce){
   .say{height:auto}.say-stick{position:static;height:auto;padding:100px 24px}
-  .say-text .w,.steps li{opacity:1}
+  .say-text .w{opacity:1}
 }
 
 /* =====================================================================
-   PORTADA FIJA CON ZOOM DE LA VENTANA (solo escritorio, estilo Apple)
-   mac.js pone --e (0→1: la ventana se endereza, va al centro y crece),
-   --z (0→1: se agranda hasta llenar la pantalla y funde a negro),
-   --dx/--dy (distancia al centro) y --s1 (cuánto crece en la primera fase).
+   PORTADA (escritorio): titular gigante intercalado con la ventana.
+   .tl-back queda detrás de la ventana (se ve a través del cristal) y .tl-front delante,
+   donde solo se ven las palabras con clase f. Al bajar, las dos líneas se separan en
+   sentidos opuestos y la ventana se endereza y sube un poco (--h lo pone mac.js).
    ===================================================================== */
 .hero-stick{width:100%;display:flex;align-items:center}
+.tl{display:none}
 @media (min-width:1101px){
-  .hero{height:230vh;min-height:0;padding:0;display:block;overflow:clip}
-  .hero-stick{position:sticky;top:0;height:100vh;padding:70px 32px 100px;overflow:hidden}
-  .hero-stick::after{content:"";position:absolute;inset:0;z-index:3;background:#000;opacity:calc(var(--z)*.6);pointer-events:none}
-  .orbs{scale:calc(1 + var(--h)*.7)}
-  .hero-text{translate:calc(var(--e)*-160px) calc(var(--e)*-30px);opacity:calc(1 - var(--e)*1.6);filter:blur(calc(var(--e)*12px))}
-  .win{z-index:2;transform-origin:50% 50%;
-    translate:calc(var(--e)*var(--dx) + var(--mx)*(1 - var(--e))*-14px) calc(var(--e)*var(--dy) + var(--my)*(1 - var(--e))*-8px);
-    rotate:.35 -1 0 calc((1 - var(--e))*16deg);
-    scale:calc(1 + var(--e)*var(--s1) + var(--z)*1.6);
-    opacity:calc(1 - var(--z)*var(--z));
-    box-shadow:0 calc(40px + var(--e)*60px) calc(90px + var(--e)*80px) -20px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.12)}
+  .hero{padding:64px 32px 112px}
+  .hero-row{--F:clamp(64px,min(8vw,10.5vh),136px);display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;row-gap:22px}
+  .tl,.win{grid-area:1/1}
+  .tl{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;justify-self:stretch;margin:0;pointer-events:none;
+    font-size:var(--F);font-weight:800;letter-spacing:-.045em;line-height:.92;white-space:nowrap;color:#fff}
+  .tl b{font-weight:inherit}
+  .tl .l1{align-self:flex-start;translate:calc(var(--h)*-260px) 0}
+  .tl .l2{align-self:flex-end;translate:calc(var(--h)*260px) 0}
+  .tl-back{z-index:0;color:rgba(255,255,255,.92)}
+  .tl-front{z-index:2;text-shadow:0 14px 50px rgba(0,0,0,.35)}
+  .tl-front b:not(.f){visibility:hidden}
+  .tl-front .f{background:linear-gradient(180deg,#fff 30%,#ffd9c7);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .win{z-index:1;flex:none;width:min(780px,56vw);height:clamp(300px,100vh - 500px,480px);min-height:0;margin:calc(var(--F)*.5) 0;
+    transform-origin:50% 100%;
+    translate:calc(var(--mx)*-10px) calc(var(--h)*-50px + var(--my)*-6px);
+    rotate:x calc(max(0, 1 - var(--h)*2.5)*10deg);
+    scale:calc(.97 + min(1, var(--h)*2.5)*.03)}
+  .hero-text{grid-area:2/1;max-width:660px;text-align:center;align-items:center}
+  .hero-text h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hero-cta{justify-content:center}
 }
 
 /* productos: la captura llega inclinada y se endereza al entrar */

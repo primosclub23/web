@@ -112,3 +112,6 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
   `headline` + `desc` y botones. Los campos `band` y `shot` ya no se usan. El pie va dentro de `#contacto`, sobre su mismo fondo.
 - **10 dic 2026: catálogo con efecto liquid glass.** La sección `#productos` tiene fondo de marca con manchas animadas (`.lq-orbs`) y las
   tarjetas `.pc` son cristal: `backdrop-filter`, canto iluminado (`::after` con máscara) y reflejo que sigue al ratón (`::before`, `--gx/--gy`).
+- **Portada con titular intercalado (dic 2026).** Se quita el zoom fijado de la ventana. En escritorio (≥1101px) el titular gigante va en dos capas (`.tl-back` detrás de la ventana y `.tl-front` delante, con palabras alternas), y al bajar las líneas se separan y la ventana se endereza y sube un poco. El tamaño se calcula con `--F` (vw/vh) y la ventana tiene alto fijo según la pantalla, para que en un portátil los botones queden por encima del Dock. El `h1` real queda oculto visualmente para el SEO.
+- **Dock:** la lupa solo agranda el icono (`--w` en `.dk`), que crece hacia arriba; el recuadro transparente ya no sube.
+- **«El club» pasa a «La idea»** (`#idea`), y se elimina la antigua sección de la libreta con los 4 pasos (`idea-libreta.webp` queda sin usar).
