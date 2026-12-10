@@ -99,3 +99,6 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **10 dic 2026: rediseño estilo Mac + Apple.** La portada pasa a una ventana de cristal con el catálogo y el Dock, y las secciones a
   bandas estilo apple.com. Se quitaron el manifiesto y «Antes y ahora». Los archivos antiguos (`styles.css`, `main.js`, `cover.css`,
   `cover.js`) se borraron: están en el historial de git (commit anterior a este cambio) por si hay que volver atrás.
+- **10 dic 2026: efectos al bajar (estilo Apple).** `initScrollFx()` en `mac.js` solo calcula el progreso y lo deja en variables CSS
+  (`--h` portada, `--p` en cada bloque `.sc`, `--sp` barra de lectura); el movimiento está al final de `mac.css`. La frase de «El club»
+  (`#club`) se queda fija y se ilumina palabra a palabra. Con «Reducir movimiento» activado no se mueve nada.

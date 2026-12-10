@@ -36,12 +36,14 @@ h1,h2,h3,p{margin:0}
 .bar-links a:hover{opacity:1}
 
 /* ---------- portada ---------- */
-.hero{position:relative;margin-top:-44px;padding:84px 24px 90px;min-height:100vh;color:#f5f5f7;background:var(--wall);overflow:hidden}
-.mark{position:relative;margin:0 auto;text-align:center;font-family:Jost,var(--font);font-weight:800;font-size:clamp(64px,12.4vw,200px);line-height:.86;letter-spacing:-.02em;white-space:nowrap;user-select:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.32) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:markIn 1s cubic-bezier(.2,.8,.2,1) both}
+.hero{--h:0;--mx:0;--my:0;position:relative;margin-top:-44px;padding:84px 24px 90px;min-height:100vh;color:#f5f5f7;background:#241a2e;overflow:hidden}
+.mark{position:relative;z-index:1;margin:0 auto;text-align:center;font-family:Jost,var(--font);font-weight:800;font-size:clamp(64px,12.4vw,200px);line-height:.86;letter-spacing:calc(-.02em + var(--h)*.14em);white-space:nowrap;user-select:none;
+  translate:0 calc(var(--h)*-150px);scale:calc(1 + var(--h)*.22);opacity:calc(1 - var(--h)*1.5)}
+.mark>span{display:inline-block;background:linear-gradient(180deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.32) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;animation:markIn 1s cubic-bezier(.2,.8,.2,1) both}
+.mark>span+span{animation-delay:.12s}
 .mark em{font-style:normal;background:linear-gradient(180deg,#ff9a6a,var(--or) 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
 @keyframes markIn{from{opacity:0;transform:translateY(30px) scale(.97);filter:blur(8px)}}
-.hero-row{position:relative;z-index:1;max-width:1320px;margin:clamp(-96px,-6.2vw,-40px) auto 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:48px}
+.hero-row{position:relative;z-index:1;perspective:1800px;max-width:1320px;margin:clamp(-96px,-6.2vw,-40px) auto 0;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:48px}
 .hero-text{flex:1 1 320px;max-width:430px;padding-top:clamp(70px,8vw,130px);display:flex;flex-direction:column;gap:18px}
 .eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.8)}
 .eyebrow.dark{color:var(--or)}
@@ -246,4 +248,60 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
+}
+
+/* =====================================================================
+   EFECTOS AL BAJAR (estilo Apple). mac.js pone en cada elemento:
+   --h  progreso de salida de la portada (0 arriba, 1 cuando ya no se ve)
+   --p  progreso de entrada de cada bloque .sc (0 al asomar, 1 cuando llega arriba)
+   --sp progreso de lectura de toda la página (barra de menú)
+   Se usan translate/scale/rotate sueltos para no pisar las animaciones de entrada.
+   ===================================================================== */
+.bar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--sp,0)*100%);background:linear-gradient(90deg,var(--or),#7b4ad8,var(--blue-d))}
+
+/* portada: manchas de color con parallax y que siguen al ratón */
+.orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:70vw;height:70vw;left:-22vw;top:-24vw;background:radial-gradient(closest-side,rgba(238,106,60,.95),rgba(238,106,60,0));translate:calc(var(--mx)*-40px) calc(var(--h)*260px + var(--my)*-30px)}
+.o2{width:62vw;height:62vw;right:-20vw;top:-6vw;background:radial-gradient(closest-side,rgba(123,74,216,.95),rgba(123,74,216,0));translate:calc(var(--mx)*50px) calc(var(--h)*140px + var(--my)*36px);animation-delay:-5s}
+.o3{width:80vw;height:60vw;left:12vw;bottom:-34vw;background:radial-gradient(closest-side,rgba(29,95,214,.95),rgba(29,95,214,0));translate:calc(var(--mx)*-24px) calc(var(--h)*-200px);animation-delay:-9s}
+@keyframes drift{to{transform:translate(4vw,3vw) scale(1.12)}}
+.hero-text{translate:0 calc(var(--h)*-110px);opacity:calc(1 - var(--h)*1.8)}
+.win{translate:calc(var(--mx)*-10px) calc(var(--h)*-30px + var(--my)*-6px);rotate:x calc(var(--h)*22deg);scale:calc(1 - var(--h)*.12)}
+
+/* frase del club: fija en pantalla, se ilumina palabra a palabra */
+.say{position:relative;height:250vh;background:#000;color:#f5f5f7}
+.say-stick{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:0 24px;text-align:center;overflow:hidden}
+.say-stick::before{content:"";position:absolute;width:80vmax;height:80vmax;border-radius:50%;background:radial-gradient(closest-side,rgba(238,106,60,.22),rgba(238,106,60,0));scale:calc(.4 + var(--p,1)*.9);opacity:var(--p,1);pointer-events:none}
+.say-text{position:relative;max-width:1060px;font-size:clamp(30px,4.6vw,66px);font-weight:700;letter-spacing:-.03em;line-height:1.12}
+.say-text .w{opacity:.14;transition:opacity .3s,color .3s}
+.say-text .w.lit{opacity:1}
+.say-text .w.hl.lit{color:var(--or)}
+
+/* productos: la captura llega inclinada y se endereza */
+.band{perspective:1600px}
+.band-in{translate:0 calc((1 - var(--p,1))*50px)}
+.band-shot{transform-origin:50% 100%;rotate:x calc((1 - var(--p,1))*30deg);scale:calc(.8 + var(--p,1)*.2);translate:0 calc((1 - var(--p,1))*70px)}
+.tile-shot{translate:0 calc((1 - var(--p,1))*110px);scale:calc(.9 + var(--p,1)*.1)}
+
+/* la idea: libreta fija que gira y pasos que se encienden */
+.idea-pic{rotate:calc((var(--p,1) - .5)*-8deg);scale:calc(.9 + var(--p,1)*.1)}
+.steps li{opacity:.35;scale:.97;transition:opacity .5s,scale .5s,background .5s}
+.steps li.on{opacity:1;scale:1;background:#fff;box-shadow:0 18px 40px -24px rgba(0,0,0,.3)}
+@media (min-width:1101px){
+  .idea-in{align-items:start}
+  .idea-pic{position:sticky;top:120px}
+}
+
+/* contacto: la ventana de Mail se endereza */
+.contact{perspective:1600px}
+.mail{transform-origin:50% 0;rotate:x calc((1 - var(--p,1))*-24deg);scale:calc(.88 + var(--p,1)*.12)}
+
+@media (max-width:760px){
+  .say{height:220vh}
+  .win{rotate:none;scale:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .say{height:auto}.say-stick{position:static;height:auto;padding:100px 24px}
+  .say-text .w,.steps li{opacity:1}
 }

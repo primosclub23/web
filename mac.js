@@ -83,12 +83,12 @@
     var box = $('#productos'); if (!box) return;
     var bands = P.filter(function (p) { return p.band; }), tiles = P.filter(function (p) { return !p.band; });
     box.innerHTML = bands.map(function (p) {
-      return '<section class="band ' + (p.band === 'dark' ? 'dark' : 'light') + '" id="' + esc(p.slug) + '"><div class="band-in reveal">' +
+      return '<section class="band sc ' + (p.band === 'dark' ? 'dark' : 'light') + '" id="' + esc(p.slug) + '"><div class="band-in reveal">' +
         icon(p, 'band-ico') + '<p class="kind">' + esc(p.label) + '</p><h2>' + esc(p.name) + '</h2><p class="headline">' + esc(p.headline || '') + '</p>' +
         '<p class="band-desc">' + esc(p.desc) + '</p>' + buttons(p, p.band === 'dark' ? ' on-dark' : '') +
-        '</div><img class="band-shot reveal" src="' + esc(p.shot || p.cover) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy"></section>';
+        '</div><img class="band-shot" src="' + esc(p.shot || p.cover) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy"></section>';
     }).join('') + (tiles.length ? '<div class="tiles">' + tiles.map(function (p) {
-      return '<article class="tile-card reveal" id="' + esc(p.slug) + '">' + icon(p, 'tile-ico') + '<p class="kind">' + esc(p.label) + '</p><h2>' + esc(p.name) + '</h2><p class="headline">' + esc(p.headline || '') + '</p>' +
+      return '<article class="tile-card sc reveal" id="' + esc(p.slug) + '">' + icon(p, 'tile-ico') + '<p class="kind">' + esc(p.label) + '</p><h2>' + esc(p.name) + '</h2><p class="headline">' + esc(p.headline || '') + '</p>' +
         '<p class="band-desc">' + esc(p.desc) + '</p>' + buttons(p) + '<img class="tile-shot" src="' + esc(p.shot || p.cover) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy"></article>';
     }).join('') + '</div>' : '');
   }
@@ -179,6 +179,57 @@
     setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 6000);
   }
 
+  /* ---------- EFECTOS AL BAJAR (estilo Apple) ----------
+     Solo calcula números y los deja en variables CSS (--h, --p, --sp); el movimiento lo define mac.css. */
+  function initScrollFx() {
+    var root = document.documentElement, hero = $('.hero'), els = $$('.sc'), steps = $$('.steps li');
+    var say = $('#sayText'), words = [];
+    if (say) {
+      var HL = { laboratorio: 1, 'inteligencia': 1, 'artificial:': 1 };
+      say.innerHTML = say.textContent.trim().split(/\s+/).map(function (w) {
+        return '<span class="w' + (HL[w.replace(/[.,]$/, '').toLowerCase()] || HL[w.toLowerCase()] ? ' hl' : '') + '">' + esc(w) + '</span>';
+      }).join(' ');
+      words = $$('.w', say);
+    }
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { words.forEach(function (w) { w.classList.add('lit'); }); steps.forEach(function (s) { s.classList.add('on'); }); return; }
+    function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var vh = window.innerHeight, y = window.scrollY;
+      var max = root.scrollHeight - vh;
+      root.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : 0);
+      if (hero) {
+        var hh = hero.offsetHeight;
+        if (y < hh + 200) hero.style.setProperty('--h', clamp(y / hh).toFixed(4));
+      }
+      els.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 1.5) return;
+        var p = el.getAttribute('data-sc') === 'through' ? (vh - r.top) / (r.height + vh) : (vh - r.top) / (vh * .85);
+        el.style.setProperty('--p', clamp(p).toFixed(4));
+      });
+      if (words.length) {
+        var box = $('#club').getBoundingClientRect();
+        var k = clamp((-box.top + vh * .15) / (box.height - vh * 1.1));
+        var lit = Math.round(k * words.length);
+        words.forEach(function (w, i) { w.classList.toggle('lit', i < lit); });
+      }
+      steps.forEach(function (s) { s.classList.toggle('on', s.getBoundingClientRect().top < vh * .62); });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    // las manchas de color de la portada siguen un poco al ratón
+    if (hero) hero.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hero.style.setProperty('--mx', (e.clientX / window.innerWidth - .5).toFixed(3));
+      hero.style.setProperty('--my', (e.clientY / window.innerHeight - .5).toFixed(3));
+    });
+    update();
+  }
+
   /* ---------- BARRA: se oscurece al bajar ---------- */
   function initBar() {
     var bar = $('.bar'), t = false;
@@ -226,6 +277,7 @@
     safe(initDock, 'dock');
     safe(initSheet, 'sheet');
     safe(initReveal, 'reveal');
+    safe(initScrollFx, 'scrollfx');
     safe(initBar, 'bar');
     safe(initContact, 'contact');
     safe(initRoute, 'route');
