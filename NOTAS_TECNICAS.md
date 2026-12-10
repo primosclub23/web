@@ -102,3 +102,6 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **10 dic 2026: efectos al bajar (estilo Apple).** `initScrollFx()` en `mac.js` solo calcula el progreso y lo deja en variables CSS
   (`--h` portada, `--p` en cada bloque `.sc`, `--sp` barra de lectura); el movimiento está al final de `mac.css`. La frase de «El club»
   (`#club`) se queda fija y se ilumina palabra a palabra. Con «Reducir movimiento» activado no se mueve nada.
+- **10 dic 2026: sin rótulo gigante y Dock al estilo Mac.** La portada ya no lleva «PRIMOSCLUB23» de fondo. El Dock es más pequeño (46 px),
+  amplía los iconos bajo el ratón (`initMagnify`) y al minimizar la ventana del catálogo hace el efecto genio hacia una miniatura
+  que aparece en el Dock (`minimize`, `genieFrames`); al pulsarla vuelve a salir.

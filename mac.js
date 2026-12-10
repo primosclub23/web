@@ -67,11 +67,51 @@
     });
     $('#winReopen').addEventListener('click', function () { minimize(false); });
   }
+  /* Minimizar con el efecto genio del Mac: la ventana se estrecha hacia su icono del Dock y se mete dentro.
+     Al reabrir, el mismo camino al revés. */
+  var busy = false;
   function minimize(v) {
-    var win = $('#win'), re = $('#winReopen');
-    win.classList.toggle('min', v); re.hidden = !v;
-    setDockDots();
+    var win = $('#win'), re = $('#winReopen'); if (!win || busy) return;
+    // el botón «Abrir el catálogo» sale en el hueco que deja la ventana
+    re.style.left = (win.offsetLeft + win.offsetWidth / 2) + 'px'; re.style.top = (win.offsetTop + win.offsetHeight / 2) + 'px';
+    if (v === win.classList.contains('min')) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !win.animate || mobile.matches;
+    if (v) {
+      var tile = addDockWin();
+      if (still || !tile) { win.classList.add('min'); re.hidden = false; return; }
+      busy = true;
+      var a = win.animate(genieFrames(win, tile), { duration: 640, easing: 'cubic-bezier(.55,0,.35,1)', fill: 'forwards' });
+      a.onfinish = function () { win.classList.add('min'); re.hidden = false; a.cancel(); busy = false; };
+    } else {
+      var t = $('.dk-win');
+      re.hidden = true; win.classList.remove('min');
+      if (still || !t) { dropDockWin(); return; }
+      busy = true;
+      var b = win.animate(genieFrames(win, t).reverse().map(function (f) { f.offset = 1 - f.offset; return f; }), { duration: 560, easing: 'cubic-bezier(.4,0,.25,1)' });
+      b.onfinish = function () { busy = false; dropDockWin(); };
+    }
   }
+  function genieFrames(win, target) {
+    var r = win.getBoundingClientRect(), t = target.getBoundingClientRect();
+    var cx = ((t.left + t.width / 2) - r.left) / r.width * 100, hw = t.width / r.width * 50;
+    var dy = t.top - r.top, sy = Math.max(t.height / r.height, .02);
+    function poly(a, b, c, e) { return 'polygon(' + a + '% 0%,' + b + '% 0%,' + c + '% 100%,' + e + '% 100%)'; }
+    return [
+      { offset: 0, clipPath: poly(0, 100, 100, 0), transform: 'translate(0,0) scale(1,1)', opacity: 1 },
+      { offset: .38, clipPath: poly(0, 100, cx + hw * 1.6, cx - hw * 1.6), transform: 'translate(0,' + (dy * .18) + 'px) scale(1,.92)', opacity: 1 },
+      { offset: .72, clipPath: poly(cx - 18, cx + 18, cx + hw, cx - hw), transform: 'translate(0,' + (dy * .62) + 'px) scale(1,.5)', opacity: .95 },
+      { offset: 1, clipPath: poly(cx - hw, cx + hw, cx + hw, cx - hw), transform: 'translate(0,' + dy + 'px) scale(1,' + sy + ')', opacity: .6 }
+    ];
+  }
+  // icono de la ventana minimizada en el Dock (a la derecha de la separación, como en el Mac)
+  function addDockWin() {
+    var d = $('#dock'); if (!d) return null;
+    var t = $('.dk-win', d); if (t) return t;
+    var mini = P.slice(0, 4).map(function (p) { return '<img src="' + esc(p.cover) + '" alt="">'; }).join('');
+    d.querySelector('.dk-sep').insertAdjacentHTML('afterend', '<button type="button" class="dk dk-win" data-restore aria-label="Abrir el catálogo"><span class="dk-ico mini"><b><i></i><i></i><i></i></b><span>' + mini + '</span></span><i class="tip">Catálogo</i></button>');
+    return $('.dk-win', d);
+  }
+  function dropDockWin() { var t = $('.dk-win'); if (t && t.parentNode) t.parentNode.removeChild(t); }
   function showInWin(slug) {
     state.open = slug; state.cat = 'all';
     minimize(false); renderWin();
@@ -108,20 +148,32 @@
   /* ---------- DOCK ---------- */
   function initDock() {
     var d = $('#dock'); if (!d) return;
+    initMagnify(d);
     d.innerHTML = P.map(function (p, i) {
         return '<button type="button" class="dk' + (i > 2 ? ' dk-more' : '') + '" data-dock="' + esc(p.slug) + '" aria-label="' + esc(p.name) + '">' + icon(p, 'dk-ico') + '<i class="tip">' + esc(p.name) + '</i><b class="dot"></b></button>';
       }).join('') +
       '<span class="dk-sep" aria-hidden="true"></span>' +
       '<a class="dk" href="#contacto" aria-label="Contacto"><span class="dk-ico tile" style="background:linear-gradient(180deg,#5ac8fa,#0a7cff)">' + MAIL + '</span><i class="tip">Contacto</i></a>';
     d.addEventListener('click', function (e) {
+      if (e.target.closest('[data-restore]')) { minimize(false); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       var b = e.target.closest('[data-dock]'); if (!b) return;
       openProduct(b.getAttribute('data-dock'));
     });
-    setDockDots();
   }
-  function setDockDots() {
-    var win = $('#win'), open = win && !win.classList.contains('min');
-    $$('.dk-home .dot').forEach(function (x) { x.classList.toggle('on', !!open); });
+  // ampliación del Dock como en el Mac: crece el icono bajo el ratón y, algo menos, los de al lado
+  function initMagnify(d) {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var BASE = 46, MAX = 1.6, R = 130;
+    d.addEventListener('mousemove', function (e) {
+      $$('.dk-ico', d).forEach(function (ic) {
+        var r = ic.parentNode.getBoundingClientRect(), c = r.left + r.width / 2, dist = Math.abs(e.clientX - c);
+        var k = dist < R ? (Math.cos(dist / R * Math.PI) + 1) / 2 : 0;
+        var px = Math.round(BASE * (1 + (MAX - 1) * k));
+        ic.style.width = ic.style.height = px + 'px';
+      });
+    });
+    d.addEventListener('mouseleave', function () { $$('.dk-ico', d).forEach(function (ic) { ic.style.width = ic.style.height = ''; }); });
   }
 
   /* ---------- FICHA A PANTALLA COMPLETA (móvil) ---------- */
