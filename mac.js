@@ -121,16 +121,14 @@
   /* ---------- SECCIONES DE PRODUCTO ---------- */
   function initProducts() {
     var box = $('#productos'); if (!box) return;
-    var bands = P.filter(function (p) { return p.band; }), tiles = P.filter(function (p) { return !p.band; });
-    box.innerHTML = bands.map(function (p) {
-      return '<section class="band sc ' + (p.band === 'dark' ? 'dark' : 'light') + '" id="' + esc(p.slug) + '"><div class="band-in reveal">' +
-        icon(p, 'band-ico') + '<p class="kind">' + esc(p.label) + '</p><h2>' + esc(p.name) + '</h2><p class="headline">' + esc(p.headline || '') + '</p>' +
-        '<p class="band-desc">' + esc(p.desc) + '</p>' + buttons(p, p.band === 'dark' ? ' on-dark' : '') +
-        '</div><img class="band-shot" src="' + esc(p.shot || p.cover) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy"></section>';
-    }).join('') + (tiles.length ? '<div class="tiles">' + tiles.map(function (p) {
-      return '<article class="tile-card sc reveal" id="' + esc(p.slug) + '">' + icon(p, 'tile-ico') + '<p class="kind">' + esc(p.label) + '</p><h2>' + esc(p.name) + '</h2><p class="headline">' + esc(p.headline || '') + '</p>' +
-        '<p class="band-desc">' + esc(p.desc) + '</p>' + buttons(p) + '<img class="tile-shot" src="' + esc(p.shot || p.cover) + '" alt="Captura de ' + esc(p.name) + '" loading="lazy"></article>';
-    }).join('') + '</div>' : '');
+    box.innerHTML = '<div class="sec-head reveal"><p class="eyebrow dark">Productos</p><h2>El catálogo.</h2></div>' +
+      '<div class="pgrid">' + P.map(function (p) {
+        return '<article class="pc sc reveal" id="' + esc(p.slug) + '">' +
+          '<span class="pc-tag">' + esc(p.status || p.label) + '</span>' +
+          '<a class="pc-shot"' + href(mainLink(p)) + ' tabindex="-1" aria-hidden="true"><img src="' + esc(p.cover) + '" alt="" loading="lazy"></a>' +
+          '<div class="pc-foot"><span class="pc-name">' + icon(p, 'pc-ico') + esc(p.name) + '</span>' +
+          '<p class="pc-line">' + (p.headline ? '<b>' + esc(p.headline) + '</b> ' : '') + esc(p.desc) + '</p>' + buttons(p) + '</div></article>';
+      }).join('') + '</div>';
   }
 
   /* ---------- PANTALLA DE APPS (móvil) ---------- */
