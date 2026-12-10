@@ -4,125 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>primosclub23 — productos hechos con IA</title>
-<meta name="description" content="Apps, dashboards, extensiones y webs creadas con inteligencia artificial por primosclub23.">
-<meta name="theme-color" content="#241a2e">
+<meta name="description" content="Apps, extensiones y webs que nacen de una nota en una libreta y se terminan con inteligencia artificial.">
+<meta name="theme-color" content="#f3f1ec">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Jost:wght@800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="mac.css?v=20261210k">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="crema.css?v=20261210a">
 </head>
 <body>
-
-<!-- ================= BARRA DE MENÚ (estilo macOS) ================= -->
-<header class="bar glass">
-  <a class="bar-brand" href="#inicio" aria-label="primosclub23, inicio"><img src="assets/logo-pr23.svg" alt="" width="20" height="20"><span>primosclub23</span></a>
-  <nav class="bar-links" aria-label="Principal">
-    <a href="#productos">Productos</a>
-    <a href="#idea">La idea</a>
-    <a href="#contacto">Contacto</a>
-  </nav>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="primosclub23, inicio"><img src="assets/logo-pr23.svg" alt="" width="30" height="30">primosclub23</a>
+  <nav class="links" aria-label="Secciones"><a href="#productos">Productos</a><a href="#idea">La idea</a><a href="#contacto">Contacto</a></nav>
+  <a class="pill dark" href="#contacto">¿Tienes una idea? <span aria-hidden="true">↗</span></a>
 </header>
 
-<main>
-
-<!-- ================= PORTADA ================= -->
-<section class="hero" id="inicio" aria-label="Portada">
-<div class="hero-stick">
-  <div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
-  <div class="hero-row">
-    <div class="hero-text">
-      <p class="eyebrow">Productos digitales · hechos con IA</p>
-      <h1>Ideas pequeñas. Productos reales.</h1>
-      <p class="hero-lead">Apps, extensiones y webs que nacen de una nota en una libreta y se terminan con inteligencia artificial.</p>
-      <div class="hero-cta">
-        <a class="pill solid" href="#productos">Ver los productos</a>
-        <a class="pill ghost glass" href="#contacto">¿Tienes una idea?</a>
-      </div>
-    </div>
-
-    <!-- Titular gigante (escritorio): queda detrás de la ventana de cristal. mac.js lo parte en letras
-         para la entrada y el brillo; el h1 de verdad está arriba, oculto a la vista -->
-    <p class="tl" id="tl" aria-hidden="true"><span class="l1">Ideas pequeñas.</span><span class="l2">Productos reales.</span></p>
-
-    <!-- Ventana del catálogo (escritorio). La rellena mac.js con productos.js -->
-    <section class="win glass" id="win" aria-label="Catálogo de productos">
-      <nav class="win-side" aria-label="Categorías">
-        <div class="lights">
-          <button class="l-red" type="button" data-win="min" aria-label="Minimizar el catálogo"></button>
-          <button class="l-yellow" type="button" data-win="min" aria-label="Minimizar el catálogo"></button>
-          <button class="l-green" type="button" data-win="all" aria-label="Ver todos los productos"></button>
-        </div>
-        <p class="side-h">Productos</p>
-        <div class="cats" id="cats"></div>
-      </nav>
-      <div class="win-main">
-        <div class="win-top">
-          <button class="win-back" type="button" id="winBack" aria-label="Atrás" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <h2 id="winTitle">Todos</h2>
-        </div>
-        <div class="win-body" id="winBody">
-          <noscript><p class="nojs">Activa JavaScript para ver el catálogo. Los productos también están más abajo.</p></noscript>
-        </div>
-      </div>
-    </section>
-    <button class="win-reopen pill glass" type="button" id="winReopen" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><circle cx="6.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="9" cy="6.5" r=".6" fill="currentColor"/></svg>Abrir el catálogo</button>
-
-    <!-- Pantalla de apps (móvil) -->
-    <div class="apps" id="apps" aria-label="Productos"></div>
+<main id="top">
+<section class="hero" id="hero">
+  <svg class="wires" id="wires" aria-hidden="true"><path id="w1"/><path id="w2"/></svg>
+  <h1 class="serif"><span><b class="wd" style="--i:0;font-weight:400">Ideas</b> <b class="wd" style="--i:1;font-weight:400">pequeñas.</b></span><span><em class="wd" style="--i:2">productos</em> <em class="wd" style="--i:3">reales.</em></span></h1>
+  <p class="lead">Apps, extensiones y webs que nacen de una nota en una libreta y se terminan con inteligencia artificial.</p>
+  <div class="ctas">
+    <a class="pill dark" href="#productos">Ver los productos <span aria-hidden="true">→</span></a>
+    <a class="pill light" href="#contacto"><span class="play" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span>¿Tienes una idea?</a>
   </div>
-</div>
+
+
+  <article class="fl f1" id="f1">
+    <span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/></svg></span>
+    <h3 class="serif">Empieza con una nota en la libreta.</h3>
+    <p>Cada producto nace apuntado a mano y se termina con IA.</p>
+  </article>
+  <article class="fl f2" id="f2">
+    <div class="stack"><img src="butaca/icono.png" alt=""><img src="satoshi/assets/img/logo.svg" alt=""><img src="calculadora/icono.png" alt=""><img src="assets/img/abecedalia-icono.png" alt=""></div>
+    <h3 class="serif">Cuatro productos, un laboratorio.</h3>
+    <p>Una app, una estrategia, una extensión y una web.</p>
+  </article>
+
+  <div class="stage" id="stage">
+    <canvas class="net" id="net" aria-hidden="true"></canvas>
+    <div class="scene" id="scene">
+          </div>
+  </div>
+
+  <div class="note l"><hr>Un laboratorio de productos<br>hechos con inteligencia artificial.
+    <div class="stack"><img src="butaca/icono.png" alt=""><img src="satoshi/assets/img/logo.svg" alt=""><img src="calculadora/icono.png" alt=""><b>+</b></div></div>
+  <div class="note r"><svg class="spark" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.6 6.6 5.4 11.4 12 12-6.6.6-11.4 5.4-12 12-.6-6.6-5.4-11.4-12-12C6.6 11.4 11.4 6.6 12 0z" fill="#111"/></svg><hr>Herramientas que<br>uso yo mismo.</div>
 </section>
 
-<!-- ================= LA IDEA: frase que se ilumina al bajar ================= -->
-<section class="say sc" id="idea" aria-label="La idea">
-  <div class="say-stick">
-    <p class="eyebrow">La idea</p>
-    <p class="say-text" id="sayText">primosclub23 es un laboratorio. Aquí cuelgo todo lo que construyo con inteligencia artificial: herramientas que uso yo mismo, experimentos que salieron bien y proyectos para quien los necesite.</p>
-  </div>
+<section class="band" id="productos">
+  <div class="head rv"><h2 class="serif">El catálogo, <em>de cerca.</em></h2><p>Cada producto con su página, su explicación sencilla y el botón para probarlo.</p></div>
+  <div class="cards" id="cards"><noscript><p>Activa JavaScript para ver los productos.</p></noscript></div>
 </section>
 
-<!-- ================= PRODUCTOS (estilo Apple) ================= -->
-<div id="productos" class="products" aria-label="Productos"></div>
+<section class="band idea" id="idea">
+  <div class="kick rv">La idea</div>
+  <p class="serif rv">primosclub23 es un laboratorio. Aquí cuelgo todo lo que construyo con <em>inteligencia artificial</em>: herramientas que uso yo mismo, experimentos que salieron bien y proyectos para quien los necesite.</p>
+</section>
 
-<!-- ================= CONTACTO (ventana de Mail) ================= -->
-<section class="contact sc" id="contacto">
-  <div class="sec-head light reveal">
-    <p class="eyebrow">Contacto</p>
-    <h2>¿Tienes una idea?</h2>
-    <p class="sec-lead">Si quieres algo parecido a lo que ves aquí, o una versión a medida de alguno de estos productos, cuéntamelo y te respondo.</p>
-  </div>
-  <form class="mail glass" id="cform" action="contacto.php" method="post" novalidate>
-    <div class="mail-top">
-      <span class="lights" aria-hidden="true"><i class="l-red"></i><i class="l-yellow"></i><i class="l-green"></i></span>
-      <b>Nuevo mensaje</b>
-      <button class="mail-send" type="submit" id="cf-send">Enviar</button>
+<section class="band cta rv" id="contacto">
+  <div class="cwrap">
+    <div class="ctxt">
+      <h2 class="serif">¿Tienes una idea? <em>Cuéntamela.</em></h2>
+      <p>Si tienes una idea pequeña que quieras convertir en un producto real, escríbela aquí mismo y te contesto.</p>
     </div>
-    <p class="mail-row"><span>Para:</span><strong>primosclub23</strong></p>
-    <label class="mail-row"><span>Nombre:</span><input type="text" name="nombre" id="cf-nombre" autocomplete="name" required maxlength="120" placeholder="Cómo te llamas"></label>
-    <label class="mail-row"><span>Correo:</span><input type="email" name="correo" id="cf-correo" autocomplete="email" required maxlength="200" placeholder="para poder contestarte"></label>
-    <label class="mail-body"><span class="sr-only">Tu propuesta</span><textarea name="propuesta" id="cf-propuesta" rows="7" required maxlength="5000" placeholder="Tu propuesta: qué problema quieres resolver, para quién es, qué tienes en mente…"></textarea></label>
-    <!-- campo trampa para bots: las personas no lo ven -->
-    <label class="cf-trap" aria-hidden="true">Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
-    <input type="hidden" name="t" id="cf-t">
-    <p class="mail-msg" id="cf-msg" role="status" aria-live="polite"></p>
-    <p class="mail-legal">Solo uso tus datos para responderte. No se guardan ni se comparten.</p>
-  </form>
-  <footer class="foot">
-    <span class="foot-brand"><img src="assets/logo-pr23.svg" alt="" width="22" height="22">primosclub23</span>
-    <span>Productos hechos con IA · primosclub23.com · <span id="year">2026</span></span>
-  </footer>
+    <form class="form" id="cform" action="contacto.php" method="post" novalidate>
+      <label>Nombre<input id="cf-nombre" name="nombre" autocomplete="name" required maxlength="120"></label>
+      <label>Correo<input id="cf-correo" name="correo" type="email" autocomplete="email" required maxlength="200"></label>
+      <label class="full">Tu idea<textarea id="cf-propuesta" name="propuesta" rows="5" required maxlength="5000" placeholder="Cuéntame qué necesitas, para quién es y qué problema resuelve."></textarea></label>
+      <label class="cf-trap" aria-hidden="true">Web <input type="text" name="web" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="t" id="cf-t">
+      <div class="full fbar"><button class="pill light" type="submit" id="cf-send">Enviar idea <span aria-hidden="true">↗</span></button><p class="fmsg" id="cf-msg" role="status" aria-live="polite"></p></div>
+      <p class="full fmsg">Solo uso tus datos para responderte. No se guardan ni se comparten.</p>
+    </form>
+  </div>
 </section>
 </main>
-
-
-<!-- Dock (lo rellena mac.js) -->
-<nav class="dock glass" id="dock" aria-label="Dock"></nav>
-
-<!-- Ficha a pantalla completa (móvil) -->
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetName" hidden></div>
+<footer><span>© <span id="y"></span> primosclub23</span><span>Ideas pequeñas. Productos reales.</span></footer>
 
 <script src="productos.js?v=20261210c" defer></script>
-<script src="mac.js?v=20261210k" defer></script>
+<script src="crema.js?v=20261210a" defer></script>
+<script src="cerebro.js?v=20261210a" defer></script>
 </body>
 </html>

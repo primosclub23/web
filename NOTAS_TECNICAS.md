@@ -7,12 +7,13 @@ Se publica en Hostinger desde este repositorio con el despliegue Git de hPanel.
 
 | Archivo | Qué hace |
 |---|---|
-| `index.html` | Toda la web, estilo Mac + Apple (desde el 10 dic 2026): barra de menú translúcida, portada con «PRIMOSCLUB23» gigante (Jost 800) y una ventana de cristal con el catálogo, secciones de producto al estilo apple.com, "La idea" (libreta + 4 pasos), contacto en una ventana de Mail y un Dock fijo abajo. |
-| `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos: sale solo en la ventana del catálogo, en su sección grande (`band: 'dark'/'light'`, o baldosa de dos en dos si no tiene `band`), en el Dock y en la pantalla de apps del móvil. Los campos están explicados arriba del archivo. |
-| `mac.js` | Ventana del catálogo (categorías, detalle, semáforo: rojo/amarillo minimizan, verde vuelve a «Todos»), secciones de producto, Dock, pantalla de apps y ficha a pantalla completa del móvil, rutas `/<slug>`, aparición al bajar y envío del formulario (`initContact`). |
-| `mac.css` | Estilos. Fondo de marca: degradados naranja `#ee6a3c`, morado `#7b4ad8` y azul `#1d5fd6` sobre `#241a2e`. Letra del sistema (San Francisco en Apple, Inter como respaldo) y Jost 800 solo en el rótulo. En móvil (≤760 px) la ventana se cambia por una pantalla de inicio de iPhone (iconos) y el Dock deja 4 iconos. |
+| `index.html` | Toda la web, estilo crema (desde el 10 dic 2026, noche): menú con píldoras, portada con titular en serif («Ideas pequeñas. / *productos reales.*»), tarjetas blancas flotantes unidas por líneas finas, un cerebro de IA en el centro con los productos girando alrededor en un anillo 3D, «El catálogo, de cerca» (tarjetas de dos en dos), «La idea» y el contacto con el formulario dentro de una banda oscura. |
+| `productos.js` | **La lista de productos** (`window.PRODUCTOS`). Es el único archivo que hay que tocar para añadir o cambiar productos: sale solo en el anillo 3D de la portada (captura `cover` + etiqueta con `icon`, `name`, `label`) y en su tarjeta del catálogo. Los campos `type` y `tile` ya no se usan. Las bolitas de iconos de las tarjetas flotantes («Cuatro productos, un laboratorio») están escritas a mano en `index.html`. |
+| `crema.js` | Tarjetas del catálogo, anillo 3D (gira solo, acelera al bajar, se inclina con el ratón; se para cuando la portada no se ve), transición al bajar (`--h` en `#hero`), líneas finas de las tarjetas flotantes, rutas `/<slug>`, aparición al bajar (`.rv`) y envío del formulario (`initContact`). |
+| `cerebro.js` | Cerebro de IA en `<canvas id="net">`: ~1150 nodos con forma de cerebro (dos hemisferios, cerebelo y tronco) que crecen desde la frente en ~3 s, impulsos naranjas por las conexiones, líneas con un punto viajero hacia las etiquetas del anillo y reacción al ratón. Solo dibuja mientras la portada está a la vista. |
+| `crema.css` | Estilos. Fondo `#f3f1ec`, tinta `#121212`, un solo acento naranja `#ee6a3c`. Letras: Instrument Serif (titulares) + Inter. Las tarjetas flotantes y notas se ocultan por debajo de 1100 px. |
 | `assets/` | Logo PR23 (`logo-pr23.svg`), favicon y capturas de producto en `assets/img/` (WebP). |
-| `contacto.php` | Formulario de contacto: recibe nombre, correo y propuesta y los envía con `mail()` de Hostinger. Anti-spam con campo trampa (`web`), tiempo mínimo de 3 s y máximo 5 envíos por hora e IP. Responde en JSON; `initContact()` en `mac.js` lo envía con fetch. |
+| `contacto.php` | Formulario de contacto: recibe nombre, correo y propuesta y los envía con `mail()` de Hostinger. Anti-spam con campo trampa (`web`), tiempo mínimo de 3 s y máximo 5 envíos por hora e IP. Responde en JSON; `initContact()` en `crema.js` lo envía con fetch sin salir de la página. |
 | `contacto-config.php` | **No está en GitHub** (`.gitignore`): define `$DESTINO`, el correo que recibe las propuestas. Hay que subirlo a mano a `public_html` en Hostinger (modelo: `contacto-config.example.php`). `.htaccess` impide abrirlo desde la web. |
 | `.htaccess` | Caché, HTTPS obligatorio, rutas de producto y seguridad (ver abajo). |
 
@@ -22,7 +23,7 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 ## Landings propias
 
 - Cada producto con campo `url` en `productos.js` no tiene ficha: la tarjeta lleva directo a su landing (misma pestaña si es de
-  primosclub23.com, pestaña nueva si es de otra web). Las fichas antiguas redirigen allí (`.htaccess` e `initRoute()` en `mac.js`).
+  primosclub23.com, pestaña nueva si es de otra web). Las fichas antiguas redirigen allí (`.htaccess` e `initRoute()` en `crema.js`).
 - `calculadora/`: landing de la Calculadora Retro. `calculadora/demo/` es una copia de `popup.html/css/js` de la extensión
   (repo `primosclub23/calculadora`) que funciona dentro de un iframe; `skins.css` + `demo.js` pintan las skins de muestra.
   Si cambia la extensión, hay que volver a copiar esos tres archivos.
@@ -33,8 +34,8 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 ## Páginas de producto: primosclub23.com/<slug>
 
 - No hay un HTML por producto. El `.htaccess` sirve `index.html` para cualquier `/nombre` que no sea un archivo o carpeta real,
-  y `mac.js` lee la dirección: si el producto tiene `url` lleva allí; si no, lo abre en la ventana del catálogo (o en la ficha del móvil).
-- Una dirección `/<slug>/` con barra redirige a `/<slug>` para que las rutas relativas (`mac.css`, `assets/...`) sigan funcionando.
+  y `crema.js` lee la dirección: si el producto tiene `url` lleva allí; si no, baja al catálogo.
+- Una dirección `/<slug>/` con barra redirige a `/<slug>` para que las rutas relativas (`crema.css`, `assets/...`) sigan funcionando.
 - Una dirección que no existe muestra la portada.
 
 ## Despliegue y caché
@@ -116,3 +117,4 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **Dock:** la lupa solo agranda el icono (`--w` en `.dk`), que crece hacia arriba; el recuadro transparente ya no sube.
 - **«El club» pasa a «La idea»** (`#idea`), y se elimina la antigua sección de la libreta con los 4 pasos (`idea-libreta.webp` queda sin usar).
 - **Titular gigante detrás del cristal (dic 2026).** En escritorio, «Ideas pequeñas. / Productos reales.» va en un solo `p.tl#tl` detrás de la ventana (que es de cristal, así se ve desenfocado a través). `initTitle()` en mac.js lo parte en letras (`.ch`, con `--i` para la entrada escalonada y `--o` = offsetLeft para que el degradado del brillo sea continuo). El brillo usa `@property --s` animado (`sheen`). La ventana entra después (`winRise`). Ratón: las líneas giran y se desplazan en sentido contrario a la ventana. Al bajar: las líneas se abren a los lados, crecen, se desenfocan y se desvanecen. Tamaño `--F` por vw/vh; alto de la ventana calculado para que los botones queden sobre el Dock.
+- **10 dic 2026: rediseño estilo crema.** Se probó antes en una maqueta aparte y se pasó a la web. Sustituye al estilo Mac (ventana de cristal, Dock, titular gigante): `mac.css` y `mac.js` se borraron y están en el historial de git (commit «Portada: titular gigante detrás del cristal…») por si hay que volver atrás. Para el centro de la portada se probaron una foto (descartada) y una esfera de partículas; se quedó el cerebro de IA (`cerebro.js`). Se quitó el sello circular giratorio «HECHO CON IA · IDEAS PEQUEÑAS…».
