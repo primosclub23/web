@@ -110,3 +110,5 @@ Cada `init` va envuelto en `safe()`: si una parte falla, el resto de la web sigu
 - **10 dic 2026: catálogo en tarjetas y pie sobre el fondo.** Las secciones grandes por producto se cambiaron por tarjetas de dos en dos
   (`.pgrid`/`.pc` en `mac.css`, `initProducts` en `mac.js`): etiqueta con el tipo, captura de la landing (`cover`), nombre con icono,
   `headline` + `desc` y botones. Los campos `band` y `shot` ya no se usan. El pie va dentro de `#contacto`, sobre su mismo fondo.
+- **10 dic 2026: catálogo con efecto liquid glass.** La sección `#productos` tiene fondo de marca con manchas animadas (`.lq-orbs`) y las
+  tarjetas `.pc` son cristal: `backdrop-filter`, canto iluminado (`::after` con máscara) y reflejo que sigue al ratón (`::before`, `--gx/--gy`).

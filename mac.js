@@ -121,14 +121,24 @@
   /* ---------- SECCIONES DE PRODUCTO ---------- */
   function initProducts() {
     var box = $('#productos'); if (!box) return;
-    box.innerHTML = '<div class="sec-head reveal"><p class="eyebrow dark">Productos</p><h2>El catálogo.</h2></div>' +
+    box.innerHTML = '<div class="lq-orbs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+      '<div class="products-in"><div class="sec-head light reveal"><p class="eyebrow">Productos</p><h2>El catálogo.</h2></div>' +
       '<div class="pgrid">' + P.map(function (p) {
         return '<article class="pc sc reveal" id="' + esc(p.slug) + '">' +
           '<span class="pc-tag">' + esc(p.status || p.label) + '</span>' +
           '<a class="pc-shot"' + href(mainLink(p)) + ' tabindex="-1" aria-hidden="true"><img src="' + esc(p.cover) + '" alt="" loading="lazy"></a>' +
           '<div class="pc-foot"><span class="pc-name">' + icon(p, 'pc-ico') + esc(p.name) + '</span>' +
-          '<p class="pc-line">' + (p.headline ? '<b>' + esc(p.headline) + '</b> ' : '') + esc(p.desc) + '</p>' + buttons(p) + '</div></article>';
-      }).join('') + '</div>';
+          '<p class="pc-line">' + (p.headline ? '<b>' + esc(p.headline) + '</b> ' : '') + esc(p.desc) + '</p>' + buttons(p, ' glass-btn') + '</div></article>';
+      }).join('') + '</div></div>';
+    // reflejo del cristal que sigue al ratón
+    $$('.pc', box).forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--gx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        c.style.setProperty('--gy', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      });
+    });
   }
 
   /* ---------- PANTALLA DE APPS (móvil) ---------- */
